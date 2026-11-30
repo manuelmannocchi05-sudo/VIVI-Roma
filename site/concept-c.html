@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concept C · Le Storie</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rivista di viaggio che si sfoglia con il pollice.
+   IDEA: le storie — una copertina, poi una pagina per ogni momento del viaggio.
+   PICTURE: composizioni fotografiche che cambiano (pieno schermo, arco romano, doppia esposizione), mini-mappa tra le tappe.
+   COLOUR and TYPE: rosso VIVI come campo pieno, bianco carta, inchiostro; Playfair Display grande, DM Sans per i testi.
+   LAYOUT: smartphone a tutto schermo; computer con il «telefono» al centro, giornate a sinistra e mappa a destra. */
+:root{--red:#C8102E;--red-d:#A10C25;--ink:#16171B;--paper:#FAF8F5;--grey:#5F636B;--soft:#F1EFEC;--pink:#FDEDEF;--ease:cubic-bezier(.2,.8,.2,1);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#0E0F12;color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block}
+.backdrop{position:fixed;inset:-40px;background:#0E0F12 center/cover;filter:blur(34px) brightness(.45) saturate(1.2);transition:background-image .6s}
+.wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.stage{position:relative;width:100%;height:100%;perspective:1400px;overflow:hidden;background:#000}
+.story{position:absolute;inset:0;overflow:hidden;background:var(--paper);backface-visibility:hidden;transform-origin:50% 50%}
+/* barre di avanzamento */
+.bars{position:absolute;z-index:20;left:10px;right:10px;top:calc(var(--sat) + 52px);display:flex;gap:4px}
+.bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.bars i::after{content:"";display:block;height:100%;width:0;background:#fff;transition:width .35s var(--ease)}
+.bars i.d::after{width:100%}
+.bars i.c::after{width:100%;background:#fff;animation:fill .5s var(--ease)}
+.bars i.v{background:rgba(255,90,110,.6)}
+@keyframes fill{from{width:0}}
+.top{position:absolute;z-index:20;left:12px;right:12px;top:calc(var(--sat) + 62px);display:flex;align-items:center;gap:8px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.top .lbl{flex:1;overflow:hidden;font-size:13px;font-weight:700;white-space:nowrap;text-overflow:ellipsis}
+.top .lbl small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.ib{display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:rgba(0,0,0,.32);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dark .top,.dark .bars{color:var(--ink);text-shadow:none}
+.dark .bars i{background:rgba(22,23,27,.18)}.dark .bars i::after{background:var(--ink)}
+.dark .ib{background:rgba(22,23,27,.08);color:var(--ink)}
+/* zone di tocco */
+.tap{position:absolute;z-index:5;top:0;bottom:0;border:0;background:transparent;-webkit-tap-highlight-color:transparent}
+.tap.l{left:0;width:30%}.tap.r{right:0;width:70%}
+.tap:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+/* elementi animati in entrata */
+.rise>*{opacity:0;transform:translateY(22px)}
+.story.live .rise>*{opacity:1;transform:none;transition:opacity .55s,transform .7s var(--ease)}
+.story.live .rise>:nth-child(2){transition-delay:.08s}.story.live .rise>:nth-child(3){transition-delay:.16s}.story.live .rise>:nth-child(4){transition-delay:.24s}.story.live .rise>:nth-child(5){transition-delay:.32s}.story.live .rise>:nth-child(n+6){transition-delay:.4s}
+.kb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.14) translate(var(--kx,1.5%),var(--ky,1%))}
+.story.live .kb{transform:scale(1);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 45%,rgba(0,0,0,.85))}
+.credit{position:absolute;z-index:6;right:10px;bottom:calc(8px + var(--sab));max-width:62%;margin:0;padding:2px 8px;border-radius:7px;background:rgba(0,0,0,.4);font-size:10.5px;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.credit a{color:inherit;text-decoration:none}
+.dark .credit{background:rgba(255,255,255,.75);color:#3B3E45}
+/* copertina: collage che si compone */
+.cover{background:#0E0F12}
+.grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:4px;padding:4px;transform-origin:var(--ox,50%) var(--oy,30%)}
+.grid img{width:100%;height:100%;object-fit:cover;border-radius:6px;opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(.6)}
+.cover.a1 .grid img{opacity:1;transform:none;transition:opacity .4s,transform .9s var(--ease)}
+.cover.a2 .grid{transform:scale(3.2);transition:transform 1.3s cubic-bezier(.7,0,.2,1)}
+.cover .full{opacity:0}
+.cover.a3 .full{opacity:1;transition:opacity .5s}
+.mast{position:absolute;z-index:4;left:0;right:0;top:calc(var(--sat) + 96px);display:flex;justify-content:center;align-items:center;gap:10px;color:#fff;opacity:0;transition:opacity .6s}
+.mast svg{width:44px;fill:#fff}
+.mast b{font:800 20px/1 "DM Sans";letter-spacing:.06em}
+.mast b i{font:italic 800 22px "Playfair Display";color:#FF5A6E}
+.cover.a3 .mast{opacity:1}
+.cv{position:absolute;z-index:4;left:20px;right:20px;bottom:calc(40px + var(--sab));color:#fff}
+.cv h1{margin:0;font:900 clamp(64px,19vw,132px)/.86 "Playfair Display",serif;letter-spacing:-.03em}
+.cv h1 em{display:block;color:#FF5A6E;font-style:italic}
+.cv h1 .ln{display:block;overflow:hidden}
+.cv h1 .ln>span{display:inline-block;transform:translateY(110%)}
+.cover.a3 .cv h1 .ln>span{transform:none;transition:transform .9s var(--ease)}
+.cover.a3 .cv h1 .ln:nth-child(2)>span{transition-delay:.12s}
+.cv ul{margin:16px 0 0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.35)}
+.cv li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:14px;font-weight:600;opacity:0;transform:translateY(10px)}
+.cover.a3 .cv li{opacity:1;transform:none;transition:opacity .5s .5s,transform .6s .5s var(--ease)}
+.cover.a3 .cv li:nth-child(2){transition-delay:.6s}.cover.a3 .cv li:nth-child(3){transition-delay:.7s}
+.cv .hint{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;font-weight:700;letter-spacing:.06em;opacity:0;transition:opacity .5s 1s}
+.cover.a3 .hint{opacity:.9}
+.hint i{width:24px;height:2px;background:#fff;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(8px)}}
+/* in breve */
+.brief{background:var(--red);color:#fff}
+.pad{position:absolute;inset:0;overflow-y:auto;padding:calc(var(--sat) + 120px) 22px calc(40px + var(--sab))}
+.brief h2,.dayc h2,.endc h2{margin:0 0 14px;font:800 clamp(40px,11vw,64px)/.95 "Playfair Display",serif;letter-spacing:-.02em}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.nums div{border-top:2px solid rgba(255,255,255,.4);padding-top:8px}
+.nums b{display:block;font:900 50px/1 "Playfair Display",serif}
+.nums span{display:block;font-size:12.5px;line-height:1.3;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.16);font-size:13px;font-weight:600}
+.acts{position:relative;z-index:7;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
+.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:66px;border:0;border-radius:16px;background:#fff;color:var(--ink);font-size:12px;font-weight:700;transition:transform .15s}
+.act:active{transform:scale(.93)}
+.act svg{width:22px;height:22px;fill:none;stroke:var(--red);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.act.saved{background:var(--ink);color:#fff}.act.saved svg{fill:#fff;stroke:#fff;animation:pop .45s var(--ease)}
+@keyframes pop{40%{transform:scale(1.45)}100%{transform:none}}
+details.know{position:relative;z-index:7;margin-top:14px;border-top:1px solid rgba(255,255,255,.35)}
+details.know summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+details.know ul{margin:0;padding-left:18px;font-size:14px}
+/* apertura di giornata: tre archi */
+.dayc{background:var(--paper)}
+.arches{display:flex;align-items:flex-end;gap:8px;height:34svh;margin:0 0 20px}
+.arch{flex:1;height:100%;overflow:hidden;border-radius:999px 999px 10px 10px;background:#ddd;transform:translateY(40px);opacity:0}
+.arch:nth-child(2){height:84%}.arch:nth-child(3){height:68%}
+.arch img{width:100%;height:100%;object-fit:cover;transform:scale(1.2)}
+.story.live .arch{transform:none;opacity:1;transition:transform .9s var(--ease),opacity .5s}
+.story.live .arch:nth-child(2){transition-delay:.1s}.story.live .arch:nth-child(3){transition-delay:.2s}
+.story.live .arch img{transform:scale(1);transition:transform 4s var(--ease)}
+.k{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.lead{margin:0 0 12px;font:italic 700 19px/1.4 "Playfair Display",serif;color:#3B3E45}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.facts li{padding:5px 11px;border-radius:99px;background:var(--soft);font-size:12.5px;color:#3B3E45}
+/* tappa: tre composizioni */
+.stop{color:#fff;background:#111}
+.st-tx{position:absolute;z-index:4;left:20px;right:20px;bottom:calc(30px + var(--sab))}
+.st-n{display:block;font:900 clamp(90px,28vw,160px)/.8 "Playfair Display",serif;color:transparent;-webkit-text-stroke:2px #fff;margin-bottom:6px}
+.st-tx h2{margin:0 0 10px;font:800 clamp(36px,10vw,54px)/1 "DM Sans";letter-spacing:-.035em}
+.st-tx p{margin:0 0 12px;font-size:15.5px;color:rgba(255,255,255,.92)}
+.ess{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+.ess li{padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:12.5px;font-weight:600}
+.row{position:relative;z-index:7;display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 16px;border:0;border-radius:99px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;transition:transform .15s,background-color .2s,color .2s}
+.btn:active{transform:scale(.94)}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.16);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.btn[aria-pressed=true]{background:#fff;color:var(--red)}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dark .btn.ghost{background:var(--soft);color:var(--ink)}
+.dark .btn[aria-pressed=true]{background:var(--ink);color:#fff}
+.stamp{position:absolute;z-index:6;right:20px;top:calc(var(--sat) + 120px);padding:8px 14px;border:3px solid currentColor;border-radius:10px;font:800 17px/1 "DM Sans";letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(200,16,46,.88);transform:rotate(-12deg) scale(2.2);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.story.vis .stamp{opacity:1;transform:rotate(-12deg) scale(1)}
+/* composizione B: arco su campo rosso */
+.stop.arc{background:var(--red)}
+.stop.arc .win{position:absolute;left:50%;top:calc(var(--sat) + 112px);width:min(78%,420px);height:50svh;transform:translateX(-50%);overflow:hidden;border-radius:999px 999px 18px 18px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.stop.arc .st-n{position:absolute;z-index:3;right:14px;top:calc(var(--sat) + 90px);-webkit-text-stroke:2px rgba(255,255,255,.7)}
+/* composizione C: doppia esposizione su carta */
+.stop.paper{background:var(--paper);color:var(--ink)}
+.stop.paper .big{position:absolute;left:0;right:0;top:0;height:58svh;overflow:hidden}
+.stop.paper .big::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 35%,rgba(250,248,245,0) 70%,var(--paper))}
+.stop.paper .inset{position:absolute;z-index:3;right:18px;top:calc(46svh - 40px);width:34%;aspect-ratio:3/4;overflow:hidden;border:6px solid #fff;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.25);transform:rotate(3deg)}
+.stop.paper .inset img{width:100%;height:100%;object-fit:cover;object-position:30% 50%;transform:scale(1.6)}
+.stop.paper .st-n{-webkit-text-stroke:2px var(--red)}
+.stop.paper .st-tx p{color:#3B3E45}
+.stop.paper .ess li{background:var(--soft)}
+.stop.paper .btn{background:var(--ink);color:#fff}.stop.paper .btn.red{background:var(--red)}
+/* verso la prossima tappa: mini mappa */
+.transit{background:#EEE7DA}
+.transit .vmh{position:absolute;inset:0}
+.transit .vm-stage>img{filter:saturate(.55)}
+.tr-card{position:absolute;z-index:6;left:16px;right:16px;bottom:calc(26px + var(--sab));padding:16px 18px;border-radius:22px;background:rgba(255,255,255,.95);box-shadow:0 18px 40px rgba(0,0,0,.2)}
+.tr-card .k{margin-bottom:4px}
+.tr-card h3{margin:0 0 4px;font:800 24px/1.1 "DM Sans";letter-spacing:-.02em}
+.tr-card p{margin:0;color:var(--grey);font-size:14px}
+.transit .vm-note{top:calc(var(--sat) + 112px);bottom:auto}
+/* pausa e fine */
+.brk{background:var(--pink)}
+.endc{background:var(--ink);color:#fff}
+.endc .vmh{position:relative;height:38svh;margin:0 0 18px;border-radius:22px;overflow:hidden}
+/* scheda di dettaglio dal basso */
+.sheet{position:absolute;z-index:30;left:0;right:0;bottom:0;max-height:82%;overflow-y:auto;padding:10px 22px calc(28px + var(--sab));border-radius:26px 26px 0 0;background:#fff;color:var(--ink);box-shadow:0 -20px 50px rgba(0,0,0,.3);transform:translateY(105%);transition:transform .5s var(--ease)}
+.sheet.open{transform:none}
+.sheet .grab{width:44px;height:5px;margin:0 auto 14px;border-radius:5px;background:#D6D8DD}
+.sheet h3{margin:0 0 10px;font:800 30px/1.05 "DM Sans";letter-spacing:-.03em}
+.box{margin:0 0 10px;padding:14px 16px;border-radius:16px;background:var(--soft)}
+.box.gem{background:var(--pink)}
+.box b{display:block;margin-bottom:4px;color:var(--red-d);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.why{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.why li{padding:4px 10px;border-radius:99px;background:var(--pink);color:#7E0A1D;font-size:12.5px;font-weight:600}
+/* panoramica del viaggio */
+.over{position:absolute;z-index:40;inset:0;overflow-y:auto;padding:calc(var(--sat) + 110px) 16px 30px;background:rgba(14,15,18,.97);color:#fff;opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .35s,transform .45s var(--ease),visibility .35s}
+.over.open{opacity:1;visibility:visible;transform:none}
+.over h2{margin:0 0 4px;font:800 32px/1 "Playfair Display",serif}
+.over h3{margin:22px 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#FF5A6E}
+.mos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mos button{position:relative;aspect-ratio:3/4;padding:0;overflow:hidden;border:0;border-radius:12px;background:#222}
+.mos img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
+.mos button:hover img{transform:scale(1.07)}
+.mos span{position:absolute;left:6px;top:6px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--red);font-size:12px;font-weight:800}
+.mos .v span{background:#fff;color:var(--red)}
+.mos small{position:absolute;left:6px;right:6px;bottom:6px;font-size:11px;font-weight:700;line-height:1.15;text-align:left;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.over .close{position:absolute;right:14px;top:calc(var(--sat) + 56px)}
+.side{display:none}
+/* computer: il «telefono» al centro, giornate a sinistra, mappa a destra */
+@media (min-width:1000px){
+  .stage{width:min(460px,52vh*0.9);height:min(92vh,940px);border-radius:34px;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+  .side{position:fixed;display:block;top:50%;transform:translateY(-50%);color:#fff}
+  .side.l{left:max(24px,calc(50% - 560px));width:250px}
+  .side.r{right:max(24px,calc(50% - 600px));width:300px;height:420px;border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .side.r .vmh{position:absolute;inset:0}
+  .side .vm-note{margin:0;color:#3B3E45;font-size:10.5px}
+  .side .vm-pin button{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:11px;border-width:2px}
+  .side h2{margin:0 0 4px;font:800 34px/1 "Playfair Display",serif}
+  .side h2 em{color:#FF5A6E}
+  .side p{margin:0 0 18px;color:rgba(255,255,255,.7);font-size:14px}
+  .side ol{margin:0;padding:0;list-style:none}
+  .side li button{display:block;width:100%;margin:0 0 6px;padding:12px 14px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.06);text-align:left;transition:background-color .2s}
+  .side li button[aria-current=true]{background:var(--red);border-color:var(--red)}
+  .side li small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+  .navb{position:fixed;top:50%;display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:22px;transform:translateY(-50%)}
+  .navb.p{left:calc(50% - min(230px,23.4vh) - 76px)}.navb.n{left:calc(50% + min(230px,23.4vh) + 24px)}
+  .side.l .keys{margin-top:16px;font-size:12px;color:rgba(255,255,255,.55)}
+}
+@media (max-width:999px){.navb{display:none}}
+html.rm *{animation:none!important;transition:none!important}
+html.rm .kb{transform:none}
+</style>
+</head>
+<body>
+<div class="backdrop" id="bd"></div>
+<div class="wrap"><div class="stage" id="stage" aria-live="polite"></div></div>
+<aside class="side l" aria-label="Giornate"><h2 id="sT"></h2><p id="sM"></p><ol id="sDays"></ol><p class="keys">Frecce ← → per sfogliare · M per la mappa</p></aside>
+<aside class="side r" aria-label="Mappa"><div class="vmh" id="sMap"></div></aside>
+<button class="navb p" type="button" id="navP" aria-label="Indietro">‹</button>
+<button class="navb n" type="button" id="navN" aria-label="Avanti">›</button>
+<script src="trip.js"></script>
+<script src="cine.js"></script>
+<script>
+{
+const {RM,esc,srcset,toast,countUp,protoPanel,makeMap,LOGO}=CINE;
+const T=TRIP,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const all=CINE.allStops(),visited=new Set();let saved=false;
+const [t1,...rest]=T.title.split(" ");
+const desk=matchMedia("(min-width:1000px)");
+/* sequenza delle storie */
+const S=[{type:"cover",day:-1},{type:"brief",day:-1}];
+T.days.forEach((d,di)=>{S.push({type:"day",day:di});d.stops.forEach((s,i)=>{if(i>0)S.push({type:"transit",day:di,i});S.push({type:"stop",day:di,i});if(d.brk&&d.brk.after===i)S.push({type:"brk",day:di});});});
+S.push({type:"end",day:T.days.length-1});
+const icons={pin:'<svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  up:'<svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>',chk:'<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  grid:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
+  map:'<svg viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>'};
+const credit=s=>`<p class="credit"><a href="${esc(s.src)}" target="_blank" rel="noopener">Foto: ${esc(s.credit)}</a></p>`;
+const dirs=s=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.name+", Roma")}`;
+function body(st,k){
+  const d=T.days[st.day],s=st.i!=null?d.stops[st.i]:null;
+  switch(st.type){
+  case "cover":{
+    const pics=all.slice(0,12);const ci=pics.findIndex(p=>p.id===T.cover);
+    return {cls:"cover",html:`<div class="grid" style="--ox:${(ci%3)*50}%;--oy:${Math.floor(ci/3)*33}%">${pics.map((p,j)=>`<img src="${p.img}-800.webp" alt="" style="--fx:${(Math.random()*160-80)|0}px;--fy:${(Math.random()*200-100)|0}px;--fr:${(Math.random()*30-15)|0}deg;transition-delay:${(j*0.05).toFixed(2)}s">`).join("")}</div>
+      <img class="kb full" src="${all[Math.max(0,ci)].img}-1280.webp" alt="${esc(all[Math.max(0,ci)].name)}"><div class="shade full"></div>
+      <div class="mast">${LOGO}<b>VIVI <i>Roma</i></b></div>
+      <div class="cv"><h1 aria-label="${esc(T.title)}"><span class="ln"><span>${esc(t1)}</span></span><span class="ln"><span><em>${esc(rest.join(" "))}</em></span></span></h1>
+      <ul><li><span>Il tuo viaggio</span><span>${esc(T.meta)}</span></li><li><span>Il tema</span><span>${esc(T.theme.replace(/^3 giorni /,""))}</span></li><li><span>Il passo</span><span>${esc(T.feats[0])}</span></li></ul>
+      <span class="hint"><i></i>Tocca per sfogliare</span></div>`,label:"",dark:false};}
+  case "brief":return {cls:"brief",html:`<div class="pad rise"><p class="k" style="color:#fff">In breve</p><h2>${esc(T.meta)}</h2>
+      <div class="nums">${T.stats.map(x=>`<div><b data-n="${esc(x.n)}">0</b><span>${esc(x.l)}</span></div>`).join("")}</div>
+      <ul class="chips">${T.pills.concat(T.feats).map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+      <div class="acts"><button class="act ${saved?"saved":""}" type="button" data-a="save"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>${saved?"Salvato":"Salva"}</span></button>
+        <button class="act" type="button" data-a="Condividi: testo con il link che riapre l'itinerario (come nell'app)."><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v7h14v-7"/></svg>Condividi</button>
+        <button class="act" type="button" data-a="PDF: stampa dell'itinerario completo (come nell'app)."><svg viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>PDF</button>
+        <button class="act" type="button" data-a="Modifica: torna al quiz con le risposte date (come nell'app)."><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Modifica</button></div>
+      <details class="know"><summary>Da sapere</summary><ul>${T.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></details></div>`,label:"Il tuo viaggio",dark:false};
+  case "day":return {cls:"dayc",html:`<div class="pad rise"><div class="arches">${d.stops.slice(0,3).map(p=>`<div class="arch"><img src="${p.img}-800.webp" alt=""></div>`).join("")}</div>
+      <p class="k">${esc(d.kicker)}</p><h2>${esc(d.title)}</h2><p class="lead">${esc(d.intro)}</p><ul class="facts">${d.facts.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`,label:d.kicker,dark:true};
+  case "transit":{const p=d.stops[st.i-1];return {cls:"transit",html:`<div class="vmh"></div><div class="tr-card rise"><p class="k">Verso la tappa ${st.i+1}</p><h3>${esc(p.name)} → ${esc(s.name)}</h3><p>${esc(s.leg)}. Per il percorso a piedi usa «Indicazioni».</p></div>`,label:d.kicker,dark:true};}
+  case "brk":return {cls:"brk",html:`<div class="pad rise" style="padding-top:calc(var(--sat) + 150px)"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#C8102E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 4h-2M7 3v2M11 3v2"/></svg>
+      <h2 style="font:800 44px/1 'Playfair Display',serif;margin:14px 0">${esc(d.brk.title)}</h2><p style="font-size:17px;color:#3B3E45">${esc(d.brk.text)}</p></div>`,label:d.kicker,dark:true};
+  case "end":return {cls:"endc",html:`<div class="pad rise"><p class="k" style="color:#FF5A6E">Fine del viaggio</p><h2>Non visitare Roma. <em style="color:#FF5A6E">Vivila.</em></h2><div class="vmh"></div>
+      <p id="endV" style="color:rgba(255,255,255,.75)"></p><p style="font-size:12px;color:rgba(255,255,255,.55)">Itinerario reale generato dal motore di VIVI Roma. Mappa © OpenStreetMap, stile Protomaps; linee in linea d'aria, non percorsi a piedi. Foto da Wikimedia Commons: ${all.map(x=>`<a style="color:inherit" href="${esc(x.src)}" target="_blank" rel="noopener">${esc(x.name)} (${esc(x.credit)})</a>`).join(", ")}.</p></div>`,label:"",dark:false};
+  case "stop":{
+    const comp=["full","arc","paper"][(st.day+st.i)%3],v=visited.has(st.day+"-"+st.i);
+    const tx=`<div class="st-tx rise"><span class="st-n" aria-hidden="true">${st.i+1}</span><p class="k" style="color:${comp==="paper"?"var(--red)":"#fff"}">${esc(s.area)}</p><h2>${esc(s.name)}</h2>
+      <ul class="ess">${s.ess.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p>${esc(s.desc)}</p>
+      <div class="row"><button class="btn red" type="button" data-a="sheet">${icons.up}Scheda</button><a class="btn ghost" href="${dirs(s)}" target="_blank" rel="noopener">${icons.pin}Indicazioni</a><button class="btn ghost" type="button" data-a="vis" aria-pressed="${v}">${icons.chk}Visitata</button></div></div>`;
+    const kb=`<img class="kb" src="${s.img}-1280.webp" srcset="${srcset(s)}" sizes="${desk.matches?"460px":"100vw"}" alt="${esc(s.name)}" style="--kx:${k%2?-1.5:1.5}%">`;
+    let h="";
+    if(comp==="full")h=`${kb}<div class="shade"></div>${tx}`;
+    if(comp==="arc")h=`<div class="win">${kb}</div>${tx.replace('<span class="st-n"','<span class="st-n" style="display:none"')}<span class="st-n" aria-hidden="true">${st.i+1}</span>`;
+    if(comp==="paper")h=`<div class="big">${kb}</div><div class="inset"><img src="${s.img}-800.webp" alt=""></div>${tx}`;
+    return {cls:"stop "+comp+(v?" vis":""),html:h+`<span class="stamp" aria-hidden="true">Visitata</span>`+credit(s),label:d.kicker+" · Tappa "+(st.i+1)+" di "+d.stops.length,dark:comp==="paper"};}
+  }
+}
+/* ---------- motore delle storie ---------- */
+const stage=$("#stage");let k=0,el=null,busy=false,miniMap=null;
+function barsHTML(){
+  const st=S[k];const group=S.map((x,j)=>j).filter(j=>S[j].day===st.day);
+  return `<div class="bars">${group.map(j=>{const x=S[j];const v=x.type==="stop"&&visited.has(x.day+"-"+x.i);return `<i class="${j<k?"d":j===k?"c":""} ${v?"v":""}"></i>`;}).join("")}</div>`;
+}
+function render(n,dir){
+  const st=S[n],b=body(st,n),node=document.createElement("section");
+  node.className="story "+b.cls+(b.dark?" dark":"");node.setAttribute("aria-label",b.label||T.title);
+  const tool=`<div class="top"><span class="lbl">${b.label?`<small>${esc(T.title)}</small>${esc(b.label)}`:""}</span>
+     <button class="ib" type="button" data-a="map" aria-label="Mappa della giornata">${icons.map}</button><button class="ib" type="button" data-a="over" aria-label="Tutte le tappe">${icons.grid}</button></div>`;
+  node.innerHTML=b.html+`<button class="tap l" type="button" aria-label="Indietro"></button><button class="tap r" type="button" aria-label="Avanti"></button>`;
+  k=n;node.insertAdjacentHTML("beforeend",barsHTML()+tool);
+  return node;
+}
+function go(n,{instant}={}){
+  if(busy||n<0||n>=S.length)return;
+  const dir=n>k?1:-1,crossDay=el&&S[n].day!==S[k].day&&S[n].day>=0&&S[k].day>=0;
+  const old=el,node=render(n,dir);stage.append(node);el=node;
+  if(miniMap){miniMap=null;}
+  const done=()=>{if(old)old.remove();busy=false;afterShow();};
+  if(RM||instant||!old){done();requestAnimationFrame(()=>node.classList.add("live"));return;}
+  busy=true;
+  if(crossDay){
+    /* cambio di giornata: rotazione a cubo */
+    node.animate([{transform:`rotateY(${dir*90}deg) translateZ(0)`,transformOrigin:dir>0?"0% 50%":"100% 50%"},{transform:"rotateY(0)",transformOrigin:dir>0?"0% 50%":"100% 50%"}],{duration:700,easing:"cubic-bezier(.6,0,.2,1)"});
+    old.animate([{transform:"rotateY(0)",transformOrigin:dir>0?"100% 50%":"0% 50%",filter:"brightness(1)"},{transform:`rotateY(${-dir*90}deg)`,transformOrigin:dir>0?"100% 50%":"0% 50%",filter:"brightness(.4)"}],{duration:700,easing:"cubic-bezier(.6,0,.2,1)"}).onfinish=done;
+  }else{
+    node.animate([{opacity:0,transform:`translateX(${dir*8}%) scale(1.04)`},{opacity:1,transform:"none"}],{duration:480,easing:"cubic-bezier(.2,.8,.2,1)"});
+    old.animate([{opacity:1,transform:"none"},{opacity:0,transform:`translateX(${-dir*6}%) scale(.96)`}],{duration:420,easing:"ease"}).onfinish=done;
+  }
+  requestAnimationFrame(()=>node.classList.add("live"));
+}
+function afterShow(){
+  const st=S[k];
+  const img=el.querySelector(".kb, img");$("#bd").style.backgroundImage=img?`url("${img.getAttribute("src")}")`:"";
+  if(st.type==="cover")playCover();
+  if(st.type==="brief")el.querySelectorAll(".nums b").forEach(b=>countUp(b,+b.dataset.n,900));
+  if(st.type==="transit"){
+    const m=makeMap(el.querySelector(".vmh"),{});miniMap=m;
+    const p=[m.dayPts(st.day)[st.i-1],m.dayPts(st.day)[st.i]];
+    m.showDay(st.day,{pins:false});T.days[st.day].stops.forEach((_,j)=>{m.setPin(st.day,j,"hid",j!==st.i-1&&j!==st.i);m.setPin(st.day,j,"visited",visited.has(st.day+"-"+j));});
+    m.route(st.day,st.i-1,{draw:0});m.fit(p,{pad:90,dur:0,inset:{top:120,bottom:170}});
+    m.popPins(st.day,{stagger:.2,delay:.1});m.active(st.day,st.i);
+    setTimeout(()=>m.route(st.day,st.i,{draw:1.4}),RM?0:450);
+  }
+  if(st.type==="end"){
+    const m=makeMap(el.querySelector(".vmh"),{note:false});m.showDay(null,{stagger:.06,delay:.3});T.days.forEach((_,d)=>m.route(d,0,{draw:0}));
+    m.fit(m.allPts(),{pad:24,dur:0});visited.forEach(x=>{const [a,b]=x.split("-").map(Number);m.setPin(a,b,"visited",true);});
+    T.days.forEach((d,di)=>setTimeout(()=>m.route(di,d.stops.length-1,{draw:1.2}),RM?0:400+di*900));
+    $("#endV").textContent=visited.size?`Hai segnato ${visited.size} tappe su 12 come visitate.`:"Segna le tappe come visitate per vedere qui i tuoi progressi.";
+  }
+  syncSide();
+}
+function playCover(){
+  const c=el;if(!c.classList.contains("cover"))return;
+  if(RM){c.classList.add("a1","a3");c.querySelector(".grid").style.opacity=0;return;}
+  setTimeout(()=>c.classList.add("a1"),60);setTimeout(()=>c.classList.add("a2"),1500);setTimeout(()=>{c.classList.add("a3");},2300);
+}
+/* ---------- interazioni ---------- */
+stage.addEventListener("click",e=>{
+  const a=e.target.closest("[data-a]"),st=S[k];
+  if(e.target.closest(".tap.r")){next();return;}
+  if(e.target.closest(".tap.l")){prev();return;}
+  if(!a)return;const act=a.dataset.a;
+  if(act==="save"){saved=!saved;a.classList.toggle("saved",saved);a.lastChild.textContent=saved?"Salvato":"Salva";toast(saved?"Salvato in «I miei viaggi» su questo dispositivo.":"Rimosso dai viaggi del prototipo.");return;}
+  if(act==="vis"){const key=st.day+"-"+st.i,on=!visited.has(key);on?visited.add(key):visited.delete(key);a.setAttribute("aria-pressed",String(on));el.classList.toggle("vis",on);
+    el.querySelector(".bars").outerHTML=barsHTML();sMap.setPin(st.day,st.i,"visited",on);let up=-1;while(visited.has(st.day+"-"+(up+1)))up++;sMap.visitedPath(st.day,up);syncSide();
+    if(on&&navigator.vibrate)try{navigator.vibrate(12);}catch(x){}toast(on?"Tappa segnata come visitata.":"Tappa non più visitata.");return;}
+  if(act==="sheet"){openSheet();return;}
+  if(act==="map"){openMap();return;}
+  if(act==="over"){openOver();return;}
+  if(act==="close"){a.closest(".sheet,.over").classList.remove("open");return;}
+  toast(act);
+});
+function next(){if(S[k].type==="cover"&&!el.classList.contains("a3")&&!RM){el.classList.add("a1","a2","a3");return;}go(k+1);}
+function prev(){go(k-1);}
+/* swipe */
+let sx=null,sy=null;
+stage.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+stage.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev();}else if(dy<-70&&S[k].type==="stop")openSheet();},{passive:true});
+addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;
+  if(e.key==="ArrowRight")next();if(e.key==="ArrowLeft")prev();if(e.key==="m"||e.key==="M")openMap();
+  if(e.key==="Escape")$$(".sheet.open,.over.open").forEach(x=>x.classList.remove("open"));});
+$("#navN").onclick=next;$("#navP").onclick=prev;
+/* scheda dal basso */
+function openSheet(){
+  const st=S[k],s=T.days[st.day].stops[st.i];
+  let sh=el.querySelector(".sheet");if(!sh){sh=document.createElement("div");sh.className="sheet";sh.setAttribute("role","dialog");sh.setAttribute("aria-label","Scheda di "+s.name);el.append(sh);}
+  sh.innerHTML=`<div class="grab"></div><p class="k">${esc(s.area)} · Tappa ${st.i+1}</p><h3>${esc(s.name)}</h3>${s.detail.map((b,j)=>`<div class="box ${j===0?"gem":""}"><b>${esc(b.t)}</b>${esc(b.x)}</div>`).join("")}
+    <ul class="why">${s.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
+    <div class="row" style="margin-top:14px"><a class="btn red" href="${dirs(s)}" target="_blank" rel="noopener">${icons.pin}Indicazioni</a><button class="btn" style="background:var(--soft)" type="button" data-a="close">Chiudi</button></div>`;
+  requestAnimationFrame(()=>sh.classList.add("open"));sh.querySelector("[data-a=close]").focus();
+}
+/* panoramica: tutte le tappe */
+function openOver(){
+  let o=el.querySelector(".over");if(!o){o=document.createElement("div");o.className="over";o.setAttribute("role","dialog");o.setAttribute("aria-label","Tutte le tappe");el.append(o);}
+  o.innerHTML=`<button class="ib close" type="button" data-a="close" aria-label="Chiudi">${icons.x}</button><h2>${esc(T.title)}</h2><p style="color:rgba(255,255,255,.7);margin:0">${esc(T.meta)} · ${visited.size} visitate</p>`+
+    T.days.map((d,di)=>`<h3>${esc(d.kicker)} · ${esc(d.title)}</h3><div class="mos">${d.stops.map((s,i)=>`<button type="button" class="${visited.has(di+"-"+i)?"v":""}" data-j="${S.findIndex(x=>x.type==="stop"&&x.day===di&&x.i===i)}"><img src="${s.img}-800.webp" alt="" loading="lazy"><span>${visited.has(di+"-"+i)?"✓":i+1}</span><small>${esc(s.name)}</small></button>`).join("")}</div>`).join("");
+  o.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{o.classList.remove("open");go(+b.dataset.j);});
+  requestAnimationFrame(()=>o.classList.add("open"));
+}
+/* mappa a schermo intero della giornata (dalla storia) */
+function openMap(){
+  const st=S[k],di=Math.max(0,st.day);
+  let o=el.querySelector(".over");if(!o){o=document.createElement("div");o.className="over";el.append(o);}
+  o.setAttribute("role","dialog");o.setAttribute("aria-label","Mappa della giornata");
+  o.style.padding="0";o.innerHTML=`<div class="vmh" style="position:absolute;inset:0"></div><button class="ib close" type="button" data-a="close" aria-label="Chiudi la mappa" style="z-index:5;background:#fff;color:#16171B">${icons.x}</button>`;
+  requestAnimationFrame(()=>{o.classList.add("open");
+    const m=makeMap(o.querySelector(".vmh"),{pan:true,onPin:(d,i)=>{o.classList.remove("open");go(S.findIndex(x=>x.type==="stop"&&x.day===d&&x.i===i));}});
+    visited.forEach(x=>{const [a,b]=x.split("-").map(Number);m.setPin(a,b,"visited",true);});
+    m.showDay(di,{stagger:.12,delay:.3});m.fit(m.dayPts(di),{pad:60,dur:0,inset:{top:120}});m.route(di,0,{draw:0});
+    if(st.type==="stop")m.active(di,st.i);
+    setTimeout(()=>m.route(di,T.days[di].stops.length-1,{draw:1.4}),RM?0:500);});
+}
+/* ---------- computer: giornate e mappa ai lati ---------- */
+$("#sT").innerHTML=`${esc(t1)} <em>${esc(rest.join(" "))}</em>`;$("#sM").textContent=T.meta+" · "+T.theme;
+$("#sDays").innerHTML=T.days.map((d,di)=>`<li><button type="button" data-d="${di}"><small>${esc(d.kicker)}</small>${esc(d.title)}</button></li>`).join("");
+$$("#sDays button").forEach(b=>b.onclick=()=>go(S.findIndex(x=>x.type==="day"&&x.day===+b.dataset.d)));
+const sMap=makeMap($("#sMap"),{onPin:(d,i)=>go(S.findIndex(x=>x.type==="stop"&&x.day===d&&x.i===i))});
+let sDay=-2;
+function syncSide(){
+  const st=S[k],di=st.day<0?null:st.day;
+  $$("#sDays button").forEach((b,j)=>b.setAttribute("aria-current",String(j===di)));
+  if(!desk.matches)return;
+  if(di!==sDay){sDay=di;sMap.showDay(di,{stagger:.1,delay:.2});
+    if(di==null){sMap.fit(sMap.allPts(),{pad:20,dur:1});T.days.forEach((d,j)=>sMap.route(j,d.stops.length-1,{draw:1.2}));}
+    else{sMap.fit(sMap.dayPts(di),{pad:40,dur:1});sMap.route(di,0,{draw:0});}}
+  if(di!=null){const i=st.i!=null?st.i:st.type==="brk"?T.days[di].brk.after:0;sMap.route(di,st.type==="end"?T.days[di].stops.length-1:i,{draw:1});sMap.active(di,st.type==="stop"||st.type==="transit"?st.i:-1);}
+}
+protoPanel("Concept C · Le Storie",{replay:()=>{el&&el.remove();el=null;k=0;go(0,{instant:true});}});
+go(0,{instant:true});
+}
+</script>
+</body>
+</html>

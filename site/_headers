@@ -1,0 +1,8 @@
+# Prototipi VIVI Roma Cinematic — anteprima indipendente dall'app (nessun service worker, nessuna misurazione).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Robots-Tag: noindex, nofollow
+
+/img/*
+  Cache-Control: public, max-age=86400

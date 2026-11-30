@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIVI Roma Cinematic · 3 concept</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&family=Playfair+Display:ital,wght@0,800;1,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sala di proiezione prima della scelta — tre trailer affiancati.
+   IDEA: tre locandine verticali, una per concept, da aprire e provare.
+   PICTURE: il fotogramma reale di ciascun prototipo, in formato telefono.
+   COLOUR and TYPE: nero, bianco, rosso VIVI; Playfair per il titolo, DM Sans per i testi.
+   LAYOUT: tre colonne su computer, una sotto l'altra su smartphone. */
+:root{--red:#C8102E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0E0F12;color:#fff;font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,18px)}
+.brand{display:flex;align-items:center;gap:10px;margin:0 0 28px;font-weight:800;letter-spacing:.04em}
+.brand svg{width:44px;fill:var(--red)}
+.brand i{font:italic 800 19px "Playfair Display";color:#FF5A6E}
+h1{margin:0 0 14px;max-width:16ch;font:800 clamp(40px,7vw,76px)/1 "Playfair Display",serif;letter-spacing:-.02em;text-wrap:balance}
+h1 em{color:#FF5A6E}
+.lede{max-width:64ch;margin:0;color:rgba(255,255,255,.78);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.c{display:flex;flex-direction:column;border-radius:26px;background:#17181C;border:1px solid rgba(255,255,255,.08);overflow:hidden;transition:transform .3s,border-color .3s}
+.c:hover{transform:translateY(-4px);border-color:rgba(255,90,110,.5)}
+.shot{position:relative;aspect-ratio:9/14;overflow:hidden;background:#000}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform 6s ease}
+.c:hover .shot img{transform:scale(1.04)}
+.tag{position:absolute;left:14px;top:14px;padding:6px 12px;border-radius:99px;background:var(--red);font-size:13px;font-weight:700}
+.tx{display:flex;flex-direction:column;flex:1;padding:20px 20px 22px}
+.tx h2{margin:0 0 6px;font:800 30px/1.05 "Playfair Display",serif}
+.tx p{margin:0 0 12px;color:rgba(255,255,255,.78);font-size:15px}
+.tx ul{margin:0 0 18px;padding-left:18px;color:rgba(255,255,255,.72);font-size:14px}
+.tx li{margin-bottom:4px}
+.open{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-top:auto;border-radius:99px;background:#fff;color:#16171B;font-weight:800;text-decoration:none;transition:background-color .2s,color .2s}
+.open:hover{background:var(--red);color:#fff}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:rgba(255,255,255,.7)}
+.notes b{display:block;margin-bottom:4px;color:#fff}
+@media (max-width:900px){.grid,.notes{grid-template-columns:1fr}.shot{aspect-ratio:4/5}}
+@media (prefers-reduced-motion:reduce){.c,.shot img{transition:none}}
+</style>
+</head>
+<body>
+<main class="band">
+  <p class="brand"><svg viewBox="0 0 64 44" aria-hidden="true"><path fill-rule="evenodd" d="M2 40V17Q32 1 62 17V40ZM4 38.2V31.55A2.6 2.6 0 0 1 9.2 31.55V38.2ZM4 26.8V21.95A2.6 2.6 0 0 1 9.2 21.95V26.8ZM12.47 38.2V30.91A2.6 2.6 0 0 1 17.67 30.91V38.2ZM12.47 26.8V20.2A2.6 2.6 0 0 1 17.67 20.2V26.8ZM20.93 38.2V30.53A2.6 2.6 0 0 1 26.13 30.53V38.2ZM20.93 26.8V19.15A2.6 2.6 0 0 1 26.13 19.15V26.8ZM29.4 38.2V30.4A2.6 2.6 0 0 1 34.6 30.4V38.2ZM29.4 26.8V18.8A2.6 2.6 0 0 1 34.6 18.8V26.8ZM37.87 38.2V30.53A2.6 2.6 0 0 1 43.07 30.53V38.2ZM37.87 26.8V19.15A2.6 2.6 0 0 1 43.07 19.15V26.8ZM46.33 38.2V30.91A2.6 2.6 0 0 1 51.53 30.91V38.2ZM46.33 26.8V20.2A2.6 2.6 0 0 1 51.53 20.2V26.8ZM54.8 38.2V31.55A2.6 2.6 0 0 1 60 31.55V38.2ZM54.8 26.8V21.95A2.6 2.6 0 0 1 60 21.95V26.8ZM0 41.6h64v2.4H0Z"/></svg>VIVI <i>Roma</i> · Cinematic</p>
+  <h1>Tre modi di <em>vivere</em> lo stesso viaggio</h1>
+  <p class="lede">Tre prototipi interattivi dell'itinerario, molto diversi tra loro, costruiti sullo stesso viaggio reale generato dal motore di VIVI Roma: coppia, prima volta, 3 giorni e 12 tappe. Aprili, meglio dal telefono, e prova aperture, transizioni, mappa, schede e tappe visitate.</p>
+  <div class="grid">
+    <article class="c">
+      <div class="shot"><img src="img/poster-a.webp" alt="Concept A: una tappa a tutto schermo con la scheda che scorre sopra la foto"><span class="tag">A</span></div>
+      <div class="tx"><h2>Il Film</h2>
+        <p>Il viaggio come un film da scorrere: trailer, titoli di testa, capitoli e scene.</p>
+        <ul><li>Apertura «trailer» con le 12 foto e titolo lettera per lettera</li><li>Ogni giornata è un capitolo con collage in parallasse</li><li>Ogni tappa è una scena: foto fissa, testo che scorre sopra</li><li>La mappa disegna il percorso mentre scorri; su smartphone si apre a cerchio</li><li>Timbro «Visitata» e barra di avanzamento</li></ul>
+        <a class="open" href="concept-a.html">Apri il concept A →</a></div>
+    </article>
+    <article class="c">
+      <div class="shot"><img src="img/poster-b.webp" alt="Concept B: mappa di Roma con il percorso e una card fotografica della tappa"><span class="tag">B</span></div>
+      <div class="tx"><h2>La città viva</h2>
+        <p>La mappa è il palcoscenico: le card guidano la telecamera sulla città.</p>
+        <ul><li>Apertura con Roma dall'alto e i tre percorsi che si disegnano</li><li>Scorrendo le card la telecamera vola alla tappa</li><li>Cambio di giornata: il percorso si riavvolge e ne nasce un altro</li><li>La card si dilata nella scheda del luogo</li><li>Anelli di avanzamento per giorno, tratti visitati in linea piena</li></ul>
+        <a class="open" href="concept-b.html">Apri il concept B →</a></div>
+    </article>
+    <article class="c">
+      <div class="shot"><img src="img/poster-c.webp" alt="Concept C: storia del Pantheon in una finestra ad arco su campo rosso"><span class="tag">C</span></div>
+      <div class="tx"><h2>Le Storie</h2>
+        <p>Una rivista da sfogliare con il pollice, una pagina per ogni momento.</p>
+        <ul><li>Copertina che si compone da un collage di 12 foto</li><li>Composizioni che cambiano: pieno schermo, arco romano, doppia foto</li><li>«Verso la prossima tappa»: mini-mappa con il tratto che si disegna</li><li>Cambio di giornata con rotazione 3D</li><li>Panoramica a mosaico con le tappe visitate</li></ul>
+        <a class="open" href="concept-c.html">Apri il concept C →</a></div>
+    </article>
+  </div>
+  <div class="notes">
+    <p><b>Dati reali</b>Tappe, testi, tempi, costi e distanze vengono dall'itinerario generato dal motore attuale, senza modifiche. Le foto sono quelle dell'app, con licenze già verificate e crediti visibili.</p>
+    <p><b>Mappa onesta</b>Mappa reale di Roma (© OpenStreetMap, stile Protomaps come nell'app). Le linee tra le tappe sono tratti in linea d'aria, dichiarati come tali, non percorsi a piedi calcolati.</p>
+    <p><b>Come provarli</b>In alto in ogni prototipo: «Ripeti apertura» e «Movimento ridotto», per vedere la versione senza animazioni (attiva anche da sola se il dispositivo lo chiede). Salva, Condividi, PDF e Modifica qui mostrano solo un avviso.</p>
+  </div>
+</main>
+<script>try{navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});}catch(e){}</script>
+</body>
+</html>
