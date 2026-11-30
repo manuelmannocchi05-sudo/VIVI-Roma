@@ -59,6 +59,9 @@ const ICON_PATHS={
   share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
   trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
   coin:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  walk:'<circle cx="13.5" cy="4.5" r="1.8"/><path d="M10 21l2.2-6.2L9.5 12l1.3-4.5 3.8 3 3 .9M9.2 12.2 7 16.5l-3 .8M12.2 14.8 15 17l1 4"/>',
+  route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   ticket:'<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',
   closed:'<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',
@@ -419,29 +422,41 @@ function renderCover(plan,a){
     credit.hidden=false;
   }else credit.hidden=true;
 }
+/* Titolo della copertina nello stile dello slogan: «Roma *per due*», «La tua Roma, *a modo tuo*».
+   Il testo resta quello della traduzione (textContent invariato), cambia solo l'evidenza grafica. */
+function setTitle(h,txt){
+  const k=txt.lastIndexOf(", "),sp=txt.indexOf(" ");
+  const cut=k>0?k+1:sp;
+  if(cut<1){h.textContent=txt;return;}
+  h.replaceChildren(el("span",{text:txt.slice(0,cut)})," ",el("em",{text:txt.slice(cut).trim()}));
+}
 function renderResults(){
   const a=state.answers,plan=state.plan;
   const all=plan.days.flatMap(d=>d.stops);
   /* Titolo e testi: solo dalle risposte del quiz e dai dati dell'itinerario. */
-  $("#resultTitle").textContent=t("res.cover.title."+a.company);
+  setTitle($("#resultTitle"),t("res.cover.title."+a.company));
+  $("#resMeta").textContent=durationLabel(a)+" · "+t("res.stops",{n:all.length});
   $("#resultTheme").textContent=coverTheme(a);
   const span=a.duration==="half"?t("res.span.half"):plan.days.length===1?t("res.span.one"):t("res.span.days",{n:plan.days.length});
   const who=t("res.who."+a.company)+(a.company==="family"&&a.kids==="yes"?t("res.who.kids"):"")+" "+t("res.fam."+a.familiarity);
   const moods=listText(moodLabels(a).map(lowerFirst));
   $("#resultSubtitle").textContent=t("res.cover.intro",{stops:all.length,span,who,moods})+" "+[paceLabel(a.pace),answerLabel("walking",a.walking),answerLabel("budget",a.budget)].join(" · ")+".";
   const pills=$("#pills");pills.replaceChildren();
+  a.interests.forEach(i=>pills.append(el("span",{class:"pill"},icon(CAT_ICON[i]||"star"),interestLabel(i))));
   moodLabels(a).forEach(x=>pills.append(el("span",{class:"pill pill-mood",text:x})));
-  a.interests.map(interestLabel).forEach(x=>pills.append(el("span",{class:"pill",text:x})));
+  /* caratteristiche del viaggio: solo le risposte del quiz */
+  const feat=(ic,x)=>el("li",null,icon(ic),el("span",{text:x}));
+  $("#resFeats").replaceChildren(feat("clock",paceLabel(a.pace)),feat("walk",answerLabel("walking",a.walking)),feat("coin",answerLabel("budget",a.budget)));
   renderCover(plan,a);
   const free=all.filter(s=>s.fee==="free").length;
   const toCheck=all.length-free;
   const walk=plan.days.reduce((s,d)=>s+d.walkKm,0);
-  const stat=(b,x)=>el("div",null,el("b",{text:b}),el("span",{text:x}));
+  const stat=(ic,b,x)=>el("div",null,icon(ic),el("b",{text:b}),el("span",{text:x}));
   $("#tripStats").replaceChildren(
-    stat(String(plan.days.length),t("res.stat.days",{n:plan.days.length})),
-    stat(String(all.length),t("res.stat.stops")),
-    stat(String(free),t("res.stat.free")),
-    stat(String(toCheck),t("res.stat.check")));
+    stat("calendar",String(plan.days.length),t("res.stat.days",{n:plan.days.length})),
+    stat("pin",String(all.length),t("res.stat.stops")),
+    stat("ticket",String(free),t("res.stat.free")),
+    stat("coin",String(toCheck),t("res.stat.check")));
   const notes=$("#notes");notes.replaceChildren();
   const nl=plan.notes.map(n=>t("note."+n.k,n)).concat([t("res.noteData",{km:num1(walk)})]);
   nl.forEach(x=>notes.append(el("li",{text:x})));
@@ -474,17 +489,20 @@ function renderDay(day,di,total){
     el("p",{class:"areas",text:day.stops.length>1?(()=>{const f=day.stops[0],l=day.stops[day.stops.length-1],via=day.areas.filter(x=>x!==f.area&&x!==l.area&&x!==f.name&&x!==l.name).map(areaText);
       return via.length?t("res.dayIntroVia",{first:f.name,last:l.name,areas:listText(via,3)}):t("res.dayIntro",{first:f.name,last:l.name});})():t("res.dayIntroOne",{first:day.stops[0].name})}),
     el("ul",{class:"day-facts"},
-      el("li",{text:t("res.stops",{n:day.stops.length})}),
-      el("li",{text:t("res.visits",{min:numHalf(day.minMins),max:numHalf(day.maxMins)})}),
-      el("li",{text:t("res.distance",{km:num1(day.walkKm)})})));
+      el("li",null,icon("pin"),t("res.stops",{n:day.stops.length})),
+      el("li",null,icon("clock"),t("res.visits",{min:numHalf(day.minMins),max:numHalf(day.maxMins)})),
+      el("li",null,icon("route"),t("res.distance",{km:num1(day.walkKm)}))),
+    /* indice delle tappe: salta alla tappa (e la evidenzia sulla mappa) */
+    day.stops.length>1?el("nav",{class:"stop-index","aria-label":t("res.indexAria")},el("ol",null,day.stops.map((p,i)=>el("li",null,
+      el("button",{type:"button",lang:"it",onclick:()=>jumpToStop(di,i)},el("span",{class:"si-n","aria-hidden":"true",text:String(i+1)}),el("span",{class:"si-t",text:p.name})))))):null);
   const list=el("ol",{class:"stops","aria-label":t("res.indexAria")});
   const breakAfter=day.stops.length>=3?Math.floor(day.stops.length/2):-1;
   const bt=state.answers.budget==="low"?t("res.break.low"):state.answers.budget==="high"?t("res.break.high"):"";
   day.stops.forEach((p,i)=>{
-    const li=el("li",{class:"stop-item"});
+    const li=el("li",{class:"stop-item","data-n":String(i+1)});
     /* distanza in linea d'aria calcolata dalle coordinate: nessun tempo o percorso stradale inventato */
     if(i>0)li.append(el("p",{class:"leg"+(p.transit?" leg-transit":"")},
-      el("span",null,t("res.leg",{dist:fmtKm(p.legKm)}),p.transit?el("strong",{text:t("res.transit")}):null)));
+      el("span",null,icon(p.transit?"route":"walk"),el("span",{class:"leg-t"},t("res.leg",{dist:fmtKm(p.legKm)}),p.transit?el("strong",{text:t("res.transit")}):null))));
     li.append(renderStop(p,di,i));
     if(i+1===breakAfter&&i<day.stops.length-1){
       li.append(el("div",{class:"break"},icon("coffee"),el("div",null,
@@ -495,7 +513,7 @@ function renderDay(day,di,total){
   });
   const nav=total>1?el("div",{class:"day-nav"},
     di>0?el("button",{type:"button",class:"btn btn-line",text:t("res.dayPrev",{n:di}),onclick:()=>showDay(di-1,{scroll:true})}):el("span"),
-    di<total-1?el("button",{type:"button",class:"btn btn-wine",text:t("res.dayNext",{n:di+2}),onclick:()=>showDay(di+1,{scroll:true})}):null):null;
+    di<total-1?el("button",{type:"button",class:"btn btn-red",onclick:()=>showDay(di+1,{scroll:true})},t("res.dayNext",{n:di+2}),el("span",{class:"arrow","aria-hidden":"true",text:"→"})):null):null;
   return el("section",{class:"day",id:"day-"+di,role:"tabpanel","aria-labelledby":total>1?"tab-"+di:null,"aria-label":total===1?t("res.singleAria"):null,hidden:di!==state.active},head,list,nav);
 }
 function budgetBox(p){
@@ -634,6 +652,14 @@ function showDay(i,{scroll}={}){
   const tb=$("#tab-"+i);if(tb&&tb.scrollIntoView)tb.scrollIntoView({block:"nearest",inline:"center",behavior:reduceMotion()?"auto":"smooth"});
   /* cambiando giornata più in basso nella pagina, si riparte dall'inizio della giornata */
   if(scroll){const target=$("#day-"+i);if(target&&target.getBoundingClientRect().top<appBarH())scrollToEl(target,"start");}
+}
+/* Indice delle tappe: porta alla scheda nell'elenco e la evidenzia sulla mappa (computer). Non cambia la tappa corrente. */
+function jumpToStop(di,i){
+  const c=$("#stop-"+di+"-"+(i+1));if(!c)return;
+  selectStop(di,i,{pan:true,from:"index"});
+  const y=c.getBoundingClientRect().top+window.scrollY-appBarH()-($("#dayBar")&&!$("#dayBar").hidden?$("#dayBar").offsetHeight:0)-12;
+  window.scrollTo({top:Math.max(0,y),behavior:reduceMotion()?"auto":"smooth"});
+  c.focus({preventScroll:true});
 }
 /* Tappa corrente: quella a cui si è arrivati camminando. «Successiva» la fa avanzare e apre la scheda della nuova tappa.
    Non registra nulla di definitivo: vale per questa sessione dell'itinerario. */
@@ -1659,6 +1685,7 @@ function initApp(){
   $("#curOpen").addEventListener("click",()=>openStop(state.active,state.cur[state.active]));
   $("#curNext").addEventListener("click",goNextStop);
   $("#curMap").addEventListener("click",openMapView);
+  $("#resMapBtn").addEventListener("click",openMapView);
   $("#mapList").addEventListener("click",()=>{const st=histState();if(st&&st.from==="itinerario")history.back();else navigate("itinerario");});
   initSheet();initCarousel();
   $("#heroSample").addEventListener("click",openSample);
