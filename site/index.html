@@ -40,6 +40,18 @@ h1 em{color:#FF5A6E}
 .open:hover{background:var(--red);color:#fff}
 .notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:rgba(255,255,255,.7)}
 .notes b{display:block;margin-bottom:4px;color:#fff}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;margin-top:40px;overflow:hidden;border-radius:30px;background:linear-gradient(135deg,#C8102E,#7E0A1D);box-shadow:0 30px 80px rgba(200,16,46,.25)}
+.feat .shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:22px;background:rgba(0,0,0,.15)}
+.feat .shots img{width:100%;aspect-ratio:390/779;object-fit:cover;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.feat .ft{display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,4vw,48px)}
+.feat .new{align-self:flex-start;margin:0 0 14px;padding:6px 12px;border-radius:99px;background:#fff;color:#C8102E;font-size:13px;font-weight:800}
+.feat h2{margin:0 0 10px;font:800 clamp(34px,4.4vw,52px)/1 "Playfair Display",serif}
+.feat p{margin:0 0 14px;color:rgba(255,255,255,.9);font-size:16px}
+.feat ul{margin:0 0 22px;padding-left:18px;color:rgba(255,255,255,.88);font-size:15px}
+.feat .open{align-self:flex-start;padding:0 26px;background:#fff;color:#C8102E}
+.feat .open:hover{background:#16171B;color:#fff}
+.sub{margin:48px 0 0;font:800 24px/1.1 "Playfair Display",serif}
+@media (max-width:900px){.feat{grid-template-columns:1fr}}
 @media (max-width:900px){.grid,.notes{grid-template-columns:1fr}.shot{aspect-ratio:4/5}}
 @media (prefers-reduced-motion:reduce){.c,.shot img{transition:none}}
 </style>
@@ -47,8 +59,16 @@ h1 em{color:#FF5A6E}
 <body>
 <main class="band">
   <p class="brand"><svg viewBox="0 0 64 44" aria-hidden="true"><path fill-rule="evenodd" d="M2 40V17Q32 1 62 17V40ZM4 38.2V31.55A2.6 2.6 0 0 1 9.2 31.55V38.2ZM4 26.8V21.95A2.6 2.6 0 0 1 9.2 21.95V26.8ZM12.47 38.2V30.91A2.6 2.6 0 0 1 17.67 30.91V38.2ZM12.47 26.8V20.2A2.6 2.6 0 0 1 17.67 20.2V26.8ZM20.93 38.2V30.53A2.6 2.6 0 0 1 26.13 30.53V38.2ZM20.93 26.8V19.15A2.6 2.6 0 0 1 26.13 19.15V26.8ZM29.4 38.2V30.4A2.6 2.6 0 0 1 34.6 30.4V38.2ZM29.4 26.8V18.8A2.6 2.6 0 0 1 34.6 18.8V26.8ZM37.87 38.2V30.53A2.6 2.6 0 0 1 43.07 30.53V38.2ZM37.87 26.8V19.15A2.6 2.6 0 0 1 43.07 19.15V26.8ZM46.33 38.2V30.91A2.6 2.6 0 0 1 51.53 30.91V38.2ZM46.33 26.8V20.2A2.6 2.6 0 0 1 51.53 20.2V26.8ZM54.8 38.2V31.55A2.6 2.6 0 0 1 60 31.55V38.2ZM54.8 26.8V21.95A2.6 2.6 0 0 1 60 21.95V26.8ZM0 41.6h64v2.4H0Z"/></svg>VIVI <i>Roma</i> · Cinematic</p>
-  <h1>Tre modi di <em>vivere</em> lo stesso viaggio</h1>
-  <p class="lede">Tre prototipi interattivi dell'itinerario, molto diversi tra loro, costruiti sullo stesso viaggio reale generato dal motore di VIVI Roma: coppia, prima volta, 3 giorni e 12 tappe. Aprili, meglio dal telefono, e prova aperture, transizioni, mappa, schede e tappe visitate.</p>
+  <h1>Quattro modi di <em>vivere</em> lo stesso viaggio</h1>
+  <p class="lede">Prototipi interattivi della presentazione dell'itinerario, costruiti sullo stesso viaggio reale generato dal motore di VIVI Roma: coppia, prima volta, 3 giorni e 12 tappe. Aprili, meglio dal telefono, e prova aperture, transizioni, mappa, schede e tappe visitate.</p>
+  <section class="feat" aria-labelledby="fdT">
+    <div class="shots"><img src="img/poster-d.webp" alt="Concept D: la facciata del Colosseo con le 12 tappe negli archi"><img src="img/poster-d2.webp" alt="Concept D: copertina Roma per due sulla Fontana di Trevi"></div>
+    <div class="ft"><span class="new">Nuovo · il meglio dei tre</span><h2 id="fdT">D · Cinematic Experience</h2>
+      <p>Una rivelazione da cinema alla fine del quiz, poi una guida semplice per la visita.</p>
+      <ul><li>Le tue risposte si fondono in un lampo rosso</li><li>La facciata del Colosseo del logo: 12 archi, 12 tappe; scorrendo si entra in un arco</li><li>Tre giorni come locandine in profondità, poi la mappa disegna il viaggio</li><li>Modalità visita: mappa viva, card, «Visitata» e passaggio automatico alla tappa successiva</li><li>Scheda del luogo in un arco, fine giornata celebrata, progressi ricordati sul dispositivo</li></ul>
+      <a class="open" href="concept-d.html">Apri il concept D →</a></div>
+  </section>
+  <h2 class="sub">I tre concept di partenza</h2>
   <div class="grid">
     <article class="c">
       <div class="shot"><img src="img/poster-a.webp" alt="Concept A: una tappa a tutto schermo con la scheda che scorre sopra la foto"><span class="tag">A</span></div>
@@ -75,7 +95,7 @@ h1 em{color:#FF5A6E}
   <div class="notes">
     <p><b>Dati reali</b>Tappe, testi, tempi, costi e distanze vengono dall'itinerario generato dal motore attuale, senza modifiche. Le foto sono quelle dell'app, con licenze già verificate e crediti visibili.</p>
     <p><b>Mappa onesta</b>Mappa reale di Roma (© OpenStreetMap, stile Protomaps come nell'app). Le linee tra le tappe sono tratti in linea d'aria, dichiarati come tali, non percorsi a piedi calcolati.</p>
-    <p><b>Come provarli</b>In alto in ogni prototipo: «Ripeti apertura» e «Movimento ridotto», per vedere la versione senza animazioni (attiva anche da sola se il dispositivo lo chiede). Salva, Condividi, PDF e Modifica qui mostrano solo un avviso.</p>
+    <p><b>Come provarli</b>In alto in ogni prototipo: «Ripeti apertura» e «Movimento ridotto», per vedere la versione senza animazioni (attiva anche da sola se il dispositivo lo chiede). Condividi, PDF e Modifica qui mostrano solo un avviso.</p>
   </div>
 </main>
 <script>try{navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});}catch(e){}</script>
