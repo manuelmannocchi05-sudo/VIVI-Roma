@@ -94,23 +94,22 @@ function optionButton(q,o,idx){
   const check=el("span",{class:"opt-check","aria-hidden":"true"});check.innerHTML=CHECK_SVG;
   const copy=el("span",{class:"opt-copy"},el("strong",{text:tx.title}),o[3]?el("small",{text:tx.desc}):null);
   const attrs=cls=>({type:"button",class:"option "+cls,"aria-pressed":"false","data-key":q.key,"data-value":o[0]});
+  const glyph=()=>{const ic=el("span",{class:"opt-icon"+(isText?" opt-glyph":""),"aria-hidden":"true"});if(isText)ic.textContent=o[1].slice(1);else ic.append(icon(o[1]));return ic;};
+  /* ritmo, camminata, budget: un indicatore di intensità (1, 2 o 3 tacche) */
+  const level=()=>{const lv=el("span",{class:"opt-level","aria-hidden":"true"});q.opts.forEach((x,i)=>lv.append(el("i",{class:i<=idx?"on":null})));return lv;};
   let btn;
   if(photo){
-    /* card fotografica: titolo sulla foto, come nelle categorie della Home */
+    /* scheda fotografica: ogni risposta ha la sua foto di Roma (file locali, licenze nei crediti) */
     const media=el("span",{class:"opt-media","aria-hidden":"true"});
     media.style.backgroundColor=photo.color;
     /* foto della scelta scaricata solo quando il quiz è aperto e la scheda sta per apparire (non al primo caricamento) */
-    lazyLoad(media,()=>media.append(photoImg(photo,"",isNarrow()?220:300)));
-    btn=el("button",attrs("opt-photo"),media,copy,check);
+    lazyLoad(media,()=>media.append(photoImg(photo,"",q.compact?(isNarrow()?110:320):q.key==="duration"&&isNarrow()?380:(isNarrow()?240:340))));
+    btn=q.compact?el("button",attrs("opt-photo opt-strip"),media,el("span",{class:"opt-body"},level(),copy),check)
+                 :el("button",attrs("opt-photo"),media,el("span",{class:"opt-body"},glyph(),copy),check);
   }else if(q.compact&&!isText){
-    /* ritmo, camminata, budget: un indicatore di intensità (1, 2 o 3 tacche) al posto dell'icona */
-    const lv=el("span",{class:"opt-level","aria-hidden":"true"});
-    q.opts.forEach((x,i)=>lv.append(el("i",{class:i<=idx?"on":null})));
-    btn=el("button",attrs("opt-row"),lv,copy,check);
+    btn=el("button",attrs("opt-row"),level(),copy,check);
   }else{
-    const ic=el("span",{class:"opt-icon","aria-hidden":"true"});
-    if(isText)ic.textContent=o[1].slice(1);else ic.append(icon(o[1]));
-    btn=el("button",attrs(q.compact?"opt-compact":"opt-tile"),q.compact?null:ic,copy,check);
+    btn=el("button",attrs(q.compact?"opt-compact":"opt-tile"),q.compact?null:glyph(),copy,check);
   }
   btn.addEventListener("click",()=>onOption(q,o[0],btn));
   return btn;
@@ -152,7 +151,7 @@ function renderBar(){
   [...bar.children].forEach((s,i)=>{s.className=i<pos?"done":i===pos?"now":"";});
   bar.setAttribute("aria-valuenow",String(pos+1));bar.setAttribute("aria-valuemax",String(v.length));
   $("#qCounter").textContent=t("quiz.counter",{n:pos+1,total:v.length});
-  const fr=$("#qzFrac");if(fr)fr.textContent=(pos+1)+"/"+v.length;
+  const fr=$("#qzFrac");if(fr)fr.textContent=t("quiz.frac",{n:pos+1,total:v.length});
   $("#crea").style.setProperty("--qz-p",String((pos+1)/v.length));
   renderRecap();
   const last=pos===v.length-1;
@@ -170,7 +169,7 @@ function renderRecap(){
   const list=$("#qzRecap");if(!list)return;
   const v=visible(),pos=v.indexOf(state.step);
   list.replaceChildren(...v.map((si,i)=>{
-    const s=STEPS[si],txt=recapText(s),cur=i===pos;
+    const s=STEPS[si],txt=i<pos?recapText(s):"",cur=i===pos;
     const st=cur?"now":txt?"done":"todo";
     const n=el("span",{class:"rc-n"});
     if(st==="done")n.innerHTML=CHECK_SVG;else n.textContent=String(i+1);
@@ -202,6 +201,8 @@ function onOption(q,value,btn){
   }
   if(btn&&!reduceMotion()){btn.classList.remove("tap");void btn.offsetWidth;btn.classList.add("tap");}
   syncOptions();$("#quizError").textContent="";
+  quizPhoto();
+  if(q.multi&&!reduceMotion()){const pill=$("#qzSel");if(pill){pill.classList.remove("bump");void pill.offsetWidth;pill.classList.add("bump");}}
   if(q.key==="company")renderBar();   /* «In famiglia» aggiunge il passaggio sui bambini: 7 invece di 6 */
 }
 function syncOptions(){
@@ -212,10 +213,20 @@ function syncOptions(){
   });
   const dq=$("#daysQ");if(dq)dq.hidden=state.answers.duration!=="multi";
   syncDur();
-  if(stepEls.length){syncSelPill();renderRecap();}
+  if(stepEls.length){syncSelPill();renderRecap();syncReady();}
   for(const k of ["interests","mood"]){
     const n=state.answers[k].length,c=$("#selCount-"+k);
     if(c)c.textContent=n?t("quiz.selCount."+k,{n}):t("quiz.selNone."+k);
+  }
+}
+/* Avanti e «Crea il mio itinerario»: tenui finché manca la risposta (restano premibili e spiegano cosa manca),
+   pieni appena la domanda è completa */
+function syncReady(){
+  const ready=!stepError(state.step);
+  for(const b of [$("#nextBtn"),$("#createBtn")]){
+    if(!b)continue;const was=!b.classList.contains("wait");
+    b.classList.toggle("wait",!ready);
+    if(ready&&!was&&!reduceMotion()){b.classList.remove("wake");void b.offsetWidth;b.classList.add("wake");}
   }
 }
 function stepError(i){
@@ -237,11 +248,14 @@ function setStep(n,focus){
   });
   $("#prevBtn").disabled=visible()[0]===state.step;
   $("#qName").textContent=stepText(STEPS[state.step],"name");
+  const qn=$("#qzName");if(qn)qn.textContent=stepText(STEPS[state.step],"name");
   renderBar();
   syncSelPill();
   syncDurPill();
   $("#quizError").textContent="";
   quizPhoto();
+  stepEls[state.step].querySelectorAll(".option").forEach(b=>b.classList.remove("wake"));
+  {const nb=$("#nextBtn"),cb=$("#createBtn");const ready=!stepError(state.step);if(nb)nb.classList.toggle("wait",!ready);if(cb)cb.classList.toggle("wait",!ready);}
   if(focus){
     /* ogni domanda riparte dall'inizio del pannello, con il titolo come punto di partenza per la lettura */
     const sc=$("#qzScroll");if(sc)sc.scrollTop=0;
@@ -1491,19 +1505,22 @@ function leaveQuizTo(route,done){
 }
 function quizPhoto(){
   const box=$("#qzPhoto");if(!box||!stepEls.length)return;
-  const sid=STEPS[state.step].id;
-  let key=STEP_PHOTO[sid];
-  if(sid==="interests"&&state.answers.interests.length){const o=Q.interests.opts.find(x=>x[0]===state.answers.interests[state.answers.interests.length-1]);if(o&&o[5])key=o[5];}
+  const st=STEPS[state.step],k=st.keys[0],q=Q[k],v=state.answers[k];
+  let key=STEP_PHOTO[st.id];
+  /* foto della risposta scelta (per le scelte multiple, l'ultima) */
+  const sel=Array.isArray(v)?v[v.length-1]:v,o=sel&&q.opts.find(x=>x[0]===sel);
+  if(o&&o[5]&&PHOTOS[o[5]])key=o[5];
   const ph=PHOTOS[key];
   if(!ph||box.dataset.photo===key)return;
-  box.dataset.photo=key;
   if(!window.matchMedia("(min-width:1024px)").matches)return;   /* la foto laterale c'è solo su computer */
+  box.dataset.photo=key;
   box.style.backgroundColor=ph.color;
   const img=photoImg(ph,"",Math.round(window.innerWidth*0.42));
   img.classList.add("qz-img");
   const old=$$(".qz-img",box);
-  box.prepend(img);
-  setTimeout(()=>old.forEach(o=>o.remove()),reduceMotion()?0:700);
+  box.insertBefore(img,$(".qz-side-in",box));
+  const drop=()=>setTimeout(()=>old.forEach(x=>x.remove()),reduceMotion()?0:800);
+  img.addEventListener("load",drop,{once:true});img.addEventListener("error",drop,{once:true});
 }
 
 /* ---------- Riprendi il viaggio e sessione ---------- */

@@ -40,7 +40,7 @@ test("movimento: parallasse e disegni solo senza preferenza di movimento ridotto
   const f=js.slice(js.indexOf("function initHomeMotion("),js.indexOf("let metricsActive"));
   assert.match(f,/if\(reduceMotion\(\)\)return;/);
   assert.match(f,/prefers-reduced-motion: reduce/);
-  const rm=css.slice(css.lastIndexOf("@media (prefers-reduced-motion:reduce)"));
+  const rm=css.split("@media (prefers-reduced-motion:reduce)").slice(1).map(x=>x.slice(0,x.indexOf("\n}"))).join("\n");
   for(const s of [".hero-media img",".hero .swash path",".hb-photo"])assert.ok(rm.includes(s),s);
 });
 test("testi nuovi in italiano e in inglese",async()=>{
