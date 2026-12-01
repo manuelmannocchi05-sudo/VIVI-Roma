@@ -2300,6 +2300,12 @@ html[data-screen="itinerario"] .toast{bottom:calc(var(--sab) + 92px)}
   .opts-duration .opt-photo{aspect-ratio:1/1}
 }
 
+/* schermi molto ampi: schede più grandi */
+@media (min-width:1600px) and (min-height:900px){
+  #quizForm{max-width:1080px}
+  .step legend{font-size:3.2rem}
+  .opt-photo .opt-copy strong{font-size:1.12rem}
+}
 /* creazione dell'itinerario: schermata breve in blu petrolio (resta solo il tempo del calcolo, al massimo 1,2 s) */
 .gen-screen{background:radial-gradient(120% 80% at 50% 100%,#0B5F72 0%,var(--petrol-d) 55%,var(--petrol-dd) 100%)}
 .gen-arch{stroke:var(--teal-l)}
