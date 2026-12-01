@@ -78,9 +78,11 @@ export default {
   "contact.reportSubject":"VIVI Roma — Reporting a mistake",
   "contact.reportBody":"Hello VIVI Roma,\n\nI would like to report a mistake.\n\nPlace or page:\n\n\nWhat is not correct:\n\n\nThank you!",
 
+  "nav.menu":"Open the menu","nav.close":"Close the menu","home.tiles.aria":"Quick access","home.tile.explore":"Explore places","home.tile.trips":"My trips","home.tile.inspire":"Get inspired","home.tile.inspireAria":"Get inspired: open a sample itinerary",
+  "home.band.tag":"Your personal guide to the Eternal City.","home.feat.custom":"Made for you","home.feat.map":"Interactive map","home.feat.saved":"Saved trips","home.feat.offline":"Available offline",
   "hero.kicker":"Tailor-made itineraries in Rome",
   "hero.slogan":"Don't just visit Rome. Live it.",
-  "hero.lead":"Your travel companion for discovering the most authentic Rome.",
+  "hero.lead":"Create your personalised itinerary and discover an authentic Rome, made just for you.",
   "hero.cta":"Create your trip",
   "hero.inspire":"See an example",
   "hero.trips":"My trips",

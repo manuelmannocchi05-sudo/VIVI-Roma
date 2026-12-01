@@ -1134,7 +1134,7 @@ async function keepHomeImage(img){
 async function keepHomeImages(){
   await keepHomeImage($("#heroMedia img"));
   refreshOffline();
-  for(const img of $$(".qc-art,.mc-img")){if(img.complete&&img.naturalWidth)keepHomeImage(img);else img.addEventListener("load",()=>keepHomeImage(img),{once:true});}
+  for(const img of $$(".qc-art,.mc-img,.hb-photo")){if(img.complete&&img.naturalWidth)keepHomeImage(img);else img.addEventListener("load",()=>keepHomeImage(img),{once:true});}
 }
 let offlineState=null;
 async function refreshOffline(){
@@ -1382,6 +1382,7 @@ function navigate(route,{replace=false}={}){
 /* Indietro dentro l'app (frecce in alto): se c'è una schermata precedente si torna lì, altrimenti a «Scopri». */
 function appBack(){const st=histState();if(st&&st.d>0)history.back();else navigate("scopri",{replace:true});}
 function render(route,st,{initial=false}={}){
+  closeMenu();
   if(route==="crea"){openQuiz(st,initial);return;}
   closeQuizUI();
   if(route==="itinerario"){
@@ -1658,6 +1659,72 @@ async function deleteAllData(){
   history.replaceState(null,"",location.pathname+location.search+"#impostazioni");
   location.reload();
 }
+/* ---------- Menu (☰): pannello a scomparsa su smartphone e tablet; su computer la stessa navigazione è la barra laterale ---------- */
+const desktopNav=()=>window.matchMedia("(min-width:1024px)").matches;
+let menuOpener=null;
+function menuOpen(){return document.documentElement.classList.contains("menu-open");}
+function syncMenuButtons(on){$$("[data-menu]").forEach(b=>b.setAttribute("aria-expanded",String(on)));}
+function openMenu(btn){
+  if(desktopNav()||menuOpen())return;
+  menuOpener=btn||document.activeElement;
+  const sc=$("#navScrim");sc.hidden=false;void sc.offsetWidth;
+  document.documentElement.classList.add("menu-open");syncMenuButtons(true);
+  requestAnimationFrame(()=>{const c=$("#navClose");if(c)c.focus({preventScroll:true});});
+}
+function closeMenu({restore=false}={}){
+  if(!menuOpen())return;
+  document.documentElement.classList.remove("menu-open");syncMenuButtons(false);
+  setTimeout(()=>{if(!menuOpen())$("#navScrim").hidden=true;},reduceMotion()?0:320);
+  if(restore&&menuOpener&&menuOpener.isConnected&&menuOpener.offsetParent)menuOpener.focus({preventScroll:true});
+  menuOpener=null;
+}
+function initMenu(){
+  $$("[data-menu]").forEach(b=>b.addEventListener("click",()=>menuOpen()?closeMenu({restore:true}):openMenu(b)));
+  $("#navClose").addEventListener("click",()=>closeMenu({restore:true}));
+  $("#navScrim").addEventListener("click",()=>closeMenu({restore:true}));
+  $("#appNav").addEventListener("click",e=>{if(e.target.closest("a"))closeMenu();});
+  document.addEventListener("keydown",e=>{
+    if(!menuOpen())return;
+    if(e.key==="Escape"){e.preventDefault();closeMenu({restore:true});return;}
+    if(e.key!=="Tab")return;
+    const f=$$("#appNav a,#appNav button,#appNav select").filter(x=>x.offsetParent);if(!f.length)return;
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  });
+  window.matchMedia("(min-width:1024px)").addEventListener("change",()=>closeMenu());
+  $$("[data-back]").forEach(b=>b.addEventListener("click",appBack));
+}
+/* ---------- Home: barra che diventa piena scorrendo, parallasse della copertina e della fascia finale ---------- */
+function initHomeMotion(){
+  const hero=$("#home"),img=$("#heroMedia img"),bar=$(".home-bar"),inner=$(".hero-inner"),band=$(".home-band"),bandImg=$(".hb-photo");
+  $("#heroExplore").addEventListener("click",()=>{const t=$("#esplora");scrollToEl(t,"start");const r=$("#catRail .cat-card");if(r)setTimeout(()=>r.focus({preventScroll:true}),reduceMotion()?0:450);});
+  let ticking=false;
+  const frame=()=>{
+    ticking=false;
+    if(screen!=="scopri")return;
+    const y=window.scrollY,h=hero.offsetHeight;
+    if(bar)bar.classList.toggle("solid",y>h-(bar.offsetHeight||64)-8);
+    if(reduceMotion())return;
+    if(y<h){
+      img.style.transform="translate3d(0,"+(y*0.28).toFixed(1)+"px,0) scale("+(1.06+y/h*0.04).toFixed(4)+")";
+      inner.style.opacity=String(Math.max(0,1-y/(h*0.5)).toFixed(3));
+      inner.style.transform="translate3d(0,"+(y*0.14).toFixed(1)+"px,0)";
+    }
+    if(band&&bandImg){
+      const r=band.getBoundingClientRect(),vh=window.innerHeight;
+      if(r.bottom>0&&r.top<vh){const k=(r.top+r.height/2-vh/2)/vh;bandImg.style.transform="translate3d(0,"+(k*-40).toFixed(1)+"px,0) scale(1.12)";}
+    }
+  };
+  const ask=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame);}};
+  window.addEventListener("scroll",ask,{passive:true});
+  window.addEventListener("resize",ask,{passive:true});
+  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change",()=>{
+    if(reduceMotion()){img.style.transform="";inner.style.opacity="";inner.style.transform="";if(bandImg)bandImg.style.transform="";}
+    ask();
+  });
+  ask();
+}
 let metricsActive=false;
 function initApp(){
   history.scrollRestoration="manual";
@@ -1687,7 +1754,7 @@ function initApp(){
   $("#curMap").addEventListener("click",openMapView);
   $("#resMapBtn").addEventListener("click",openMapView);
   $("#mapList").addEventListener("click",()=>{const st=histState();if(st&&st.from==="itinerario")history.back();else navigate("itinerario");});
-  initSheet();initCarousel();
+  initSheet();initCarousel();initMenu();initHomeMotion();
   $("#heroSample").addEventListener("click",openSample);
   $("#resumeCard").addEventListener("click",onResume);
   $("#setLangIt").addEventListener("click",()=>setLangTo("it"));

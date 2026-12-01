@@ -17,14 +17,14 @@ test("navigazione: Home, Crea, I miei viaggi, Mappa, Impostazioni e lingua; ness
 test("marchio: Colosseo stilizzato nella barra laterale, nella barra della Home e nelle icone",()=>{
   assert.ok((html.match(/class="brand-mark" viewBox="0 0 64 44"/g)||[]).length>=2);
   const m=JSON.parse(R("manifest.webmanifest"));
-  assert.equal(m.theme_color,"#ffffff");
+  assert.equal(m.theme_color,"#003440");assert.equal(m.background_color,"#f8f5f0");
   for(const i of m.icons)assert.ok(fs.existsSync(path.join(ROOT,i.src)),i.src);
 });
 test("Home: copertina, «Scegli la tua Roma» con 8 categorie, quiz su misura e mappa",()=>{
   assert.match(html,/id="heroTitle"/);assert.match(html,/id="heroSample"/);
-  assert.equal((html.match(/class="cat-card"/g)||[]).length,8);
-  assert.match(html,/class="quiz-card"/);assert.match(html,/img\/home\/su-misura-600\.webp/);
-  assert.match(html,/<a class="map-card" href="#mappa" data-route="mappa"/);
+  assert.equal((html.match(/class="cat-card[ "]/g)||[]).length,8);
+  assert.match(html,/class="quiz-card[ "]/);assert.match(html,/img\/home\/su-misura-600\.webp/);
+  assert.match(html,/<a class="map-card[^"]*" href="#mappa" data-route="mappa"/);
   assert.match(html,/© OpenStreetMap/);
   for(const f of ["img/home/su-misura-600.webp","img/home/su-misura-1200.avif","img/home/mappa-900.webp","img/home/mappa-1800.webp","img/home/mappa-900.avif"])assert.ok(fs.existsSync(path.join(ROOT,f)),f);
   /* l'anteprima promozionale è stata tolta dalla Home */

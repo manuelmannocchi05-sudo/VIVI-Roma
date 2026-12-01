@@ -79,9 +79,11 @@ export default {
   "contact.reportSubject":"VIVI Roma — Segnalazione di un errore",
   "contact.reportBody":"Ciao VIVI Roma,\n\nvorrei segnalare un errore.\n\nLuogo o pagina:\n\n\nCosa non è corretto:\n\n\nGrazie!",
 
+  "nav.menu":"Apri il menu","nav.close":"Chiudi il menu","home.tiles.aria":"Accesso rapido","home.tile.explore":"Esplora i luoghi","home.tile.trips":"I miei viaggi","home.tile.inspire":"Ispirati","home.tile.inspireAria":"Ispirati: apri un itinerario di esempio",
+  "home.band.tag":"La tua guida personalizzata nella Città Eterna.","home.feat.custom":"Su misura per te","home.feat.map":"Mappa interattiva","home.feat.saved":"Viaggi salvati","home.feat.offline":"Disponibile offline",
   "hero.kicker":"Itinerari su misura a Roma",
   "hero.slogan":"Non visitare Roma. Vivila.",
-  "hero.lead":"Il tuo assistente di viaggio per scoprire la Roma più autentica.",
+  "hero.lead":"Crea il tuo itinerario personalizzato e scopri una Roma autentica, su misura per te.",
   "hero.cta":"Crea il tuo viaggio",
   "hero.inspire":"Guarda un esempio",
   "hero.trips":"I miei viaggi",
