@@ -26,6 +26,7 @@ export default {
   "cur.nextDayAria":p=>"Go to day "+p.n,"cur.done":"Last stop","cur.tag":"Current stop","cur.nextAria":p=>"Next stop: "+p.name,
   "cur.openAria":p=>"Current stop, "+p.n+" of "+p.total+": "+p.name+". Open details",
   "stop.openCard":"Open details",
+  "fact.when":"Best time","sheet.factsAria":"At a glance","fact.time":"Visit","fact.timeV":p=>"about "+p.time,"fact.entry":"Entry","fact.booking":"Booking","fact.book.required":"Required","fact.book.recommended":"Recommended","fact.book.no":"Not needed","sheet.tickets":"Tickets","sheet.public":"Public space, always open: no ticket needed.","sheet.mapShort":"Map","sheet.siteShort":"Website","sheet.siteAria":p=>"Official website of "+p.name+" (external)","sheet.site":"Official website (external)","sheet.story":"The story in brief","sheet.why":"Why it's in your trip","sheet.more":"Learn more","sheet.upNext":p=>"Up next · stop "+p.n,
   "sheet.close":"Close details","sheet.kicker":p=>"Stop "+p.n+" of "+p.total+" · "+p.area,"sheet.practical":"Practical information",
   "sheet.lastStop":"Last stop of the day","sheet.nextDay":p=>"Go to day "+p.n,"sheet.stopN":p=>"Stop "+p.n,
   "map.list":"List","map.cap":"Dotted line: order of the stops, as the crow flies. For the walking route use “Directions”.",
@@ -304,6 +305,7 @@ export default {
   "map.directions":"Directions on Google Maps (external)",
   "map.zoomIn":"Zoom in","map.zoomOut":"Zoom out",
 
+  "trips.progressAria":"Stops visited","trips.started":"Trip started","trips.notStarted":"Not started yet","trips.resume":"Resume","trips.resumeAria":p=>"Resume "+p.title,"trips.rename":"Rename","trips.renameAria":p=>"Rename "+p.title,"dlg.rename.title":"Name your trip","dlg.rename.label":"Title","dlg.rename.hint":"Leave empty to use the suggested title.","dlg.save":"Save","toast.renamed":"Title updated","trips.emptyKicker":"Your collection",
   "trips.eyebrow":"Saved on this device",
   "trips.title":"My trips",
   "trips.note":"Your itineraries stay in this browser, on this device: they aren't synced with other devices and can be lost if you clear your browsing data. To keep them somewhere else, use “Share” or print them as a PDF.",

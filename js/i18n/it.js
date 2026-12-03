@@ -27,6 +27,7 @@ export default {
   "cur.nextDayAria":p=>"Passa al giorno "+p.n,"cur.done":"Ultima tappa","cur.tag":"Tappa corrente","cur.nextAria":p=>"Tappa successiva: "+p.name,
   "cur.openAria":p=>"Tappa corrente, "+p.n+" di "+p.total+": "+p.name+". Apri la scheda",
   "stop.openCard":"Apri la scheda",
+  "fact.when":"Quando","sheet.factsAria":"In sintesi","fact.time":"Visita","fact.timeV":p=>"circa "+p.time,"fact.entry":"Ingresso","fact.booking":"Prenotazione","fact.book.required":"Obbligatoria","fact.book.recommended":"Consigliata","fact.book.no":"Non necessaria","sheet.tickets":"Biglietti","sheet.public":"Spazio pubblico, sempre accessibile: non servono biglietti.","sheet.mapShort":"Mappa","sheet.siteShort":"Sito","sheet.siteAria":p=>"Sito ufficiale di "+p.name+" (esterno)","sheet.site":"Sito ufficiale (esterno)","sheet.story":"La storia in breve","sheet.why":"Perché è nel tuo viaggio","sheet.more":"Approfondisci","sheet.upNext":p=>"Prossima tappa · "+p.n,
   "sheet.close":"Chiudi la scheda","sheet.kicker":p=>"Tappa "+p.n+" di "+p.total+" · "+p.area,"sheet.practical":"Informazioni pratiche",
   "sheet.lastStop":"Ultima tappa del giorno","sheet.nextDay":p=>"Vai al giorno "+p.n,"sheet.stopN":p=>"Tappa "+p.n,
   "map.list":"Elenco","map.cap":"Linea tratteggiata: ordine delle tappe, in linea d'aria. Per il percorso a piedi usa «Indicazioni».",
@@ -247,6 +248,7 @@ export default {
   "map.directions":"Indicazioni su Google Maps (esterno)",
   "map.zoomIn":"Ingrandisci","map.zoomOut":"Riduci",
 
+  "trips.progressAria":"Tappe visitate","trips.started":"Viaggio iniziato","trips.notStarted":"Non ancora iniziato","trips.resume":"Riprendi","trips.resumeAria":p=>"Riprendi "+p.title,"trips.rename":"Rinomina","trips.renameAria":p=>"Rinomina "+p.title,"dlg.rename.title":"Dai un nome al viaggio","dlg.rename.label":"Titolo","dlg.rename.hint":"Lascia vuoto per usare il titolo proposto.","dlg.save":"Salva","toast.renamed":"Titolo aggiornato","trips.emptyKicker":"La tua raccolta",
   "trips.eyebrow":"Salvati su questo dispositivo",
   "trips.title":"I miei viaggi",
   "trips.note":"Gli itinerari restano in questo browser, su questo dispositivo: non sono sincronizzati con altri dispositivi e possono andare persi se cancelli i dati di navigazione. Per conservarli altrove, usa «Condividi» o la stampa in PDF.",

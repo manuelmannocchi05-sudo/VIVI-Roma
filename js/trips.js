@@ -43,6 +43,9 @@ export function tripFromPlan(a,plan,now=new Date()){
   return {v:SCHEMA,id:"t"+now.getTime().toString(36)+Math.random().toString(36).slice(2,6),savedAt:now.toISOString(),
     title:tripTitle(a),answers:cleanAnswers(a)||{...a,interests:[...a.interests],mood:[].concat(a.mood||[])},days:plan.days.map(d=>d.stops.map(s=>s.id))};
 }
+/* Titolo scelto dall'utente: testo semplice, una riga, al massimo NAME_MAX caratteri. Vuoto = titolo automatico. */
+export const NAME_MAX=60;
+export function cleanName(x){return typeof x==="string"?x.replace(/[\u0000-\u001f\u007f]/g," ").replace(/\s+/g," ").trim().slice(0,NAME_MAX):"";}
 /* Stessa combinazione di risposte e tappe = stesso viaggio (per non salvarlo due volte). */
 export function tripSignature(t){return JSON.stringify([t.answers,t.days]);}
 
@@ -58,7 +61,8 @@ export function createStore(storage){
       const trips=(Array.isArray(data.trips)?data.trips:[]).map(t=>{
         const answers=cleanAnswers(t&&t.answers),days=cleanDays(t&&t.days);
         if(!answers||!days||typeof t.id!=="string")return null;
-        return {v:SCHEMA,id:t.id.slice(0,40),savedAt:String(t.savedAt||""),title:String(t.title||tripTitle(answers)).slice(0,80),answers,days};
+        const name=cleanName(t.name);
+        return {v:SCHEMA,id:t.id.slice(0,40),savedAt:String(t.savedAt||""),title:String(t.title||tripTitle(answers)).slice(0,80),...(name?{name}:{}),answers,days};
       }).filter(Boolean);
       return {ok:true,trips};
     }catch(e){
@@ -85,6 +89,16 @@ export function createStore(storage){
       if(same)return {ok:true,trip:same,existing:true};
       if(r.trips.length>=MAX_TRIPS)return {ok:false,error:"full"};
       const w=write(r.trips.concat(trip));
+      return w.ok?{ok:true,trip}:w;
+    },
+    rename(id,name){
+      const r=read();
+      if(!r.ok)return {ok:false,error:r.error};
+      const trip=r.trips.find(t=>t.id===id);
+      if(!trip)return {ok:false,error:"missing"};
+      const n=cleanName(name);
+      if(n)trip.name=n;else delete trip.name;
+      const w=write(r.trips);
       return w.ok?{ok:true,trip}:w;
     },
     remove(id){
