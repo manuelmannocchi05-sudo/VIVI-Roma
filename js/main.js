@@ -1724,6 +1724,7 @@ function renderTrips(){
   $("#tripsNote").hidden=!n;
   list.replaceChildren();
   const last=getLast();
+  list.classList.toggle("cols3",Math.min(n,tripsShown)-1>=3);
   r.trips.slice(0,tripsShown).forEach((trip,k)=>{const li=tripCard(trip,trip.id===last,k===0);li.style.setProperty("--k",String(Math.min(k,6)));list.append(li);});
   if(n)refreshOffline();
   const more=$("#tripsMore");
