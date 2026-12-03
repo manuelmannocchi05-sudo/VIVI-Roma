@@ -1037,7 +1037,7 @@ function openMapView(){
 function setMapMode(on){
   const r=$("#results"),was=r.classList.contains("map-mode");r.classList.toggle("map-mode",on);
   document.documentElement.classList.toggle("map-open",on);
-  if(on){if(!was){$("#mapSheet").dataset.snap="peek";if(!reduceMotion()){const sh=$("#mapSheet");sh.classList.remove("ms-in");void sh.offsetWidth;sh.classList.add("ms-in");}}renderMapSheet();setSnap($("#mapSheet").dataset.snap||"peek");}
+  if(on){requestAnimationFrame(syncDaysFade);if(!was){$("#mapSheet").dataset.snap="peek";if(!reduceMotion()){const sh=$("#mapSheet");sh.classList.remove("ms-in");void sh.offsetWidth;sh.classList.add("ms-in");}}renderMapSheet();setSnap($("#mapSheet").dataset.snap||"peek");}
   else{applySnap();if(!isDesk())stopLocate();}
   if(state.map)requestAnimationFrame(()=>{state.map.invalidateSize();if(on||state.mapNeedsFit){state.mapNeedsFit=false;fitDay(false);}else declutter();attachTiles();
     if(on&&state.selected&&state.selected[0]===state.active)selectStop(state.selected[0],state.selected[1],{from:"mapmode"});});
@@ -1078,12 +1078,12 @@ function renderMapSheet(){
   const badge=vis?el("span",{class:"ms-badge is-visited"},icon("check"),t("visit.done")):cur?el("span",{class:"ms-badge is-current",text:t("cur.tag")}):null;
   const nav=(k,txt,cls)=>el("button",{type:"button",class:"ms-step "+cls,disabled:k<0||k>=n,"aria-label":k<i?t("map.prev"):t("map.next"),onclick:()=>selectStop(di,k,{pan:true,from:"sheet"})},txt);
   card.replaceChildren(
+    /* il nome ha tutta la larghezza (fino a due righe); lo stato sta sulla riga sopra, accanto al numero della tappa */
     el("div",{class:"ms-head",id:"msHead"},thumb,
       el("div",{class:"ms-title"},
-        el("p",{class:"ms-kicker",text:t("sheet.kicker",{n:i+1,total:n,area:areaText(p.area)})+(state.plan.days.length>1?" · "+t("res.day",{n:di+1}):"")}),
+        el("p",{class:"ms-top"},el("span",{class:"ms-kicker",text:t("sheet.kicker",{n:i+1,total:n,area:areaText(p.area)})+(state.plan.days.length>1?" · "+t("res.day",{n:di+1}):"")}),badge),
         el("h3",{lang:"it",text:p.name}),
-        el("p",{class:"ms-cat",text:[stopCat(p),t("stop.visit",{time:p.time})].filter(Boolean).join(" · ")})),
-      badge),
+        el("p",{class:"ms-cat",text:[stopCat(p),t("stop.visit",{time:p.time})].filter(Boolean).join(" · ")}))),
     el("div",{class:"ms-actions"},
       el("a",{class:"btn btn-red ms-dir",href:dirUrl(p),target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind:"directions",place:p.id}),"aria-label":t("stop.directionsAria",{name:p.name})},icon("route"),el("span",{text:t("stop.directions")})),
       el("button",{type:"button",class:"ms-btn ms-visit","aria-pressed":String(vis),onclick:()=>setVisited(di,i,!vis)},icon("check"),el("span",{text:t("visit.done")})),
@@ -1167,7 +1167,27 @@ function initMapSheet(){
     else cur=order.map((k,j)=>[Math.abs(g.H[k]-vis),j]).sort((a,b)=>a[0]-b[0])[0][1];
     setSnap(order[cur]);
   });
-  window.addEventListener("resize",()=>{if(mapModeOn())applySnap();},{passive:true});
+  window.addEventListener("resize",()=>{if(mapModeOn())applySnap();syncDaysFade();},{passive:true});
+  /* pannello non del tutto aperto: il contenuto non deve scorrere sotto. Se ci si arriva con la tastiera
+     (Tab su un elemento ancora nascosto) il pannello si apre del tutto, così l'elemento è visibile */
+  const sc=$("#msScroll");
+  sc.addEventListener("scroll",()=>{
+    if(isDesk()||!mapModeOn()||sh.dataset.snap==="full"||sc.scrollTop===0)return;
+    if(sc.contains(document.activeElement)){setSnap("full");requestAnimationFrame(()=>document.activeElement.scrollIntoView({block:"nearest"}));}
+    else sc.scrollTop=0;
+  },{passive:true});
+  sc.addEventListener("focusin",e=>{
+    if(isDesk()||!mapModeOn()||sh.dataset.snap==="full")return;
+    const r=e.target.getBoundingClientRect();
+    if(r.bottom>window.innerHeight-4)setSnap("full");
+  });
+  $("#mapDays").addEventListener("scroll",syncDaysFade,{passive:true});
+}
+/* giornate in alto sulla mappa: sfumatura sul lato dove ce ne sono altre da scorrere */
+function syncDaysFade(){
+  const d=$("#mapDays");if(!d)return;
+  d.classList.toggle("more-r",d.scrollLeft+d.clientWidth<d.scrollWidth-4);
+  d.classList.toggle("more-l",d.scrollLeft>4);
 }
 /* ---------- La mia posizione: solo dopo il consenso del browser, mai salvata né inviata ---------- */
 let geoWatch=null;
@@ -1415,9 +1435,11 @@ function updateMap({animate=false}={}){
 function setMapAll(on){
   state.mapAll=!!on;
   syncMapDays();updateMap({animate:true});renderMapSheet();
+  const b=$('#mapDays [data-day="all"]');if(b&&b.scrollIntoView)b.scrollIntoView({block:"nearest",inline:"nearest",behavior:reduceMotion()?"auto":"smooth"});
 }
 function syncMapDays(){
   $$("#mapDays .md-btn").forEach(b=>{const k=b.dataset.day;b.setAttribute("aria-pressed",String(k==="all"?!!state.mapAll:!state.mapAll&&+k===state.active));});
+  requestAnimationFrame(syncDaysFade);
 }
 /* Tappa selezionata: numero evidenziato sulla mappa, scheda dell'elenco e pannello della mappa allineati. */
 function selectStop(di,i,{pan,from}={}){

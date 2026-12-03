@@ -32,3 +32,12 @@ test("movimento ridotto",()=>{
   const rm=css.split("@media (prefers-reduced-motion:reduce)").slice(1).map(x=>x.slice(0,x.indexOf("\n}"))).join("\n");
   for(const s of [".vm.is-current .vm-pin::before",".map-mode .msheet.ms-in",".ms-card.swap-r"])assert.ok(rm.includes(s),s);
 });
+
+test("pannello: stato accanto al numero della tappa, nome su due righe, sfumatura sulle giornate", () => {
+  const js = fs.readFileSync(new URL("../js/main.js", import.meta.url), "utf8");
+  const css = fs.readFileSync(new URL("../css/style.css", import.meta.url), "utf8");
+  assert.match(js, /class:"ms-top"/);
+  assert.match(css, /\.ms-title h3\{[^}]*-webkit-line-clamp:2/);
+  assert.match(js, /function syncDaysFade/);
+  assert.match(css, /\.map-days\.more-r\{/);
+});
