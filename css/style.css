@@ -3214,7 +3214,7 @@ html[data-screen="itinerario"] .toast{bottom:calc(var(--sab) + 92px)}
   .trip-list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .trip-card.is-last:first-child:not(.is-feature) .tc{flex-direction:column}
 }
-@media (min-width:1360px){.trip-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1360px){.trip-list{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}}   /* colonne vuote eliminate: le schede occupano tutta la riga */
 /* nessun viaggio: invito con una foto di Roma */
 .trips-empty{display:grid;grid-template-columns:1fr;align-items:stretch;max-width:none;padding:0;margin-top:10px;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:#fff;box-shadow:0 18px 44px rgba(0,52,64,.1);animation:tcIn .6s var(--ease) both}
 .te-media{position:relative;min-height:240px;background:linear-gradient(160deg,#2F5560,var(--petrol-dd));overflow:hidden}
