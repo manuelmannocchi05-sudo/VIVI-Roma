@@ -44,6 +44,6 @@ test("selezione: anello, spunta e foto; movimento ridotto senza animazioni",()=>
   assert.match(css,/\.opt-photo\[aria-pressed="true"\]\{[^}]*box-shadow:0 0 0 3px var\(--bg\),0 0 0 5\.5px var\(--petrol\)/);
   assert.match(css,/@keyframes checkPop/);
   assert.match(js,/function syncReady\(\)/);
-  const rm=css.slice(css.lastIndexOf("@media (prefers-reduced-motion:reduce)"));
+  const rm=css.split("@media (prefers-reduced-motion:reduce)").slice(1).map(x=>x.slice(0,x.indexOf("\n}"))).join("\n");
   for(const s of [".step.enter",".option.tap",".qz-side .qz-img.in","#nextBtn.wake"])assert.ok(rm.includes(s),s);
 });

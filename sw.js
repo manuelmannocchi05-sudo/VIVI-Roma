@@ -12,21 +12,21 @@
    le copie vecchie. La pagina già aperta non viene ricaricata (un quiz in corso non si perde): la nuova
    versione si vede alla prossima apertura. */
 /* precache:start */
-const VERSION="8383e115e650";
+const VERSION="dd140500812c";
 const TILES_VERSION="2026-11-19-dd5a2f8a";
 const PRECACHE=["./",
  "./crediti.html",
  "./manifest.webmanifest",
  "./icon.svg",
- "./css/style.css?v=c19b4296e4",
+ "./css/style.css?v=b59dfa3818",
  "./js/contact.js?v=c592acc8b5",
  "./js/data/photos.js?v=42bfb2f6cc",
  "./js/data/places-en.js?v=c6172c315d",
  "./js/data/places.js?v=afa54f0421",
  "./js/i18n.js?v=111c7df471",
- "./js/i18n/en.js?v=c7eea2cd81",
- "./js/i18n/it.js?v=64f795d727",
- "./js/main.js?v=242f86a1be",
+ "./js/i18n/en.js?v=3b2911f6a6",
+ "./js/i18n/it.js?v=7c30e113fb",
+ "./js/main.js?v=bbbf654284",
  "./js/map-style.js?v=bf3dc62ad2",
  "./js/metrics-config.js?v=53ebc59861",
  "./js/metrics-schema.js?v=d4d92e7968",

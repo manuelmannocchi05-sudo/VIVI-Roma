@@ -435,20 +435,35 @@ function renderCover(plan,a){
     credit.replaceChildren(el("a",{href:ph.source,target:"_blank",rel:"noopener noreferrer",lang:null,text:p.name+" · "+creditText(ph)+t("photo.commons")}));
     credit.hidden=false;
   }else credit.hidden=true;
+  /* computer: accanto alla copertina altre due tappe del viaggio (preferibilmente di altre giornate) */
+  const mos=$("#resMosaic");
+  const key=plan.days.map(d=>d.stops.map(x=>x.id).join(",")).join("|");
+  if(mos.dataset.key!==key){
+    mos.dataset.key=key;mos.replaceChildren();
+    const used=new Set(p?[p.id]:[]),pick=[];
+    const pool=plan.days.map(d=>d.stops.filter(x=>PHOTOS[x.id]));
+    for(let round=0;round<4&&pick.length<2;round++)for(const d of pool){if(pick.length>=2)break;const x=d.find(s=>!used.has(s.id));if(x){used.add(x.id);pick.push(x);}}
+    pick.forEach((x,k)=>{const f=el("figure",{class:"thm-tile t"+k},el("figcaption",{lang:"it",text:x.name}));
+      lazyLoad(f,()=>{f.style.backgroundColor=PHOTOS[x.id].color;f.prepend(photoImg(PHOTOS[x.id],"",520));});mos.append(f);});
+  }
 }
 /* Titolo della copertina nello stile dello slogan: «Roma *per due*», «La tua Roma, *a modo tuo*».
    Il testo resta quello della traduzione (textContent invariato), cambia solo l'evidenza grafica. */
-function setTitle(h,txt){
+const SWASH='<svg class="swash" viewBox="0 0 240 26" aria-hidden="true" focusable="false"><path pathLength="1" d="M5 19C58 9 150 4 235 12"/></svg>';
+function setTitle(h,txt,{swash=false}={}){
   const k=txt.lastIndexOf(", "),sp=txt.indexOf(" ");
   const cut=k>0?k+1:sp;
   if(cut<1){h.textContent=txt;return;}
-  h.replaceChildren(el("span",{text:txt.slice(0,cut)})," ",el("em",{text:txt.slice(cut).trim()}));
+  const em=el("em",{text:txt.slice(cut).trim()});
+  if(swash)em.insertAdjacentHTML("beforeend",SWASH);
+  h.replaceChildren(el("span",{text:txt.slice(0,cut)})," ",em);
 }
+const dayTitle=day=>{const areas=day.areas.map(areaText);return areas.length>2?areas.slice(0,2).join(", ")+t("res.areasMore"):listText(areas);};
 function renderResults(){
   const a=state.answers,plan=state.plan;
   const all=plan.days.flatMap(d=>d.stops);
   /* Titolo e testi: solo dalle risposte del quiz e dai dati dell'itinerario. */
-  setTitle($("#resultTitle"),t("res.cover.title."+a.company));
+  setTitle($("#resultTitle"),t("res.cover.title."+a.company),{swash:true});
   $("#resMeta").textContent=durationLabel(a)+" · "+t("res.stops",{n:all.length});
   $("#resultTheme").textContent=coverTheme(a);
   const span=a.duration==="half"?t("res.span.half"):plan.days.length===1?t("res.span.one"):t("res.span.days",{n:plan.days.length});
@@ -465,6 +480,10 @@ function renderResults(){
   const free=all.filter(s=>s.fee==="free").length;
   const toCheck=all.length-free;
   const walk=plan.days.reduce((s,d)=>s+d.walkKm,0);
+  /* il viaggio in breve, sulla copertina: durata, tappe, distanze in linea d'aria, ingressi liberi (dati del motore) */
+  const fact=(ic,x)=>el("li",null,icon(ic),el("span",{text:x}));
+  $("#tripFacts").replaceChildren(fact("calendar",durationLabel(a)),fact("pin",t("res.stops",{n:all.length})),
+    all.length>1?fact("walk",t("res.fact.km",{km:num1(walk)})):null,free?fact("ticket",t("res.fact.free",{n:free})):null);
   const stat=(ic,b,x)=>el("div",null,icon(ic),el("b",{text:b}),el("span",{text:x}));
   $("#tripStats").replaceChildren(
     stat("calendar",String(plan.days.length),t("res.stat.days",{n:plan.days.length})),
@@ -475,41 +494,72 @@ function renderResults(){
   const nl=plan.notes.map(n=>t("note."+n.k,n)).concat([t("res.noteData",{km:num1(walk)})]);
   nl.forEach(x=>notes.append(el("li",{text:x})));
   $("#notesCount").textContent=String(nl.length);
-  /* selettore delle giornate: nell'elenco (linguette) e sulla mappa a schermo intero (pulsanti) */
+  /* selettore delle giornate: nell'elenco (schede con la foto della prima tappa) e sulla mappa a schermo intero (pulsanti) */
   const tabs=$("#dayTabs");tabs.replaceChildren();
   $("#dayBar").hidden=plan.days.length<2;
   const md=$("#mapDays");md.replaceChildren();md.hidden=plan.days.length<2;
   plan.days.forEach((d,i)=>{
+    const th=el("span",{class:"tab-thumb","aria-hidden":"true"});
+    const ph=PHOTOS[(d.stops.find(x=>PHOTOS[x.id])||{}).id];if(ph)lazyLoad(th,()=>placePhoto(th,ph,"",56));
     tabs.append(el("button",{type:"button",class:"day-tab",role:"tab",id:"tab-"+i,"aria-controls":"day-"+i,"aria-selected":"false",tabindex:"-1",
       onclick:()=>showDay(i,{scroll:true}),
       onkeydown:e=>{
         const n=plan.days.length;let k=null;
         if(e.key==="ArrowRight")k=(i+1)%n;else if(e.key==="ArrowLeft")k=(i-1+n)%n;else if(e.key==="Home")k=0;else if(e.key==="End")k=n-1;
         if(k!==null){e.preventDefault();showDay(k);$("#tab-"+k).focus();}
-      }},el("span",{class:"tab-day",text:t("res.day",{n:i+1})}),el("span",{class:"tab-area",text:areaText(d.areas[0]||"")})));
+      }},th,el("span",{class:"tab-txt"},el("span",{class:"tab-day",text:t("res.day",{n:i+1})}),el("span",{class:"tab-area",text:areaText(d.areas[0]||"")}))));
     md.append(el("button",{type:"button",class:"md-btn","aria-pressed":"false",onclick:()=>{showDay(i);fitDay(true);}},t("res.day",{n:i+1})));
   });
   if(!state.cur||state.cur.length!==plan.days.length)state.cur=plan.days.map(()=>0);
   state.cur=state.cur.map((c,i)=>Math.min(Math.max(0,c|0),plan.days[i].stops.length-1));
   const host=$("#days");host.replaceChildren();
   plan.days.forEach((d,i)=>host.append(renderDay(d,i,plan.days.length)));
+  watchTripCards();
+}
+/* Il percorso del giorno: schizzo con le tappe nella loro posizione reciproca e l'ordine di visita.
+   Linee tratteggiate in linea d'aria, dichiarate come tali: non è un percorso a piedi. */
+function routeSketch(day,di){
+  const W=340,H=190,PAD=30;
+  const lat0=day.stops.reduce((s,p)=>s+p.lat,0)/day.stops.length,k=Math.cos(lat0*Math.PI/180);
+  const xs=day.stops.map(p=>p.lng*k),ys=day.stops.map(p=>-p.lat);
+  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  const sc=Math.min((W-2*PAD)/Math.max(maxX-minX,1e-6),(H-2*PAD)/Math.max(maxY-minY,1e-6));
+  const ox=(W-(maxX-minX)*sc)/2,oy=(H-(maxY-minY)*sc)/2;
+  const P=day.stops.map((p,i)=>day.stops.length===1?[W/2,H/2]:[ox+(xs[i]-minX)*sc,oy+(ys[i]-minY)*sc]);
+  const NS="http://www.w3.org/2000/svg",mk=(n,at)=>{const e=document.createElementNS(NS,n);for(const k2 in at)e.setAttribute(k2,at[k2]);return e;};
+  const svg=mk("svg",{viewBox:"0 0 "+W+" "+H,class:"rs-svg","aria-hidden":"true",focusable:"false"});
+  if(P.length>1){
+    const d=P.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
+    svg.append(mk("path",{d,class:"rs-line"}),mk("path",{d,class:"rs-draw",pathLength:"1"}));
+  }
+  /* il gruppo esterno posiziona, quello interno si anima (l'animazione CSS non deve sostituire la traslazione) */
+  P.forEach((q,i)=>{const pos=mk("g",{transform:"translate("+q[0].toFixed(1)+" "+q[1].toFixed(1)+")"}),g=mk("g",{class:"rs-node",style:"--i:"+i});
+    g.append(mk("circle",{r:"13"}));const tx=mk("text",{y:"4.5","text-anchor":"middle"});tx.textContent=String(i+1);g.append(tx);pos.append(g);svg.append(pos);});
+  return el("button",{type:"button",class:"route-card",onclick:()=>openMapView()},
+    el("span",{class:"rc-head"},el("span",{class:"rc-title",text:t("res.routeTitle")}),el("span",{class:"rc-open"},icon("route"),t("res.routeOpen"))),
+    svg,
+    el("span",{class:"rc-note",text:t("res.routeNote")}));
 }
 function renderDay(day,di,total){
-  const areas=day.areas.map(areaText);
-  const head=el("div",{class:"day-head"},
-    el("p",{class:"day-kicker",text:total===1?t("res.single"):t("res.dayOf",{n:di+1,total})}),
-    /* titolo dalle prime zone della giornata, introduzione da prima e ultima tappa: solo dati dell'itinerario */
-    el("h3",{text:areas.length>2?areas.slice(0,2).join(", ")+t("res.areasMore"):listText(areas)}),
-    el("p",{class:"areas",text:day.stops.length>1?(()=>{const f=day.stops[0],l=day.stops[day.stops.length-1],via=day.areas.filter(x=>x!==f.area&&x!==l.area&&x!==f.name&&x!==l.name).map(areaText);
-      return via.length?t("res.dayIntroVia",{first:f.name,last:l.name,areas:listText(via,3)}):t("res.dayIntro",{first:f.name,last:l.name});})():t("res.dayIntroOne",{first:day.stops[0].name})}),
-    el("ul",{class:"day-facts"},
-      el("li",null,icon("pin"),t("res.stops",{n:day.stops.length})),
-      el("li",null,icon("clock"),t("res.visits",{min:numHalf(day.minMins),max:numHalf(day.maxMins)})),
-      el("li",null,icon("route"),t("res.distance",{km:num1(day.walkKm)}))),
-    /* indice delle tappe: salta alla tappa (e la evidenzia sulla mappa) */
-    day.stops.length>1?el("nav",{class:"stop-index","aria-label":t("res.indexAria")},el("ol",null,day.stops.map((p,i)=>el("li",null,
-      el("button",{type:"button",lang:"it",onclick:()=>jumpToStop(di,i)},el("span",{class:"si-n","aria-hidden":"true",text:String(i+1)}),el("span",{class:"si-t",text:p.name})))))):null);
-  const list=el("ol",{class:"stops","aria-label":t("res.indexAria")});
+  const intro=day.stops.length>1?(()=>{const f=day.stops[0],l=day.stops[day.stops.length-1],via=day.areas.filter(x=>x!==f.area&&x!==l.area&&x!==f.name&&x!==l.name).map(areaText);
+      return via.length?t("res.dayIntroVia",{first:f.name,last:l.name,areas:listText(via,3)}):t("res.dayIntro",{first:f.name,last:l.name});})():t("res.dayIntroOne",{first:day.stops[0].name});
+  /* composizione fotografica della giornata: le prime tre tappe, sovrapposte con profondità */
+  const shots=day.stops.filter(p=>PHOTOS[p.id]).slice(0,3);
+  const comp=el("div",{class:"dh-comp n"+shots.length,"aria-hidden":"true"},shots.map((p,k)=>{
+    const f=el("span",{class:"dh-shot s"+k});lazyLoad(f,()=>placePhoto(f,PHOTOS[p.id],"",k?240:560));return f;}));
+  const head=el("header",{class:"day-head"},
+    comp,
+    el("div",{class:"dh-text"},
+      el("p",{class:"day-kicker",text:total===1?t("res.single"):t("res.dayOf",{n:di+1,total})}),
+      /* titolo dalle prime zone della giornata, introduzione da prima e ultima tappa: solo dati dell'itinerario */
+      el("h3",{text:dayTitle(day)}),
+      el("p",{class:"areas",text:intro}),
+      el("ul",{class:"day-facts"},
+        el("li",null,icon("pin"),t("res.stops",{n:day.stops.length})),
+        el("li",null,icon("clock"),t("res.visits",{min:numHalf(day.minMins),max:numHalf(day.maxMins)})),
+        day.stops.length>1?el("li",null,icon("route"),t("res.distance",{km:num1(day.walkKm)})):null)),
+    day.stops.length>1?routeSketch(day,di):null);
+  const list=el("ol",{class:"stops timeline","aria-label":t("res.indexAria")});
   const breakAfter=day.stops.length>=3?Math.floor(day.stops.length/2):-1;
   const bt=state.answers.budget==="low"?t("res.break.low"):state.answers.budget==="high"?t("res.break.high"):"";
   day.stops.forEach((p,i)=>{
@@ -517,7 +567,7 @@ function renderDay(day,di,total){
     /* distanza in linea d'aria calcolata dalle coordinate: nessun tempo o percorso stradale inventato */
     if(i>0)li.append(el("p",{class:"leg"+(p.transit?" leg-transit":"")},
       el("span",null,icon(p.transit?"route":"walk"),el("span",{class:"leg-t"},t("res.leg",{dist:fmtKm(p.legKm)}),p.transit?el("strong",{text:t("res.transit")}):null))));
-    li.append(renderStop(p,di,i));
+    li.append(el("span",{class:"tl-node","aria-hidden":"true",text:String(i+1)}),renderStop(p,di,i));
     if(i+1===breakAfter&&i<day.stops.length-1){
       li.append(el("div",{class:"break"},icon("coffee"),el("div",null,
         el("strong",{text:t("res.break.title")}),
@@ -525,10 +575,28 @@ function renderDay(day,di,total){
     }
     list.append(li);
   });
-  const nav=total>1?el("div",{class:"day-nav"},
-    di>0?el("button",{type:"button",class:"btn btn-line",text:t("res.dayPrev",{n:di}),onclick:()=>showDay(di-1,{scroll:true})}):el("span"),
-    di<total-1?el("button",{type:"button",class:"btn btn-red",onclick:()=>showDay(di+1,{scroll:true})},t("res.dayNext",{n:di+2}),el("span",{class:"arrow","aria-hidden":"true",text:"→"})):null):null;
-  return el("section",{class:"day",id:"day-"+di,role:"tabpanel","aria-labelledby":total>1?"tab-"+di:null,"aria-label":total===1?t("res.singleAria"):null,hidden:di!==state.active},head,list,nav);
+  return el("section",{class:"day",id:"day-"+di,role:"tabpanel","aria-labelledby":total>1?"tab-"+di:null,"aria-label":total===1?t("res.singleAria"):null,hidden:di!==state.active},head,list,dayEnd(di,total));
+}
+/* fine della giornata: la giornata successiva con la sua foto, oppure la fine del viaggio */
+function dayEnd(di,total){
+  const plan=state.plan;
+  const prev=di>0?el("button",{type:"button",class:"day-prev",onclick:()=>showDay(di-1,{scroll:true})},t("res.dayPrev",{n:di})):null;
+  if(di<total-1){
+    const nd=plan.days[di+1],p=nd.stops.find(x=>PHOTOS[x.id])||nd.stops[0],ph=PHOTOS[p.id];
+    const media=el("span",{class:"dn-media","aria-hidden":"true"});if(ph)lazyLoad(media,()=>placePhoto(media,ph,"",isDesk()?600:420));
+    return el("div",{class:"day-nav"},
+      el("button",{type:"button",class:"day-next",onclick:()=>showDay(di+1,{scroll:true})},media,
+        el("span",{class:"dn-text"},el("small",{text:t("res.nextDayKicker")}),el("strong",{text:t("res.day",{n:di+2})}),el("em",{text:dayTitle(nd)+" · "+t("res.stops",{n:nd.stops.length})})),
+        el("span",{class:"dn-go","aria-hidden":"true"},icon("route"))),
+      prev);
+  }
+  return el("div",{class:"day-nav trip-end"},
+    el("p",{class:"te-k",text:t("res.endKicker")}),
+    el("p",{class:"te-t"},el("span",{text:t("res.endTitle")})),
+    el("div",{class:"te-actions"},
+      el("button",{type:"button",class:"btn btn-red",onclick:shareCurrent},t("res.share")),
+      el("button",{type:"button",class:"btn btn-line",onclick:()=>{track("print");window.print();}},t("res.printShort"))),
+    prev);
 }
 function budgetBox(p){
   const b=state.answers.budget;
@@ -591,10 +659,12 @@ function stopDetail(p){
 function renderStop(p,di,i){
   const n=i+1;
   const main=p.cats.find(c=>CAT_ICON[c])||"star";
+  /* ritmo delle schede: la prima tappa del giorno grande, poi formati alternati (niente elenco di riquadri uguali) */
+  const shape=i===0?"st-hero":i%2?"st-wide":"st-tall";
   const photo=el("div",{class:"photo"},icon(CAT_ICON[main]),el("span",{class:"photo-n","aria-hidden":"true",text:String(n)}),el("span",{class:"cur-tag",text:t("cur.tag")}));
   const why=whyOf(p),gloss=placeGloss(p);
   /* i nomi dei luoghi restano in italiano; in inglese, sotto il nome, una breve spiegazione */
-  const card=el("article",{class:"stop",id:"stop-"+di+"-"+n,tabindex:"-1","aria-label":t("stop.aria",{n,name:p.name+(gloss?" ("+gloss+")":"")})},
+  const card=el("article",{class:"stop "+shape,id:"stop-"+di+"-"+n,tabindex:"-1","data-di":String(di),"data-i":String(i),"aria-label":t("stop.aria",{n,name:p.name+(gloss?" ("+gloss+")":"")})},
     photo,
     el("div",{class:"stop-body"},
       el("p",{class:"stop-top"},el("span",{class:"badge-n","aria-hidden":"true",text:String(n)}),el("span",{text:t("stop.top",{n,area:areaText(p.area)})})),
@@ -605,19 +675,95 @@ function renderStop(p,di,i){
       el("p",{class:"stop-desc",text:placeText(p.desc)}),
       why.length?el("div",{class:"chips"},why.map(w=>el("span",{class:"chip",text:w}))):null,
       el("div",{class:"stop-actions"},
-        el("a",{class:"btn btn-line btn-sm",href:dirUrl(p),target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind:"directions",place:p.id}),text:t("stop.directions"),"aria-label":t("stop.directionsAria",{name:p.name})}),
+        el("a",{class:"btn btn-line btn-sm st-dir",href:dirUrl(p),target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind:"directions",place:p.id}),"aria-label":t("stop.directionsAria",{name:p.name})},icon("pin"),t("stop.directions")),
         el("span",{class:"stop-more","aria-hidden":"true"},t("stop.openCard"),el("span",{class:"arrow",text:"→"})))),
     el("div",{class:"stop-print"},stopDetail(p)));
   const ph=PHOTOS[p.id];
   if(ph){
     photo.append(creditNode(ph,"photo-credit"));
     lazyLoad(card,()=>{
-      const box=photo.getBoundingClientRect(),bw=box.width||360,bh=box.height||220;
-      placePhoto(photo,ph,p.name+", Roma",Math.max(bw,bh*ph.ratio));   /* larghezza necessaria per coprire il riquadro */
+      const box=photo.getBoundingClientRect(),bw=box.width||360,bh=(box.height||220)*1.16;   /* margine per la parallasse */
+      placePhoto(photo,ph,p.name+", Roma",Math.max(bw*1.08,bh*ph.ratio));   /* larghezza necessaria per coprire il riquadro */
     });
   }
+  /* computer: passando sulla scheda si evidenzia il numero sulla mappa */
+  card.addEventListener("mouseenter",()=>hoverMarker(di,i,true));
+  card.addEventListener("mouseleave",()=>hoverMarker(di,i,false));
   if(state.cur&&state.cur[di]===i)card.classList.add("is-current");
   return card;
+}
+function hoverMarker(di,i,on){
+  if(di!==state.active||!state.mapLayers||!state.mapLayers[di])return;
+  const m=state.mapLayers[di].markers[i],e=m&&m.getElement();
+  if(e){e.classList.toggle("is-hover",on);m.setZIndexOffset(on?900:(state.selected&&state.selected[1]===i?1000:0));}
+}
+/* Movimento della schermata: schede che entrano scorrendo, foto in parallasse, linea del percorso che si
+   disegna, mappa che segue la tappa al centro (computer). Con movimento ridotto: tutto fermo e visibile. */
+let cardIO=null,syncIO=null;const visPhotos=new Set();
+function watchTripCards(){
+  if(cardIO)cardIO.disconnect();if(syncIO)syncIO.disconnect();visPhotos.clear();
+  const items=$$("#days .stop, #days .day-head, #days .leg, #days .break, #days .day-nav");
+  if(!("IntersectionObserver"in window)||reduceMotion()){items.forEach(x=>x.classList.add("in"));return;}
+  items.forEach(x=>x.classList.add("rv"));
+  cardIO=new IntersectionObserver(es=>es.forEach(e=>{
+    const ph=e.target.querySelector&&e.target.querySelector(":scope > .photo, :scope .dh-shot");
+    if(e.isIntersecting){e.target.classList.add("in");if(ph)visPhotos.add(e.target);}
+    else visPhotos.delete(e.target);
+  }),{rootMargin:"0px 0px -8% 0px",threshold:0.06});
+  items.forEach(x=>cardIO.observe(x));
+  /* computer: la tappa al centro dello schermo diventa quella evidenziata sulla mappa */
+  syncIO=new IntersectionObserver(es=>{
+    if(!isDesk()||screen!=="itinerario"||!$("#stopSheet").hidden||Date.now()<syncQuiet)return;
+    const e=es.filter(x=>x.isIntersecting)[0];if(!e)return;
+    const di=+e.target.dataset.di,i=+e.target.dataset.i;
+    if(di===state.active&&!(state.selected&&state.selected[0]===di&&state.selected[1]===i))selectStop(di,i,{pan:true,from:"scroll"});
+  },{rootMargin:"-42% 0px -52% 0px"});
+  $$("#days .stop").forEach(x=>syncIO.observe(x));
+}
+let syncQuiet=0;
+function initTripMotion(){
+  let ticking=false;
+  const frame=()=>{
+    ticking=false;
+    if(screen!=="itinerario"||!state.plan)return;
+    const vh=window.innerHeight,r=$("#results"),hero=$("#tripHero"),hr=hero.getBoundingClientRect();
+    /* la barra della tappa corrente compare dopo la copertina */
+    r.classList.toggle("hero-in",hr.bottom>vh*0.42&&!r.classList.contains("map-mode"));
+    if(reduceMotion())return;
+    const img=$("#resCoverMedia img"),inner=$(".th-inner");
+    if(hr.bottom>0){
+      const y=Math.max(0,-hr.top);
+      if(img)img.style.transform="translate3d(0,"+(y*0.32).toFixed(1)+"px,0) scale("+(1.06+y/hr.height*0.05).toFixed(4)+")";
+      if(inner){inner.style.opacity=String(Math.max(0,1-y/(hr.height*0.55)).toFixed(3));inner.style.transform="translate3d(0,"+(y*0.12).toFixed(1)+"px,0)";}
+    }
+    /* foto delle schede e della composizione del giorno: si spostano più lentamente della pagina */
+    visPhotos.forEach(c=>{
+      const b=c.getBoundingClientRect(),k=(b.top+b.height/2-vh/2)/vh;
+      if(c.classList.contains("day-head")){
+        c.querySelectorAll(".dh-shot").forEach((s,j)=>{s.style.setProperty("--py",(k*(j?-34:-14)).toFixed(1)+"px");});
+      }else{const im=c.querySelector(":scope > .photo img");if(im)im.style.setProperty("--py",(k*-28).toFixed(1)+"px");}
+    });
+    /* linea del percorso della giornata: si disegna scorrendo */
+    const tl=$("#day-"+state.active+" .timeline");
+    if(tl){const b=tl.getBoundingClientRect();tl.style.setProperty("--tl",Math.max(0,Math.min(1,(vh*0.62-b.top)/Math.max(b.height,1))).toFixed(4));}
+  };
+  const ask=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame);}};
+  window.addEventListener("scroll",ask,{passive:true});
+  window.addEventListener("resize",ask,{passive:true});
+  document.addEventListener("vivi:screen",ask);
+  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change",()=>{
+    const img=$("#resCoverMedia img"),inner=$(".th-inner");
+    if(reduceMotion()){if(img)img.style.transform="";if(inner){inner.style.opacity="";inner.style.transform="";}}
+    if(state.plan)watchTripCards();ask();
+  });
+  setInterval(()=>{if(screen==="itinerario")ask();},1200);   /* dopo cambi di giornata o di dimensioni senza scorrimento */
+  ask();
+}
+/* «Inizia il viaggio»: la tappa corrente della giornata (all'inizio la prima) diventa quella attiva e si apre la sua scheda */
+function startTrip(){
+  if(!state.plan)return;
+  const di=state.active,i=state.cur?state.cur[di]||0:0;
+  setCurrent(di,i);openStop(di,i);
 }
 /* Contatti (js/contact.js): modulo caricato quando il browser è libero, fuori dal primo caricamento.
    Se un link viene usato prima che il modulo sia pronto, il clic attende il modulo e poi apre l'email. */
@@ -651,11 +797,13 @@ function reportLine(p){
    ========================================================================== */
 const isDesk=()=>window.matchMedia("(min-width:1024px)").matches;
 function showDay(i,{scroll}={}){
-  state.active=i;
+  const prev=state.active;
+  state.active=i;syncQuiet=Date.now()+900;
   if(state.selected&&state.selected[0]!==i)state.selected=null;
   $$(".day").forEach((d,k)=>{
     const was=d.hidden;d.hidden=k!==i;
-    if(k===i&&was&&!reduceMotion()){d.classList.remove("enter");void d.offsetWidth;d.classList.add("enter");}
+    /* cambio di giornata: la nuova entra dal lato verso cui si va */
+    if(k===i&&was&&!reduceMotion()){d.classList.remove("enter","from-l","from-r");void d.offsetWidth;d.classList.add("enter",i<prev?"from-l":"from-r");}
   });
   $$(".day-tab").forEach((t,k)=>{
     const on=k===i;
@@ -688,6 +836,8 @@ function renderCurBar(){
   const bar=$("#curBar");if(!bar||!state.plan)return;
   const di=state.active,day=state.plan.days[di],i=state.cur?state.cur[di]:0,p=day.stops[i],n=day.stops.length;
   $("#curN").textContent=String(i+1);
+  /* «Inizia il viaggio» diventa «Riprendi il viaggio» quando una tappa è già stata raggiunta */
+  const sl=$("#startTripLabel");if(sl)sl.textContent=state.cur&&state.cur.some(c=>c>0)?t("res.resumeTrip"):t("res.start");
   $("#curLabel").textContent=t("cur.label",{n:i+1,total:n});
   $("#curName").textContent=p.name;
   const last=i>=n-1,nextDay=di<state.plan.days.length-1,nx=$("#curNext");
@@ -986,9 +1136,11 @@ function attachTiles(){
 function buildMapLayers(){
   state.mapLayers=[];
   if(!state.map)return;
-  /* solo i punti delle tappe, numerati: nessuna linea tra le tappe, che sembrerebbe un percorso a piedi verificato */
+  /* tappe numerate e, sotto, una linea sottile tratteggiata che le unisce nell'ordine di visita: è in linea d'aria
+     (lo dice la didascalia della mappa), non un percorso a piedi; per quello c'è «Indicazioni» in ogni tappa */
   state.plan.days.forEach((day,di)=>{
     const group=L.layerGroup(),markers=[],pts=[];
+    if(day.stops.length>1)group.addLayer(L.polyline(day.stops.map(p=>[p.lat,p.lng]),{className:"vm-route",weight:3,dashArray:"1 9",lineCap:"round",interactive:false,smoothFactor:1}));
     day.stops.forEach((p,i)=>{
       const m=L.marker([p.lat,p.lng],{keyboard:true,riseOnHover:true,
         icon:L.divIcon({className:"vm",html:'<span class="vm-pin"><span class="vm-n">'+(i+1)+'</span></span>',iconSize:[44,44],iconAnchor:[22,22]})});
@@ -1019,6 +1171,8 @@ function updateMap(){
   const l=state.mapLayers[state.active];
   if(!l)return;
   l.group.addTo(state.map);shownLayer=l.group;
+  /* i numeri della giornata cadono sulla mappa uno dopo l'altro */
+  if(!reduceMotion())requestAnimationFrame(()=>l.markers.forEach((m,k)=>{const e=m.getElement();if(!e)return;e.style.setProperty("--d",(k*70)+"ms");e.classList.remove("vm-drop");void e.offsetWidth;e.classList.add("vm-drop");}));
   state.map.invalidateSize();
   if(!$("#map").offsetWidth)state.mapNeedsFit=true;   /* mappa nascosta: si inquadra quando diventa visibile */
   fitDay(false);
@@ -1770,8 +1924,10 @@ function initApp(){
   $("#curNext").addEventListener("click",goNextStop);
   $("#curMap").addEventListener("click",openMapView);
   $("#resMapBtn").addEventListener("click",openMapView);
+  $("#heroMap").addEventListener("click",openMapView);
+  $("#startTrip").addEventListener("click",startTrip);
   $("#mapList").addEventListener("click",()=>{const st=histState();if(st&&st.from==="itinerario")history.back();else navigate("itinerario");});
-  initSheet();initCarousel();initMenu();initHomeMotion();
+  initSheet();initCarousel();initMenu();initHomeMotion();initTripMotion();
   $("#heroSample").addEventListener("click",openSample);
   $("#resumeCard").addEventListener("click",onResume);
   $("#setLangIt").addEventListener("click",()=>setLangTo("it"));
