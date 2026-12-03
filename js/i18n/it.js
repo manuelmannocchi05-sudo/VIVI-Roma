@@ -115,7 +115,7 @@ export default {
   "quiz.counter":p=>"Domanda "+p.n+" di "+p.total,"quiz.recap":"Il tuo viaggio","quiz.recapTodo":"Da scegliere","quiz.multiHint":"Scelta multipla",
   "quiz.progress":"Avanzamento del quiz",
   "quiz.back":"Indietro",
-  "quiz.next":"Avanti","quiz.frac":p=>p.n+" di "+p.total,
+  "quiz.next":"Avanti","quiz.cal.half":"giornata","quiz.cal.one":"giorno","quiz.cal.multi":"giorni","quiz.frac":p=>p.n+" di "+p.total,
   "quiz.create":"Crea il mio itinerario",
   "quiz.selNone.interests":"Nessun interesse scelto",
   "quiz.selCount.interests":p=>p.n===1?"1 interesse scelto":p.n+" interessi scelti",

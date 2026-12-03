@@ -3,7 +3,8 @@
    STEPS: i passaggi mostrati; ogni passaggio contiene una o più domande (chiavi di QUIZ).
    QUIZ: le domande. Opzioni: [valore, icona (o "#testo"), titolo, descrizione, etichetta breve per il riepilogo].
    multi:true = si possono scegliere più risposte (nessun minimo oltre a una, nessun massimo).
-   photo (6° elemento) = foto locale (js/data/photos.js) mostrata nella card dell'opzione: ogni risposta ha la sua foto di Roma.
+   photo (6° elemento) = foto locale (js/data/photos.js), solo dove la foto racconta la scelta (interessi e atmosfere);
+   le altre risposte usano icone e indicatori grafici (main.js, optionButton).
    legacy = opzioni non più proposte nel quiz ma ancora valide nei viaggi salvati e nei link condivisi
    delle versioni precedenti (vedi docs/quiz-logica.md). */
 
@@ -22,21 +23,21 @@ const STEPS=[
 
 const QUIZ=[
  {key:"company",title:"Con chi viaggi?",err:"Scegli con chi viaggi.",opts:[
-  ["solo","user","Da solo/a","Libertà e curiosità",null,"margutta"],
-  ["couple","heart","In coppia","Atmosfera e momenti speciali",null,"cat-romantic"],
-  ["friends","users","Con amici","Esperienze e buon cibo",null,"campo"],
-  ["family","home","In famiglia","Scoperte da condividere",null,"borghese"]]},
+  ["solo","solo","Da solo/a","Libertà e curiosità"],
+  ["couple","couple","In coppia","Atmosfera e momenti speciali"],
+  ["friends","friends","Con amici","Esperienze e buon cibo"],
+  ["family","family","In famiglia","Scoperte da condividere"]]},
  /* solo per «In famiglia»: schermata a sé, subito dopo la compagnia */
  {key:"kids",title:"Viaggiate con bambini piccoli?",err:"Dicci se viaggiate con bambini piccoli.",opts:[
-  ["yes","smile","Sì","Fino a 11 anni circa","Con bambini piccoli","bioparco"],
-  ["no","users","No","Adulti o ragazzi","Senza bambini piccoli","pincio"]]},
+  ["yes","stroller","Sì","Fino a 11 anni circa","Con bambini piccoli"],
+  ["no","adults","No","Adulti o ragazzi","Senza bambini piccoli"]]},
  {key:"familiarity",title:"È la tua prima volta a Roma?",err:"Dicci se è la tua prima volta a Roma.",opts:[
-  ["first","star","È la mia prima volta","I luoghi simbolo da non perdere","Prima volta a Roma","colosseo"],
-  ["often","refresh","La conosco già","Qualcosa di nuovo da scoprire","Conosce già Roma","malta"]]},
+  ["first","classic","È la mia prima volta","I luoghi simbolo da non perdere","Prima volta a Roma"],
+  ["often","compass","La conosco già","Qualcosa di nuovo da scoprire","Conosce già Roma"]]},
  {key:"duration",title:"Quanto tempo hai?",err:"Scegli quanto tempo hai a disposizione.",opts:[
-  ["half","#½","Mezza giornata","Qualche ora",null,"navona"],
-  ["one","#1","Un giorno","Il meglio in una giornata",null,"gianicolo"],
-  ["multi","#+","Più giorni","Da 2 a 7 giorni",null,"sanpietro"]],
+  ["half","#½","Mezza giornata","Qualche ora"],
+  ["one","#1","Un giorno","Il meglio in una giornata"],
+  ["multi","#2–7","Più giorni","Da 2 a 7 giorni"]],
   followUp:{key:"days",when:"multi",title:"Quanti giorni?",err:"Scegli per quanti giorni resti a Roma.",opts:[
    ["2","#2","2",""],["3","#3","3",""],["4","#4","4",""],["5","#5","5",""],["6","#6","6",""],["7","#7","7",""]]}},
  {key:"interests",multi:true,title:"Cosa vuoi scoprire e vivere?",err:"Scegli almeno un interesse.",opts:[
@@ -57,17 +58,17 @@ const QUIZ=[
   ["peaceful","leaf","Calma","Verde, silenzio e panorami",null,"aranci"],
   ["lively","sun","Energia","Piazze, mercati e movimento",null,"campo"]]},
  {key:"pace",title:"Ritmo",err:"Scegli il tuo ritmo.",compact:true,opts:[
-  ["slow","coffee","Con calma","Poche tappe","Ritmo lento","caffarella"],
-  ["balanced","sliders","Equilibrato","Scoperte e pause","Ritmo equilibrato","trastevere"],
-  ["full","bolt","Intenso","Giornate piene","Ritmo intenso","spagna"]]},
+  ["slow","coffee","Con calma","Poche tappe","Ritmo lento"],
+  ["balanced","walk","Equilibrato","Scoperte e pause","Ritmo equilibrato"],
+  ["full","bolt","Intenso","Giornate piene","Ritmo intenso"]]},
  {key:"walking",title:"Quanto vuoi camminare?",err:"Scegli quanto vuoi camminare.",compact:true,opts:[
-  ["low","pin","Poco","Tratti brevi","Camminate brevi","pantheon"],
-  ["medium","pin","Il giusto","Mi piace camminare","Camminate medie","giulia"],
-  ["high","pin","Molto","Esplorare a piedi","Camminate lunghe","appia"]]},
+  ["low","pin","Poco","Tratti brevi","Camminate brevi"],
+  ["medium","pin","Il giusto","Mi piace camminare","Camminate medie"],
+  ["high","pin","Molto","Esplorare a piedi","Camminate lunghe"]]},
  {key:"budget",title:"Budget",err:"Scegli il tuo budget.",compact:true,opts:[
-  ["low","coin","Contenuto","Spendere poco","Budget contenuto","monti"],
-  ["mid","sliders","Medio","Qualche ingresso","Budget medio","capitolini"],
-  ["high","star","Libero","Senza troppe rinunce","Budget libero","galleriaborghese"]]}
+  ["low","coin","Contenuto","Spendere poco","Budget contenuto"],
+  ["mid","coin","Medio","Qualche ingresso","Budget medio"],
+  ["high","coin","Libero","Senza troppe rinunce","Budget libero"]]}
 ];
 QUIZ.forEach(q=>{q.step=STEPS.findIndex(s=>s.keys.includes(q.key));});
 

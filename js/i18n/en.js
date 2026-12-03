@@ -114,7 +114,7 @@ export default {
   "quiz.counter":p=>"Question "+p.n+" of "+p.total,"quiz.recap":"Your trip","quiz.recapTodo":"To choose","quiz.multiHint":"Multiple choice",
   "quiz.progress":"Quiz progress",
   "quiz.back":"Back",
-  "quiz.next":"Next","quiz.frac":p=>p.n+" of "+p.total,
+  "quiz.next":"Next","quiz.cal.half":"day","quiz.cal.one":"day","quiz.cal.multi":"days","quiz.frac":p=>p.n+" of "+p.total,
   "quiz.create":"Create my itinerary",
   "quiz.selNone.interests":"No interests chosen",
   "quiz.selCount.interests":p=>p.n===1?"1 interest chosen":p.n+" interests chosen",

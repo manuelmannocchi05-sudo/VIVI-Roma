@@ -20,13 +20,19 @@ test("domande, risposte, scelte multiple e condizioni invariate",async()=>{
   assert.equal(activeSteps({company:"couple"}).length,8);
   assert.equal(activeSteps({company:"family"}).length,9);
 });
-test("ogni risposta ha una foto locale esistente",async()=>{
+test("sistema ibrido: foto solo per interessi e atmosfere, icone e indicatori per il resto",async()=>{
   const {QUIZ}=await import("../js/quiz-data.js"),{PHOTOS}=await import("../js/data/photos.js");
   for(const q of QUIZ)for(const o of q.opts){
-    assert.ok(o[5]&&PHOTOS[o[5]],q.key+"/"+o[0]+": foto mancante");
-    const ph=PHOTOS[o[5]];
-    assert.ok(fs.existsSync(path.join(ROOT,ph.base+"-"+ph.w[0]+".webp")),o[5]);
+    if(q.key==="interests"||q.key==="mood"){
+      assert.ok(o[5]&&PHOTOS[o[5]],q.key+"/"+o[0]+": foto mancante");
+      const ph=PHOTOS[o[5]];assert.ok(fs.existsSync(path.join(ROOT,ph.base+"-"+ph.w[0]+".webp")),o[5]);
+    }else assert.equal(o[5],undefined,q.key+"/"+o[0]+": nessuna foto");
   }
+  const kinds=js.slice(js.indexOf("const OPT_KIND="),js.indexOf("\n",js.indexOf("const OPT_KIND=")));
+  assert.match(kinds,/company:"ico",kids:"ico",familiarity:"text",duration:"cal",days:"day",pace:"meter",walking:"walk",budget:"spend"/);
+  /* icone professionali della stessa famiglia: nessuna emoji nei dati del quiz */
+  assert.doesNotMatch(R("js/quiz-data.js"),/\p{Extended_Pictographic}/u);
+  for(const k of ["solo","couple","friends","family","stroller","adults","classic"])assert.match(js,new RegExp("\\b"+k+":'<"),k);
 });
 test("avanzamento «2 di 8», Avanti e Indietro in basso, nessun riepilogo finale",async()=>{
   const it=(await import("../js/i18n/it.js")).default,en=(await import("../js/i18n/en.js")).default;

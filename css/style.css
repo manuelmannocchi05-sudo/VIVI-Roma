@@ -2666,3 +2666,146 @@ html[data-screen="itinerario"] .toast{bottom:calc(var(--sab) + 92px)}
   .timeline::before,.timeline::after{display:none}
   .results .trip-stats b{color:#000}
 }
+
+/* ==========================================================================
+   20. QUIZ IBRIDO — foto solo per interessi e atmosfere; per le altre risposte icone, schede di testo,
+   pagine di calendario e indicatori grafici in blu petrolio. Selezione: bordo petrolio, fondo nebbia,
+   icona che si riempie, spunta, indicatori che si accendono in sequenza.
+   ========================================================================== */
+.opt-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;padding:20px 12px 18px;border:1.5px solid var(--line);border-radius:22px;background:#FFFFFF;color:var(--ink);text-align:center;
+  box-shadow:0 1px 2px rgba(0,34,43,.04),0 6px 18px rgba(0,34,43,.05);transition:border-color .25s ease,background-color .3s ease,box-shadow .3s ease,transform .2s var(--ease)}
+.opt-card .opt-copy{position:static;display:flex;flex-direction:column;gap:3px;min-width:0}
+.opt-card .opt-copy strong{font-size:1.02rem;font-weight:700;line-height:1.2;color:var(--ink)}
+.opt-card .opt-copy small{font-size:.8rem;line-height:1.35;color:var(--grey-d)}
+.opt-card .opt-check{position:absolute;top:12px;right:12px;width:24px;height:24px;border:1.5px solid #CFC8BC;background:#FFFFFF;box-shadow:none}
+.opt-card .opt-check svg{width:14px;height:14px}
+@media (hover:hover){
+  .opt-card:hover{border-color:#9FBFC5;box-shadow:0 2px 4px rgba(0,34,43,.05),0 12px 26px rgba(0,34,43,.1);transform:translateY(-2px)}
+}
+.opt-card:active{transform:scale(.97)}
+.opt-card[aria-pressed="true"]{border-color:var(--petrol);background:#F3F8F8;box-shadow:0 0 0 1px var(--petrol),0 12px 28px rgba(0,52,64,.14)}
+.opt-card[aria-pressed="true"] .opt-check{border-color:var(--petrol);background:var(--petrol)}
+/* icona in un cerchio nebbia; selezionata si riempie di petrolio */
+.oc-ico{display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:50%;background:var(--mist);color:var(--petrol);transition:background-color .3s ease,color .3s ease,transform .3s var(--ease)}
+.oc-ico .ico svg{width:34px;height:34px;stroke-width:1.55}
+.opt-card[aria-pressed="true"] .oc-ico{background:var(--petrol);color:#FFFFFF;animation:icoPop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes icoPop{0%{transform:scale(.86)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+/* compagnia e bambini: schede con icona */
+.opts-company,.opts-kids{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt-ico{min-height:168px}
+.opts-kids .opt-ico{min-height:190px}
+.opts-kids .oc-ico{width:72px;height:72px}
+/* prima volta: schede testuali con icona a sinistra */
+.opts-familiarity{grid-template-columns:1fr;gap:12px}
+.opt-text{flex-direction:row;justify-content:flex-start;gap:16px;min-height:104px;padding:18px 54px 18px 18px;text-align:left}
+.opt-text .oc-ico{width:58px;height:58px;border-radius:18px}
+.opt-text .oc-ico .ico svg{width:30px;height:30px}
+.opt-text .opt-copy strong{font-family:var(--serif);font-size:1.3rem;font-weight:600;letter-spacing:-.005em}
+.opt-text .opt-copy small{font-size:.88rem}
+.opt-text .opt-check{top:50%;margin-top:-12px;right:18px}
+/* durata: pagine di calendario */
+.opts-duration{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt-cal{justify-content:flex-start;gap:12px;padding:36px 8px 16px}
+.cal{display:flex;flex-direction:column;align-items:center;width:100%;max-width:96px;overflow:hidden;border-radius:14px;background:#FFFFFF;box-shadow:0 0 0 1.5px var(--line),0 6px 14px rgba(0,34,43,.08);transition:box-shadow .3s ease,transform .3s var(--ease)}
+.cal-top{position:relative;display:block;width:100%;height:16px;background:var(--petrol);transition:background-color .3s ease}
+.cal-top i{position:absolute;top:-3px;width:5px;height:9px;border-radius:3px;background:#FFFFFF;box-shadow:0 0 0 1.5px var(--petrol)}
+.cal-top i:first-child{left:28%}.cal-top i:last-child{right:28%}
+.cal-n{display:block;padding:8px 4px 0;font-family:var(--serif);font-size:2.3rem;font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--petrol);white-space:nowrap}
+.cal-u{display:block;padding:2px 4px 9px;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-d)}
+.opt-cal .opt-copy strong{font-size:.92rem}
+.opt-cal .opt-copy small{font-size:.74rem}
+.opt-cal .opt-check{top:8px;right:8px;width:22px;height:22px}
+.opt-cal[aria-pressed="true"] .cal{box-shadow:0 0 0 1.5px var(--petrol),0 10px 20px rgba(0,52,64,.18);animation:calFlip .5s var(--ease)}
+.opt-cal[aria-pressed="true"] .cal-top{background:var(--petrol-dd)}
+@keyframes calFlip{0%{transform:rotateX(0)}40%{transform:perspective(300px) rotateX(-14deg) translateY(-2px)}100%{transform:none}}
+/* giorni: piccole pagine di calendario */
+.opts-days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:none}
+.opts-days .opt-day{aspect-ratio:auto;justify-content:flex-start;border:0;border-radius:12px}
+.opt-day{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;min-height:58px;padding:0 0 6px;overflow:hidden;border:0;border-radius:12px;background:#FFFFFF;color:var(--petrol);box-shadow:0 0 0 1.5px var(--line);transition:box-shadow .25s,background-color .25s,color .25s,transform .2s var(--ease)}
+.opt-day .cal-top{height:12px}
+.opt-day .cal-top i{top:-3px;width:4px;height:7px}
+.opt-day strong{padding-top:6px;font-family:var(--serif);font-size:1.45rem;font-weight:600;line-height:1}
+@media (hover:hover){.opt-day:hover{box-shadow:0 0 0 1.5px #9FBFC5;transform:translateY(-2px)}}
+.opt-day:active{transform:scale(.94)}
+.opts-days .opt-day[aria-pressed="true"]{background:var(--petrol);color:#FFFFFF;box-shadow:0 0 0 1.5px var(--petrol),0 8px 18px rgba(0,52,64,.24);animation:checkPop .38s cubic-bezier(.3,1.7,.5,1)}
+.opt-day[aria-pressed="true"] .cal-top{background:var(--petrol-dd)}
+.opt-day:focus-visible{outline:3px solid var(--petrol);outline-offset:3px}
+/* ritmo, camminata, budget: righe con indicatore grafico (smartphone) */
+.opts-pace,.opts-walking,.opts-budget{grid-template-columns:1fr!important;gap:10px!important}
+.opt-meter,.opt-walk,.opt-spend{flex-direction:row;justify-content:flex-start;gap:16px;min-height:92px;padding:16px 54px 16px 16px;text-align:left}
+.opt-meter .oc-ico{width:54px;height:54px;border-radius:17px}
+.opt-meter .oc-ico .ico svg{width:28px;height:28px}
+.opt-meter .opt-copy,.opt-walk .opt-copy,.opt-spend .opt-copy{flex:1}
+.opt-meter .opt-check,.opt-walk .opt-check,.opt-spend .opt-check{top:50%;margin-top:-12px;right:16px}
+/* intensità: tre barre crescenti */
+.oc-bars{display:flex;align-items:flex-end;gap:4px;flex:none;height:28px}
+.oc-bars i{display:block;width:7px;border-radius:3px;background:#D5E4E6;transition:background-color .3s ease;transition-delay:calc(var(--k) * 70ms)}
+.oc-bars i:nth-child(1){height:10px}.oc-bars i:nth-child(2){height:18px}.oc-bars i:nth-child(3){height:28px}
+.oc-bars i.on{background:#8FB5BC}
+.option[aria-pressed="true"] .oc-bars i.on{background:var(--petrol)}
+.option[aria-pressed="true"] .oc-bars i.on{animation:barUp .45s var(--ease) both;animation-delay:calc(var(--k) * 70ms)}
+@keyframes barUp{from{transform:scaleY(.3)}to{transform:none}}
+.oc-bars i{transform-origin:bottom}
+/* camminata: percorso tratteggiato fino al segnaposto */
+.oc-vis{display:grid;place-items:center;flex:none;width:96px;height:54px;border-radius:16px;background:var(--mist);transition:background-color .3s ease}
+.wk{width:84px;height:30px;overflow:visible}
+.wk-track{fill:none;stroke:#C9DCDF;stroke-width:2;stroke-dasharray:1 5;stroke-linecap:round}
+.wk-path{fill:none;stroke:var(--petrol);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.wk-start{fill:#FFFFFF;stroke:var(--petrol);stroke-width:2}
+.wk-pin path{fill:var(--petrol)}
+.wk-hole{fill:#FFFFFF}
+.opt-walk[aria-pressed="true"] .oc-vis{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px var(--mist-d)}
+.opt-walk[aria-pressed="true"] .wk-path{animation:wkDraw .6s var(--ease) both}
+.opt-walk[aria-pressed="true"] .wk-pin>*{animation:pinHop .5s cubic-bezier(.3,1.6,.5,1) .35s both}
+@keyframes wkDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pinHop{0%{transform:translateY(-6px);opacity:.3}100%{transform:none;opacity:1}}
+/* budget: simboli di spesa */
+.eur{display:flex;align-items:center;justify-content:center;gap:2px;font-family:var(--serif);font-size:1.55rem;font-weight:600;line-height:1}
+.eur b{font-weight:600;color:#C2D6D9;transition:color .3s ease;transition-delay:calc(var(--k) * 70ms)}
+.eur b.on{color:#6F9AA2}
+.opt-spend[aria-pressed="true"] .oc-vis{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px var(--mist-d)}
+.opt-spend[aria-pressed="true"] .eur b.on{color:var(--petrol);animation:eurPop .4s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--k) * 70ms)}
+@keyframes eurPop{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:none}}
+.eur b{display:inline-block}
+.opt-meter[aria-pressed="true"] .oc-ico{animation:icoPop .45s cubic-bezier(.3,1.6,.5,1)}
+
+/* tablet e computer: più colonne, indicatori sopra il testo */
+@media (min-width:600px){
+  .opts-company{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .opt-ico{min-height:196px}
+  .opts-kids{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opts-kids .opt-ico{min-height:200px}
+  .opts-familiarity{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opt-text{min-height:132px;align-items:center}
+  .opts-duration{gap:14px}
+  .opt-cal{padding:40px 12px 20px}
+  .cal{max-width:116px}
+  .cal-n{font-size:2.8rem}
+  .opt-cal .opt-copy strong{font-size:1rem}
+  .opt-cal .opt-copy small{font-size:.8rem}
+  .opts-pace,.opts-walking,.opts-budget{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+  .opt-meter,.opt-walk,.opt-spend{flex-direction:column;justify-content:flex-start;align-items:center;gap:12px;min-height:188px;padding:24px 14px 20px;text-align:center}
+  .opt-meter .opt-copy,.opt-walk .opt-copy,.opt-spend .opt-copy{flex:none}
+  .opt-meter .opt-check,.opt-walk .opt-check,.opt-spend .opt-check{top:12px;margin-top:0;right:12px}
+  .opt-meter .oc-bars{order:3}
+  .oc-vis{width:110px;height:62px}
+  .opts-days{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;max-width:480px}
+  .opt-day{min-height:64px}
+}
+@media (min-width:1024px) and (max-height:820px){
+  .opt-ico{min-height:170px}
+  .opts-kids .opt-ico{min-height:170px}
+  .opt-meter,.opt-walk,.opt-spend{min-height:168px}
+}
+@media (max-width:360px){
+  .opts-duration{gap:8px}
+  .cal-n{font-size:1.9rem}
+  .opt-cal .opt-copy small{display:none}
+  .opt-ico{min-height:150px}
+}
+@media (prefers-reduced-motion:reduce){
+  .opt-card[aria-pressed="true"] .oc-ico,.opt-cal[aria-pressed="true"] .cal,.opts-days .opt-day[aria-pressed="true"],.option[aria-pressed="true"] .oc-bars i.on,.opt-walk[aria-pressed="true"] .wk-path,.opt-walk[aria-pressed="true"] .wk-pin>*,.opt-spend[aria-pressed="true"] .eur b.on,.opt-meter[aria-pressed="true"] .oc-ico{animation:none!important}
+  .opt-card,.oc-ico,.cal,.cal-top,.opt-day,.oc-bars i,.eur b,.oc-vis{transition:none!important}
+  .opt-card:hover,.opt-day:hover{transform:none}
+}

@@ -12,28 +12,28 @@
    le copie vecchie. La pagina già aperta non viene ricaricata (un quiz in corso non si perde): la nuova
    versione si vede alla prossima apertura. */
 /* precache:start */
-const VERSION="dd140500812c";
+const VERSION="b1d985890f66";
 const TILES_VERSION="2026-11-19-dd5a2f8a";
 const PRECACHE=["./",
  "./crediti.html",
  "./manifest.webmanifest",
  "./icon.svg",
- "./css/style.css?v=b59dfa3818",
+ "./css/style.css?v=8a3cf0c169",
  "./js/contact.js?v=c592acc8b5",
  "./js/data/photos.js?v=42bfb2f6cc",
  "./js/data/places-en.js?v=c6172c315d",
  "./js/data/places.js?v=afa54f0421",
  "./js/i18n.js?v=111c7df471",
- "./js/i18n/en.js?v=3b2911f6a6",
- "./js/i18n/it.js?v=7c30e113fb",
- "./js/main.js?v=bbbf654284",
+ "./js/i18n/en.js?v=66fe201907",
+ "./js/i18n/it.js?v=5176cf04c6",
+ "./js/main.js?v=571a2e0301",
  "./js/map-style.js?v=bf3dc62ad2",
  "./js/metrics-config.js?v=53ebc59861",
  "./js/metrics-schema.js?v=d4d92e7968",
  "./js/metrics.js?v=261ed07f76",
  "./js/planner.js?v=6a1e73a8a9",
  "./js/pwa.js?v=8fac90f78a",
- "./js/quiz-data.js?v=2faa95b2ae",
+ "./js/quiz-data.js?v=10e65f2bb2",
  "./js/trips.js?v=303cca73c9",
  "./fonts/dm-sans-latin-wght-normal.woff2",
  "./fonts/playfair-display-latin-wght-italic.woff2",

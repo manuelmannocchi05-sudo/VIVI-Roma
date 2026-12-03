@@ -37,6 +37,14 @@ function el(tag,props,...kids){
   return e;
 }
 const ICON_PATHS={
+  /* quiz: persone, passeggino, monumento (tratto 1,5 come le altre) */
+  solo:'<circle cx="12" cy="7.2" r="3.4"/><path d="M5.5 20.5c.5-4 3.1-6.6 6.5-6.6s6 2.6 6.5 6.6"/>',
+  couple:'<circle cx="8.3" cy="7.8" r="2.9"/><path d="M2.8 19.8c.4-3.4 2.5-5.6 5.5-5.6s5.1 2.2 5.5 5.6"/><circle cx="15.9" cy="7.8" r="2.9"/><path d="M13.2 14.6c.8-.3 1.7-.4 2.7-.4 3 0 5.1 2.2 5.5 5.6"/>',
+  friends:'<circle cx="12" cy="7" r="2.7"/><path d="M7.4 19c.4-3.1 2.2-5 4.6-5s4.2 1.9 4.6 5"/><circle cx="5.6" cy="9.6" r="2.2"/><path d="M2 19c.2-2.5 1.5-4 3.4-4.1"/><circle cx="18.4" cy="9.6" r="2.2"/><path d="M22 19c-.2-2.5-1.5-4-3.4-4.1"/>',
+  family:'<circle cx="6.8" cy="6.6" r="2.5"/><path d="M2.6 19.5c.3-3.4 1.9-5.4 4.2-5.4 1 0 1.9.4 2.6 1.1"/><circle cx="17.2" cy="6.6" r="2.5"/><path d="M21.4 19.5c-.3-3.4-1.9-5.4-4.2-5.4-1 0-1.9.4-2.6 1.1"/><circle cx="12" cy="12.2" r="1.9"/><path d="M9 19.5c.2-2.2 1.3-3.5 3-3.5s2.8 1.3 3 3.5"/>',
+  stroller:'<path d="M12.5 3.5v7h8a8 8 0 0 0-8-7z"/><path d="M2.5 6h2.2l1.5 4.5h14.3a6 6 0 0 1-6 5.6H9.6a3.6 3.6 0 0 1-3.4-2.4"/><circle cx="8.5" cy="19.3" r="1.7"/><circle cx="17" cy="19.3" r="1.7"/>',
+  adults:'<circle cx="8.3" cy="7.8" r="2.9"/><path d="M2.8 19.8c.4-3.4 2.5-5.6 5.5-5.6s5.1 2.2 5.5 5.6"/><circle cx="15.9" cy="7.8" r="2.9"/><path d="M13.2 14.6c.8-.3 1.7-.4 2.7-.4 3 0 5.1 2.2 5.5 5.6"/>',
+  classic:'<path d="M2.5 20.5h19"/><path d="M4 20.5v-9.8C6.6 7.4 9.2 6 12 6s5.4 1.4 8 4.7v9.8"/><path d="M4 12.5h16M7.5 20.5v-4a1.5 1.5 0 0 1 3 0v4M13.5 20.5v-4a1.5 1.5 0 0 1 3 0v4"/><path d="M7.5 12.5v-1.8M10.5 12.5v-2.6M13.5 12.5v-2.6M16.5 12.5v-1.8"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
   heart:'<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/>',
   users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c3 0 5 2.2 5 5"/>',
@@ -88,26 +96,55 @@ const stepEls=[];
 const Q=Object.fromEntries(QUIZ.map(q=>[q.key,q]));
 
 const CHECK_SVG='<svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+/* Risposte del quiz: sistema ibrido. Foto solo dove raccontano la scelta (interessi, atmosfere);
+   altrove icone, schede di testo, pagine di calendario e indicatori grafici, tutti in blu petrolio. */
+const OPT_KIND={company:"ico",kids:"ico",familiarity:"text",duration:"cal",days:"day",pace:"meter",walking:"walk",budget:"spend"};
+const SVGNS="http://www.w3.org/2000/svg";
+function svgEl(n,at){const e=document.createElementNS(SVGNS,n);for(const k in at)e.setAttribute(k,at[k]);return e;}
+/* camminata: tratto tratteggiato più o meno lungo fino al segnaposto */
+function walkGraphic(idx){
+  const end=[30,58,86][idx]||58;
+  const s=svgEl("svg",{viewBox:"0 0 96 32",class:"wk","aria-hidden":"true",focusable:"false"});
+  s.append(svgEl("path",{d:"M8 22H88",class:"wk-track"}),svgEl("path",{d:"M8 22H"+end,class:"wk-path",pathLength:"1"}),svgEl("circle",{cx:"8",cy:"22",r:"3.5",class:"wk-start"}));
+  const pin=svgEl("g",{class:"wk-pin",transform:"translate("+end+" 22)"});
+  pin.append(svgEl("path",{d:"M0 0c-4.6-5-6.6-8.3-6.6-11.2a6.6 6.6 0 0 1 13.2 0C6.6-8.3 4.6-5 0 0z"}),svgEl("circle",{cx:"0",cy:"-11.2",r:"2.4",class:"wk-hole"}));
+  s.append(pin);return s;
+}
 function optionButton(q,o,idx){
-  const isText=o[1].charAt(0)==="#",photo=o[5]&&PHOTOS[o[5]];
+  const isText=o[1].charAt(0)==="#",photo=o[5]&&PHOTOS[o[5]],kind=OPT_KIND[q.key];
   const tx=optText(q,o);
   const check=el("span",{class:"opt-check","aria-hidden":"true"});check.innerHTML=CHECK_SVG;
   const copy=el("span",{class:"opt-copy"},el("strong",{text:tx.title}),o[3]?el("small",{text:tx.desc}):null);
   const attrs=cls=>({type:"button",class:"option "+cls,"aria-pressed":"false","data-key":q.key,"data-value":o[0]});
   const glyph=()=>{const ic=el("span",{class:"opt-icon"+(isText?" opt-glyph":""),"aria-hidden":"true"});if(isText)ic.textContent=o[1].slice(1);else ic.append(icon(o[1]));return ic;};
-  /* ritmo, camminata, budget: un indicatore di intensità (1, 2 o 3 tacche) */
-  const level=()=>{const lv=el("span",{class:"opt-level","aria-hidden":"true"});q.opts.forEach((x,i)=>lv.append(el("i",{class:i<=idx?"on":null})));return lv;};
+  const ico=()=>el("span",{class:"oc-ico","aria-hidden":"true"},icon(o[1]));
+  const bars=()=>el("span",{class:"oc-bars","aria-hidden":"true"},[0,1,2].map(k=>el("i",{class:k<=idx?"on":null,style:"--k:"+k})));
   let btn;
   if(photo){
-    /* scheda fotografica: ogni risposta ha la sua foto di Roma (file locali, licenze nei crediti) */
+    /* scheda fotografica (interessi, atmosfere): foto locale, licenza nei crediti */
     const media=el("span",{class:"opt-media","aria-hidden":"true"});
     media.style.backgroundColor=photo.color;
-    /* foto della scelta scaricata solo quando il quiz è aperto e la scheda sta per apparire (non al primo caricamento) */
-    lazyLoad(media,()=>media.append(photoImg(photo,"",q.compact?(isNarrow()?110:320):q.key==="duration"&&isNarrow()?380:(isNarrow()?240:340))));
-    btn=q.compact?el("button",attrs("opt-photo opt-strip"),media,el("span",{class:"opt-body"},level(),copy),check)
-                 :el("button",attrs("opt-photo"),media,el("span",{class:"opt-body"},glyph(),copy),check);
+    lazyLoad(media,()=>media.append(photoImg(photo,"",isNarrow()?240:340)));
+    btn=el("button",attrs("opt-photo"),media,el("span",{class:"opt-body"},glyph(),copy),check);
+  }else if(kind==="ico"){
+    btn=el("button",attrs("opt-card opt-ico"),ico(),copy,check);
+  }else if(kind==="text"){
+    btn=el("button",attrs("opt-card opt-text"),ico(),copy,check);
+  }else if(kind==="cal"){
+    /* durata: una pagina di calendario con il numero grande */
+    btn=el("button",attrs("opt-card opt-cal"),
+      el("span",{class:"cal","aria-hidden":"true"},el("span",{class:"cal-top"},el("i"),el("i")),el("span",{class:"cal-n",text:o[1].slice(1)}),el("span",{class:"cal-u",text:t("quiz.cal."+o[0])})),
+      copy,check);
+  }else if(kind==="day"){
+    btn=el("button",attrs("opt-day"),el("span",{class:"cal-top","aria-hidden":"true"},el("i"),el("i")),el("strong",{"aria-hidden":"true",text:o[1].charAt(0)==="#"?o[1].slice(1):o[0]}),el("span",{class:"sr-only",text:tx.title}));
+  }else if(kind==="meter"){
+    btn=el("button",attrs("opt-card opt-meter"),ico(),copy,bars(),check);
+  }else if(kind==="walk"){
+    btn=el("button",attrs("opt-card opt-walk"),el("span",{class:"oc-vis"},walkGraphic(idx)),copy,check);
+  }else if(kind==="spend"){
+    btn=el("button",attrs("opt-card opt-spend"),el("span",{class:"oc-vis eur","aria-hidden":"true"},[0,1,2].map(k=>el("b",{class:k<=idx?"on":null,style:"--k:"+k,text:"€"}))),copy,check);
   }else if(q.compact&&!isText){
-    btn=el("button",attrs("opt-row"),level(),copy,check);
+    btn=el("button",attrs("opt-row"),bars(),copy,check);
   }else{
     btn=el("button",attrs(q.compact?"opt-compact":"opt-tile"),q.compact?null:glyph(),copy,check);
   }
