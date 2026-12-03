@@ -41,3 +41,10 @@ test("pannello: stato accanto al numero della tappa, nome su due righe, sfumatur
   assert.match(js, /function syncDaysFade/);
   assert.match(css, /\.map-days\.more-r\{/);
 });
+
+test("libreria della mappa: limite delle etichette alzato e documentato", () => {
+  const lib = fs.readFileSync(new URL("../js/vendor/protomaps-leaflet/protomaps-leaflet.js", import.meta.url), "utf8");
+  assert.ok(!lib.includes("this.labelRules,16,this.onTilesInvalidated"));
+  assert.equal(lib.split("this.labelRules,64,this.onTilesInvalidated").length - 1, 2);
+  assert.match(fs.readFileSync(new URL("../js/vendor/protomaps-leaflet/NOTICE.md", import.meta.url), "utf8"), /da 16 a 64/);
+});

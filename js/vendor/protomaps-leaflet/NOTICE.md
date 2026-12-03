@@ -19,3 +19,8 @@ Il file include, già raccolte dall'autore, queste librerie con le rispettive li
 
 Tutte permettono la ridistribuzione, anche commerciale, a condizione di mantenere gli avvisi di copyright.
 I testi completi delle licenze delle librerie incluse sono in `THIRD-PARTY-LICENSES.txt`.
+
+## Modifica locale
+
+Nel file `protomaps-leaflet.js` il limite dei tasselli con etichette tenuti in memoria (`maxLabeledTiles`) è portato da 16 a 64.
+Con 16, dopo un cambio di giornata su schermi grandi (tablet), il ricalcolo delle etichette poteva rincorrersi tra i tasselli e tenere occupata la pagina.
