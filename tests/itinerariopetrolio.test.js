@@ -31,7 +31,7 @@ test("movimento ridotto e stampa",()=>{
   for(const s of [".th-media img.in",".results .day.enter",".vm.vm-drop .vm-n",".rv{opacity:1"])assert.ok(rm.includes(s),s);
   const f=js.slice(js.indexOf("function initTripMotion("),js.indexOf("function startTrip("));
   assert.match(f,/if\(reduceMotion\(\)\)return;/);
-  const pr=css.slice(css.lastIndexOf("@media print"));
+  const pr=css.split("@media print").slice(1).join("\n");
   assert.match(pr,/\.rv\{opacity:1!important/);
   assert.match(pr,/\.th-cta,\.trip-tools/);
 });
