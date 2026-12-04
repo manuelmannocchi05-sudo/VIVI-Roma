@@ -3,29 +3,29 @@
 Questo elenco serve a completare la bozza in `docs/legale-privacy.md`, sezione 5.
 **Nessun dato del titolare è stato inventato.** Questo documento **non** attesta la conformità normativa: la versione finale va rivista da un professionista (avvocato o consulente privacy).
 
-## A. Informazioni che devi fornirmi
+## A. Stato al 4/12/2026: dati ricevuti dal titolare
 
-### 1. Titolare del trattamento
-1. Chi è il titolare: tu come persona fisica, oppure un'impresa, ad esempio STUDIO WEB se è un'attività registrata.
-2. Nome e cognome, oppure ragione sociale e forma giuridica.
-3. Indirizzo (sede legale o domicilio), da pubblicare nell'informativa.
-4. Partita IVA o codice fiscale, se è un'impresa e se vuoi indicarli.
-5. Contatto per le richieste privacy: email dedicata o PEC. Indica tu quale indirizzo pubblicare; non userò un'email senza tua indicazione esplicita.
-6. Responsabile della protezione dei dati (DPO), se nominato. Per un sito di queste dimensioni di solito non è obbligatorio, ma va confermato.
+Inseriti nelle bozze `privacy.html` e `termini.html` (italiano e inglese), che restano marcate come bozza fino alla revisione:
 
-### 2. Il servizio
-7. Nome pubblico e indirizzo definitivo del sito: dominio tuo oppure indirizzo dell'hosting.
-8. ~~Hosting~~ — deciso: Cloudflare Pages. Da citare nell'informativa come fornitore, con le sue condizioni sui trasferimenti di dati.
-9. ~~Mappa~~ — deciso: Protomaps ospitata con il sito, senza richieste a terzi. Resta da decidere se mantenere la riserva OSM per i browser più vecchi (Safari < 16.4): se sì, va citata nell'informativa.
-10. Se il servizio sarà **gratuito**, con **ricavi** (sponsor, pubblicità, app a pagamento) o di **promozione** della tua attività. Incide su informativa, hosting e immagini dei beni culturali.
-11. A chi è rivolto: tutti, oppure anche minori di 14 anni come utenti diretti.
-12. Da quale data l'informativa entra in vigore, e dove vuoi il link: piè di pagina, menu, pagina dedicata.
+- Nome: VIVI Roma, progetto indipendente. Titolare: Manuel Mannocchi, persona fisica.
+- Indirizzo pubblico: `https://vivi-roma.pages.dev/`. Hosting gratuito Cloudflare Pages.
+- Contatto generale e privacy: la casella di VIVI Roma su Gmail. Nelle pagine pubblicate è raggiungibile dalla sezione Contatti dei crediti; non compare in chiaro nei file (`docs/contatti.md`).
+- Servizio gratuito, nessuna monetizzazione, nessun account, nessuna sincronizzazione su server, Analytics spenti.
+- Segnalazioni lette e gestite solo dal titolare. Conservazione delle email: 6 mesi, proposta da confermare.
+- Servizio non rivolto specificamente ai minori di 14 anni.
+- Legge italiana; foro del consumatore salvo; foro per i non consumatori da valutare.
+- Entrata in vigore: giorno effettivo della pubblicazione (campo da compilare quel giorno).
+- Mappa: Protomaps ospitata con il sito. La riserva raster di OpenStreetMap per i browser senza `DecompressionStream` è bloccata dalla CSP (`img-src 'self'`), quindi non avviene alcuna richiesta a OpenStreetMap: su quei browser la mappa mostra un avviso.
 
-### 3. Piani futuri che cambierebbero l'informativa
-13. Analisi del traffico. **Deciso il 23/11/2026:** Cloudflare Web Analytics con snippet manuale + eventi anonimi del quiz su Workers Analytics Engine (`docs/misurazione.md`). Il codice è pronto ma spento. Da indicare: data di accensione e conferma del professionista sul fatto che non serve un banner.
-14. Contatti e segnalazione errori. **Deciso il 25/11/2026:** nessun modulo; link email (mailto) a `viviroma.contact [at] gmail.com` da «Segnala un errore» nelle schede e da «Contattaci» nel piè di pagina e nei crediti (`docs/contatti.md`). Da indicare: per quanto tempo conservi le email ricevute e chi le legge.
-15. App su App Store o Google Play: richiedono schede privacy proprie e, per Apple, un'informativa raggiungibile da un URL.
-16. Newsletter, account, sincronizzazione: oggi esclusi, ma vanno indicati se previsti.
+**Non inseriti di proposito:** indirizzo di residenza, codice fiscale, partita IVA. Vedi sezione A-bis.
+
+## A-bis. Dati amministrativi: cosa serve davvero (da confermare con il professionista)
+
+- **GDPR, art. 13:** l'informativa deve indicare l'identità e i dati di contatto del titolare. Nome e cognome più un'email funzionante sono il contenuto essenziale. Che serva anche un recapito postale va valutato dal professionista; nella bozza c'è una nota tra parentesi.
+- **D.Lgs. 70/2003, art. 7 (commercio elettronico):** chiede nome, indirizzo, email e partita IVA a chi presta un servizio della società dell'informazione nell'ambito di un'attività economica. Con servizio gratuito, nessuna monetizzazione e titolare persona fisica senza attività d'impresa collegata, probabilmente non si applica oggi. **Si applicherà con la monetizzazione**, e allora servirà anche la partita IVA.
+- **Codice fiscale:** nessuna norma ne richiede la pubblicazione per un sito di questo tipo.
+- **DPO:** non obbligatorio per trattamenti di queste dimensioni; da confermare.
+- **Registro dei trattamenti (art. 30 GDPR):** di norma non obbligatorio sotto i 250 dipendenti per trattamenti occasionali; da confermare.
 
 ## B. Cosa il sito fa oggi (verificato nel codice, aggiornato il 20/11/2026)
 

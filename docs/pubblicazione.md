@@ -6,18 +6,39 @@ Aggiornato il 4 dicembre 2026.
 
 ## 1. Quale ramo va in produzione oggi (verificato il 4/12/2026)
 
-- `https://vivi-roma.pages.dev` (produzione Cloudflare Pages) serve il ramo **`restyling-premium`** (commit `f9fc776`, `style.css?v=4c946d352f`, identico al file del ramo). È la sola risposta senza l'intestazione `X-Robots-Tag: noindex` che Cloudflare aggiunge alle anteprime.
+- `https://vivi-roma.pages.dev` (produzione Cloudflare Pages) serve il ramo **`restyling-premium`** (commit `f9fc776`, `style.css?v=4c946d352f`). È la sola risposta senza l'intestazione `X-Robots-Tag: noindex` che Cloudflare aggiunge alle anteprime.
 - `design-vivi-petrolio` è un ramo di **anteprima**: `https://design-vivi-petrolio.vivi-roma.pages.dev`.
-- `main` non è pubblicato da Cloudflare: alimenta solo il vecchio GitHub Pages (ultimo rilascio 29/10/2026).
+- `main` non è pubblicato da Cloudflare.
 
-Per pubblicare la versione `design-vivi-petrolio` ci sono due strade, entrambe da autorizzare:
+Decisione del titolare: `design-vivi-petrolio` diventa il ramo di produzione **senza merge**, cambiando l'impostazione in Cloudflare. `restyling-premium` resta intatto come riserva.
 
-| Strada | Come | Pro | Contro |
-|---|---|---|---|
-| A. Cambiare il ramo di produzione | Cloudflare → Workers & Pages → `vivi-roma` → Settings → Builds & deployments → Production branch → `design-vivi-petrolio` | Nessun merge; `restyling-premium` resta intatto come riserva | Il nome del ramo di produzione è poco parlante |
-| B. Merge in `restyling-premium` | Pull request `design-vivi-petrolio` → `restyling-premium` | La configurazione di Cloudflare non cambia | Richiede un merge; `restyling-premium` perde la versione attuale (recuperabile da git) |
+## 1-bis. Procedura definitiva: `design-vivi-petrolio` in produzione
 
-Consigliata la **A**: è reversibile con un clic e non tocca la storia dei rami.
+Da eseguire solo il giorno del lancio, dopo il via del titolare. Il clic in Cloudflare lo fa il titolare; nessun token va condiviso in chat.
+
+**Prima (Claude, sul ramo):** test completi verdi sull'anteprima; `seo.config.json` con `siteUrl` = `https://vivi-roma.pages.dev` e `indexable` = `false`; annotare l'ID dell'ultimo deploy di produzione di `restyling-premium` (Cloudflare → `vivi-roma` → Deployments), che serve per il ritorno indietro.
+
+**Il cambio (titolare, circa 2 minuti):**
+
+1. Cloudflare → **Workers & Pages** → progetto **`vivi-roma`**.
+2. **Settings** → **Builds** → **Branch control** → **Edit** (nelle versioni meno recenti del pannello: Settings → Builds & deployments → Configure Production deployments).
+3. **Production branch**: scegliere `design-vivi-petrolio` dal menu.
+4. Lasciare attiva la casella **Enable automatic production branch deployments**.
+5. **Preview branch**: lasciare l'impostazione attuale (di solito «All non-Production branches»), così gli altri rami restano anteprime.
+6. **Save**.
+
+**Subito dopo (Claude):**
+
+7. Il cambio non pubblica da solo: Claude fa un commit di sola documentazione su `design-vivi-petrolio` (per esempio la data di entrata in vigore di privacy e termini). Cloudflare lo costruisce come **Production**.
+8. Verifiche:
+   - il controllo di Cloudflare sul commit risulta riuscito;
+   - `https://vivi-roma.pages.dev/` serve lo stesso `style.css?v=…` del ramo;
+   - la pagina contiene ancora `noindex` e `robots.txt` è `Disallow: /`, perché l'indicizzazione si accende in un passaggio separato;
+   - prova rapida del telefono (sezione 5) sull'indirizzo pubblico.
+
+**Se qualcosa non va:** Deployments → ultimo deploy di `restyling-premium` → «…» → **Rollback to this deployment**, poi rimettere `restyling-premium` come Production branch (sezione 4).
+
+**Dopo il lancio:** chi aveva installato la vecchia versione riceve la nuova alla visita successiva, perché il service worker si aggiorna da solo. I viaggi salvati nella vecchia versione restano solo se il formato è compatibile: va controllato su un telefono che aveva la versione precedente.
 
 ## 2. Collegare un dominio personalizzato (rimandato)
 
@@ -58,21 +79,40 @@ Prima del lancio `indexable` deve restare `false`: anteprime e produzione attual
 4. **Utenti già passati alla nuova versione**: al rollback il `sw.js` cambia e il telefono scarica la versione precedente alla visita successiva. I viaggi salvati e la lingua restano (stanno in `localStorage`). Solo se il service worker stesso fosse difettoso, usa l'interruttore di emergenza descritto in `docs/cloudflare-pages.md`.
 5. **Se il problema riguarda l'indicizzazione**: rimetti `indexable: false` e, per togliere in fretta pagine già indicizzate, usa Search Console → Rimozioni.
 
-## 5. Prova sul telefono — lista semplice
+## 5. Prova sul telefono — checklist per iPhone e Android
 
-Da fare sull'indirizzo di anteprima prima del lancio e di nuovo sul dominio definitivo subito dopo. Circa 15 minuti per telefono. Segna ✅ o ❌; per ogni ❌ manda uno screenshot con modello di telefono e numero del punto.
+Quando: una volta sull'anteprima `https://design-vivi-petrolio.vivi-roma.pages.dev/` prima del cambio di produzione, e una volta su `https://vivi-roma.pages.dev/` subito dopo. Circa 20 minuti per telefono.
 
-**iPhone (Safari)** e **Android (Chrome)**:
+Come: iPhone con **Safari**, Android con **Chrome**, rete mobile (non solo Wi-Fi). Segna ✅ o ❌. Per ogni ❌ manda uno screenshot con modello del telefono, versione del sistema e numero del punto.
 
-1. [ ] La pagina si apre in meno di 3 secondi e la copertina è completa.
-2. [ ] Fai il quiz (coppia, 2 giorni): l'itinerario compare con orari e luoghi.
-3. [ ] Apri una scheda luogo: foto, racconto, orari, fonte e «Indicazioni» funzionano.
-4. [ ] Apri la mappa: si sposta con un dito e si ingrandisce con due.
-5. [ ] Cambia lingua in inglese e torna all'italiano: i testi cambiano tutti.
-6. [ ] Salva il viaggio, chiudi il browser, riaprilo: il viaggio c'è ancora.
-7. [ ] Installa l'app: iPhone → Condividi → «Aggiungi alla schermata Home»; Android → menu ⋮ → «Installa app». L'icona compare e l'app si apre a schermo intero.
-8. [ ] Modalità aereo: riapri l'app installata, il viaggio salvato e le schede già viste si aprono.
-9. [ ] Condividi il viaggio: il link inviato a un altro telefono apre lo stesso itinerario.
-10. [ ] Apri «Privacy», «Termini» e «Crediti» dal piè di pagina.
+**Apertura e quiz**
+1. [ ] La pagina si apre in pochi secondi, la copertina è completa e non ci sono scritte tagliate.
+2. [ ] Fai il quiz (per esempio coppia, 2 giorni): l'itinerario compare con giornate, tappe e orari.
+3. [ ] Rifai il quiz con risposte diverse: l'itinerario cambia.
 
-La guida completa e dettagliata resta in `docs/checklist-dispositivi.md`.
+**Schede, mappa, collegamenti**
+4. [ ] Apri tre schede luogo: foto (o segnaposto per Mercato Trionfale, Pigneto, San Lorenzo), racconto, orari e fonte.
+5. [ ] In un luogo con avviso «non verificato» (per esempio Galleria Doria Pamphilj) l'avviso è visibile.
+6. [ ] «Indicazioni» apre Google Maps sul luogo giusto; un link «Fonte» apre il sito ufficiale.
+7. [ ] La mappa si sposta con un dito e si ingrandisce con due; le tappe sono numerate.
+8. [ ] «La mia posizione»: il telefono chiede il permesso; se accetti compare il punto, se rifiuti l'app continua a funzionare.
+
+**Lingua, salvataggio, condivisione**
+9. [ ] Passa all'inglese e torna all'italiano: cambiano tutti i testi, anche nelle schede.
+10. [ ] Salva il viaggio, chiudi del tutto il browser, riaprilo: il viaggio c'è ancora.
+11. [ ] «Condividi il viaggio» e invia il link a un altro telefono: si apre lo stesso itinerario.
+12. [ ] «Segnala un errore» apre l'app di posta con l'indirizzo e l'oggetto già compilati (non serve inviare).
+
+**App installata e offline**
+13. [ ] Installa l'app: iPhone → Condividi → «Aggiungi alla schermata Home»; Android → menu ⋮ → «Installa app» o «Aggiungi a schermata Home». L'icona VIVI Roma compare e l'app si apre a schermo intero.
+14. [ ] Apri dall'icona il viaggio salvato, poi attiva la modalità aereo e chiudi e riapri l'app: il viaggio e le schede già viste si aprono, e la mappa mostra le zone già viste o un avviso chiaro.
+15. [ ] Disattiva la modalità aereo: l'app torna a funzionare normalmente.
+
+**Pagine legali e pulizia**
+16. [ ] Dal piè di pagina apri «Privacy», «Termini d'uso» e «Crediti»: privacy e termini mostrano il riquadro «Bozza».
+17. [ ] Impostazioni › «Cancella tutti i dati»: i viaggi salvati spariscono.
+
+**Solo dopo il cambio di produzione, su un telefono che aveva aperto la vecchia versione**
+18. [ ] Apri `https://vivi-roma.pages.dev/`, poi chiudi e riapri: compare la nuova grafica (al massimo dopo due aperture). Se c'erano viaggi salvati con la vecchia versione, annota se sono ancora visibili.
+
+La guida dettagliata resta in `docs/checklist-dispositivi.md`.
