@@ -57,13 +57,42 @@ export function stampSW(sw,list){
   if(!/\/\* precache:start \*\/[\s\S]*?\/\* precache:end \*\//.test(sw))throw new Error("sw.js: manca il segnaposto precache");
   return sw.replace(/\/\* precache:start \*\/[\s\S]*?\/\* precache:end \*\//,block);
 }
+/* Chi usa l'inglese: i testi inglesi (interfaccia e luoghi) si scaricano insieme al resto, non dopo main.js.
+   Per chi usa l'italiano non cambia nulla: niente download in più. */
+export function stampEnPreload(html,{imports}){
+  if(!html.includes("<!-- enpreload:start -->"))return html;
+  const urls=["./js/i18n/en.js","./js/data/places-en.js"].map(k=>imports[k]).filter(Boolean);
+  const js='<script>if(document.documentElement.lang==="en")'+JSON.stringify(urls)+'.forEach(function(u){var l=document.createElement("link");l.rel="modulepreload";l.href=u;document.head.appendChild(l);});</script>';
+  return html.replace(/<!-- enpreload:start -->[\s\S]*?<!-- enpreload:end -->/,"<!-- enpreload:start -->\n"+js+"\n<!-- enpreload:end -->");
+}
+/* Content-Security-Policy in _headers: gli script in linea delle pagine (lingua, import map) sono ammessi
+   solo con la loro impronta sha256, ricalcolata qui a ogni modifica. Nessun altro script in linea può girare. */
+export const HTML_PAGES=["index.html","crediti.html","404.html"];
+export function inlineScriptHashes(htmls){
+  const out=new Set();
+  for(const h of htmls)for(const m of h.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g))
+    out.add("'sha256-"+crypto.createHash("sha256").update(m[1],"utf8").digest("base64")+"'");
+  return [...out].sort();
+}
+export function cspValue(hashes){
+  return ["default-src 'self'","script-src 'self' "+hashes.join(" "),"style-src 'self' 'unsafe-inline'","img-src 'self' data: blob:",
+    "font-src 'self'","connect-src 'self'","manifest-src 'self'","worker-src 'self'","object-src 'none'","base-uri 'self'",
+    "form-action 'self'","frame-ancestors 'none'","upgrade-insecure-requests"].join("; ");
+}
+export function stampHeaders(headers,htmls){
+  const line="/*\n  Content-Security-Policy: "+cspValue(inlineScriptHashes(htmls));
+  if(!/# csp:start[\s\S]*?# csp:end/.test(headers))throw new Error("_headers: manca il segnaposto csp");
+  return headers.replace(/# csp:start[\s\S]*?# csp:end/,"# csp:start\n"+line+"\n# csp:end");
+}
 if(process.argv[1]&&process.argv[1].endsWith("stamp.mjs")){
   const d=stampData();
   for(const f of ["index.html","crediti.html"]){
-    const p=path.join(ROOT,f),before=fs.readFileSync(p,"utf8"),after=stampHtml(before,d);
+    const p=path.join(ROOT,f),before=fs.readFileSync(p,"utf8"),after=stampEnPreload(stampHtml(before,d),d);
     if(!after.includes("importmap:start"))throw new Error(f+": manca il segnaposto della import map");
     fs.writeFileSync(p,after);console.log(f,before===after?"invariato":"aggiornato");
   }
   const swp=path.join(ROOT,"sw.js"),swb=fs.readFileSync(swp,"utf8"),swa=stampSW(swb,precacheList(d));
   fs.writeFileSync(swp,swa);console.log("sw.js",swb===swa?"invariato":"aggiornato");
+  const hp=path.join(ROOT,"_headers"),hb=fs.readFileSync(hp,"utf8"),ha=stampHeaders(hb,HTML_PAGES.map(f=>fs.readFileSync(path.join(ROOT,f),"utf8")));
+  fs.writeFileSync(hp,ha);console.log("_headers",hb===ha?"invariato":"aggiornato");
 }

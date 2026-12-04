@@ -1,6 +1,6 @@
 # protomaps-leaflet 5.1.0
 
-File: `protomaps-leaflet.js`, copia invariata di `dist/protomaps-leaflet.js` del pacchetto npm `protomaps-leaflet@5.1.0`.
+File: `protomaps-leaflet.js`, copia (con una modifica locale, descritta in fondo) di `dist/protomaps-leaflet.js` del pacchetto npm `protomaps-leaflet@5.1.0`.
 Licenza: BSD 3-Clause, Protomaps LLC (vedi `LICENSE`).
 
 Il file include, già raccolte dall'autore, queste librerie con le rispettive licenze (dichiarate su npm):

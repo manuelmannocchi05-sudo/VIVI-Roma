@@ -2,9 +2,21 @@
 # Cache: si lasciano le impostazioni predefinite di Pages (max-age=0, must-revalidate, con ETag), così un
 # aggiornamento si vede subito; le visite successive non scaricano di nuovo i file perché li serve il service worker.
 # sw.js va sempre ricontrollato: è il file che porta le nuove versioni.
+# Sicurezza: la Content-Security-Policy è scritta da `node tools/stamp.mjs` (impronte degli script in linea).
+# Se si accende Cloudflare Web Analytics, aggiungere https://static.cloudflareinsights.com a script-src e
+# https://cloudflareinsights.com a connect-src (vedi docs/sicurezza.md).
+# Le anteprime *.pages.dev ricevono da Cloudflare «X-Robots-Tag: noindex»: non vanno nei motori di ricerca.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=(), browsing-topics=()
+# csp:start
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-AQfZvQkSp2ZMXx1l8ZuQm3ji7XsPBMtFtWruy1NvHd4=' 'sha256-H41usmWWjDe4mwH4EdG3aV8ZzNQkH6hjmL9gLedNl9M=' 'sha256-OiDT5lTD68xuMZJnCA2WmRxcoH1TWWIRjqTa1VF8yQs=' 'sha256-h8tYCVsCShGQJrcqsaH8xtN61POLbTynjnrymujWPoM=' 'sha256-s3M3rEkSOiSXBwKowlpkAIkQjWfU9H+QByoBR3KYzSw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+# csp:end
 
 /sw.js
   Cache-Control: no-cache
