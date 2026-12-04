@@ -109,7 +109,7 @@ function altCard(x,ref,onPick){
   else chips.push(el("span",{class:"chip chip-off",text:t("edit.alt.outside")}));
   const gloss=placeGloss(p);
   return el("li",{class:"alt"},
-    el("button",{type:"button",class:"alt-pick",onclick:()=>onPick(p.id),"aria-label":t("edit.alt.pickAria",{name:p.name})},
+    el("button",{type:"button",class:"alt-pick",onclick:()=>onPick(p.id)},
       th,
       el("span",{class:"alt-txt"},
         el("strong",{lang:"it",text:p.name}),
