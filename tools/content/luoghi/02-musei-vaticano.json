@@ -1,0 +1,89 @@
+{
+"vaticani":{
+ "story":{"it":[
+  "Le collezioni nacquero all'inizio del Cinquecento, quando papa Giulio II espose nel cortile del Belvedere le sue statue antiche: tra queste il Laocoonte, ritrovato nel 1506 su un colle di Roma e acquistato subito dal papa.",
+  "La Cappella Sistina prende il nome da Sisto IV, che la fece costruire nel Quattrocento. Michelangelo ne affrescò la volta tra il 1508 e il 1512 e, più di vent'anni dopo, la parete del Giudizio Universale. Poco lontano, le Stanze di Raffaello mostrano la scuola rivale negli stessi anni."],
+ "en":[
+  "The collections began in the early 16th century, when Pope Julius II displayed his ancient statues in the Belvedere courtyard: among them the Laocoön, found in 1506 on one of Rome's hills and bought by the pope at once.",
+  "The Sistine Chapel is named after Sixtus IV, who had it built in the 15th century. Michelangelo painted its ceiling between 1508 and 1512 and, more than twenty years later, the Last Judgement wall. Nearby, the Raphael Rooms show the rival school working in the same years."]},
+ "sources":["https://www.museivaticani.va/content/museivaticani/it/organizza-visita/tariffe-e-biglietti.html","https://it.wikipedia.org/wiki/Musei_Vaticani","https://it.wikipedia.org/wiki/Cappella_Sistina"],
+ "set":{
+  "cost":["20 € intero, 25 € con la prenotazione online «salta la fila»; ridotto 10 € (15 € online). Dal 1° gennaio 2027: 22 € intero, 27 € online. Gratis l'ultima domenica del mese e per i bambini sotto i 7 anni.","€20 full price, €25 with online skip-the-line booking; reduced €10 (€15 online). From 1 January 2027: €22 full price, €27 online. Free on the last Sunday of the month and for children under 7."],
+  "hours":["Lunedì–sabato 8–20, ultimo ingresso alle 18; ultima domenica del mese 9–14, ultimo ingresso alle 12.30.","Monday to Saturday 8 am to 8 pm, last entry 6 pm; last Sunday of the month 9 am to 2 pm, last entry 12:30 pm."],
+  "source":"https://www.museivaticani.va/content/museivaticani/it/organizza-visita/tariffe-e-biglietti.html","checked":"2026-12-04"}},
+"sanpietro":{
+ "story":{"it":[
+  "La basilica sorge sul luogo indicato dalla tradizione come tomba dell'apostolo Pietro. Al posto della chiesa costantiniana, nel 1506 Giulio II avviò la nuova basilica: vi lavorarono Bramante, Raffaello e Michelangelo, che progettò la cupola, completata nel 1590 da Giacomo della Porta.",
+  "La piazza è opera di Gian Lorenzo Bernini, che tra il 1656 e il 1667 la abbracciò con due colonnati a quattro file di colonne. Al centro, l'obelisco egizio portato a Roma da Caligola fu spostato qui nel 1586 da Domenico Fontana."],
+ "en":[
+  "The basilica stands on the spot tradition identifies as the tomb of the apostle Peter. In 1506 Julius II began a new basilica in place of Constantine's church: Bramante, Raphael and Michelangelo worked on it, and Michelangelo designed the dome, completed in 1590 by Giacomo della Porta.",
+  "The square is the work of Gian Lorenzo Bernini, who between 1656 and 1667 embraced it with two colonnades, four columns deep. In the centre, the Egyptian obelisk brought to Rome by Caligula was moved here in 1586 by Domenico Fontana."]},
+ "sources":["https://it.wikipedia.org/wiki/Piazza_San_Pietro","https://it.wikipedia.org/wiki/Basilica_di_San_Pietro_in_Vaticano"],
+ "unverified":"Orari della basilica e prezzo della salita alla cupola: non verificati su una fonte ufficiale accessibile.",
+ "set":{
+  "chicca":["Cerca i due dischi di porfido tra l'obelisco e le fontane: da lì le quattro file di colonne si allineano e il colonnato sembra fatto di una sola fila.","Look for the two porphyry discs between the obelisk and the fountains: from there the four rows of columns line up and the colonnade seems to be a single row."]}},
+"castel":{
+ "story":{"it":[
+  "Nacque come mausoleo dell'imperatore Adriano, iniziato intorno al 123 d.C. e terminato nel 139 dal suo successore Antonino Pio. Inglobato nelle mura, divenne una fortezza e poi residenza dei papi, collegata al Vaticano dal Passetto di Borgo, il corridoio sopraelevato usato da Clemente VII per mettersi in salvo durante il Sacco del 1527.",
+  "Il nome viene da una leggenda del 590: durante una pestilenza, papa Gregorio Magno avrebbe visto l'arcangelo Michele rinfoderare la spada sulla cima del monumento. L'angelo di bronzo che oggi lo ricorda è del 1753. Qui Puccini ambientò il terzo atto della Tosca."],
+ "en":[
+  "It was built as the mausoleum of Emperor Hadrian, begun around AD 123 and completed in 139 by his successor Antoninus Pius. Absorbed into the city walls, it became a fortress and then a papal residence, linked to the Vatican by the Passetto di Borgo, the raised corridor Clement VII used to escape during the Sack of 1527.",
+  "The name comes from a legend of 590: during a plague, Pope Gregory the Great is said to have seen the Archangel Michael sheathing his sword on top of the monument. The bronze angel that recalls it today dates from 1753. Puccini set the third act of Tosca here."]},
+ "sources":["https://cultura.gov.it/luogo/castel-santangelo","https://it.wikipedia.org/wiki/Castel_Sant%27Angelo"],
+ "set":{
+  "chicca":["Sulla terrazza più alta, sotto l'angelo di bronzo, c'è la campana della Misericordia: un tempo suonava per annunciare le esecuzioni.","On the highest terrace, beneath the bronze angel, hangs the Bell of Mercy: it once rang to announce executions."],
+  "cost":["18 € intero (dal 1° luglio 2026), 2 € ridotto; gratuito per i minori di 18 anni e le gratuità di legge. Il primo lunedì del mese (fino a dicembre 2026) apertura pomeridiana a 5 €.","€18 full price (since 1 July 2026), €2 reduced; free for under-18s and other legal exemptions. On the first Monday of the month (until December 2026) afternoon opening at €5."],
+  "hours":["Martedì–domenica 9–19.30, ultimo ingresso alle 18.30. Primo lunedì del mese 14–20 (fino a dicembre 2026).","Tuesday to Sunday 9 am to 7:30 pm, last entry 6:30 pm. First Monday of the month 2 pm to 8 pm (until December 2026)."],
+  "closed":["Lunedì (tranne il primo del mese), 1° gennaio e 25 dicembre.","Mondays (except the first of the month), 1 January and 25 December."],
+  "source":"https://cultura.gov.it/luogo/castel-santangelo","checked":"2026-12-04"}},
+"capitolini":{
+ "story":{"it":[
+  "Sono considerati il museo pubblico più antico del mondo: nel 1471 papa Sisto IV donò al popolo romano un gruppo di bronzi antichi, tra cui la Lupa. Le collezioni occupano due palazzi affacciati sulla piazza di Michelangelo, uniti da una galleria sotterranea.",
+  "Dentro c'è la statua equestre originale di Marco Aurelio, l'unica di un imperatore romano arrivata intera fino a noi: si salvò perché nel Medioevo era creduta un ritratto di Costantino, il primo imperatore cristiano. Quella in piazza è una copia."],
+ "en":[
+  "They are considered the oldest public museum in the world: in 1471 Pope Sixtus IV gave the Roman people a group of ancient bronzes, including the She-wolf. The collections fill two palaces facing Michelangelo's square, linked by an underground gallery.",
+  "Inside is the original equestrian statue of Marcus Aurelius, the only one of a Roman emperor to survive intact: it was spared because in the Middle Ages it was believed to portray Constantine, the first Christian emperor. The one in the square is a copy."]},
+ "sources":["https://www.museicapitolini.org/en/infopage/il-sistema-museale","https://it.wikipedia.org/wiki/Musei_Capitolini"],
+ "set":{
+  "cost":["15 € intero senza mostre (9,50 € ridotto); con le mostre in corso la tariffa sale. Gratuito per i residenti a Roma e nella Città metropolitana.","€15 full price without exhibitions (€9.50 reduced); higher with current exhibitions. Free for residents of Rome and its Metropolitan City."],
+  "source":"https://www.museicapitolini.org/en/infopage/il-sistema-museale","checked":"2026-12-04"}},
+"traiano":{
+ "story":{"it":[
+  "Costruiti all'inizio del II secolo d.C. insieme al Foro di Traiano, e attribuiti all'architetto Apollodoro di Damasco, i Mercati sono un complesso a più livelli addossato al colle Quirinale: ambienti voltati, scale e strade interne che ospitavano probabilmente uffici amministrativi e botteghe.",
+  "Nel Medioevo furono trasformati in fortezza e convento; accanto svetta la Torre delle Milizie. Oggi ospitano il Museo dei Fori Imperiali, che ricostruisce le grandi piazze di Cesare, Augusto, Nerva e Traiano con frammenti originali."],
+ "en":[
+  "Built in the early 2nd century AD together with Trajan's Forum and attributed to the architect Apollodorus of Damascus, the Markets are a multi-level complex set against the Quirinal Hill: vaulted rooms, stairs and inner streets that probably housed administrative offices and shops.",
+  "In the Middle Ages they became a fortress and a convent; the Torre delle Milizie rises beside them. Today they house the Museum of the Imperial Forums, which reconstructs the great squares of Caesar, Augustus, Nerva and Trajan with original fragments."]},
+ "sources":["https://www.museiincomuneroma.it/en/node/2017","https://it.wikipedia.org/wiki/Mercati_di_Traiano"],
+ "set":{
+  "cost":["15 € intero, 9,50 € ridotto per i non residenti (senza mostre). Gratuito per i residenti a Roma e nella Città metropolitana.","€15 full price, €9.50 reduced for non-residents (without exhibitions). Free for residents of Rome and its Metropolitan City."],
+  "source":"https://www.museiincomuneroma.it/en/node/2017","checked":"2026-12-04"}},
+"arapacis":{
+ "story":{"it":[
+  "Il Senato decretò l'altare nel 13 a.C. per celebrare il ritorno di Augusto dalle campagne in Spagna e Gallia e la pace che ne seguì; fu inaugurato nel 9 a.C. Sui lati lunghi, un corteo scolpito mostra sacerdoti e membri della famiglia imperiale, bambini compresi.",
+  "Per secoli i frammenti rimasero sepolti o dispersi tra vari musei. Furono riuniti e l'altare ricomposto nel 1938, vicino al Mausoleo di Augusto; il padiglione di vetro e travertino che lo protegge, progettato da Richard Meier, è stato inaugurato nel 2006."],
+ "en":[
+  "The Senate decreed the altar in 13 BC to celebrate Augustus' return from his campaigns in Spain and Gaul and the peace that followed; it was dedicated in 9 BC. On the long sides, a carved procession shows priests and members of the imperial family, children included.",
+  "For centuries its fragments lay buried or scattered among museums. They were brought together and the altar reassembled in 1938, near the Mausoleum of Augustus; the glass and travertine pavilion that protects it, designed by Richard Meier, opened in 2006."]},
+ "sources":["https://www.arapacis.it/en/node/516","https://it.wikipedia.org/wiki/Ara_Pacis"],
+ "set":{
+  "cost":["14 € intero, 8,50 € ridotto per i non residenti (solo museo); con le mostre la tariffa sale. Gratuito per i residenti a Roma e nella Città metropolitana.","€14 full price, €8.50 reduced for non-residents (museum only); higher with exhibitions. Free for residents of Rome and its Metropolitan City."],
+  "source":"https://www.arapacis.it/en/node/516","checked":"2026-12-04"}},
+"campidoglio":{
+ "story":{"it":[
+  "Il Campidoglio era il colle sacro della Roma antica, con il tempio di Giove Ottimo Massimo. Nel 1536 papa Paolo III affidò a Michelangelo il riordino della piazza: il progetto, con i palazzi simmetrici e la Cordonata, fu completato solo dopo la sua morte.",
+  "Il disegno a stella del pavimento, previsto da Michelangelo, venne realizzato soltanto nel 1940. Il Palazzo Senatorio, al centro, è ancora oggi la sede del Comune di Roma."],
+ "en":[
+  "The Capitoline was the sacred hill of ancient Rome, home to the temple of Jupiter Optimus Maximus. In 1536 Pope Paul III asked Michelangelo to redesign the square: the plan, with its symmetrical palaces and the Cordonata ramp, was completed only after his death.",
+  "The star pattern of the paving, planned by Michelangelo, was laid only in 1940. Palazzo Senatorio, in the centre, is still the seat of Rome's city government."]},
+ "sources":["https://it.wikipedia.org/wiki/Piazza_del_Campidoglio"]},
+"argentina":{
+ "story":{"it":[
+  "I quattro templi, costruiti tra il III e il II secolo a.C., sono indicati con le lettere A, B, C e D perché non si sa con certezza a quali divinità fossero dedicati. Riemersero tra il 1926 e il 1929, durante le demolizioni per allargare le strade.",
+  "Dietro i templi B e C si trovano i resti della Curia di Pompeo, dove il 15 marzo del 44 a.C. fu ucciso Giulio Cesare. Il nome della piazza non c'entra con l'Argentina: viene da Argentoratum, il nome latino di Strasburgo, città d'origine di un prelato che qui fece costruire la sua torre."],
+ "en":[
+  "The four temples, built between the 3rd and 2nd centuries BC, are labelled A, B, C and D because we do not know for sure which gods they honoured. They re-emerged between 1926 and 1929, during demolitions to widen the streets.",
+  "Behind temples B and C lie the remains of the Curia of Pompey, where Julius Caesar was killed on 15 March 44 BC. The square's name has nothing to do with Argentina: it comes from Argentoratum, the Latin name of Strasbourg, home town of a prelate who built his tower here."]},
+ "sources":["https://it.wikipedia.org/wiki/Area_sacra_di_largo_di_Torre_Argentina"],
+ "unverified":"Prezzo e orari della passerella: non verificati (le pagine ufficiali consultate non li riportano)."}
+}
