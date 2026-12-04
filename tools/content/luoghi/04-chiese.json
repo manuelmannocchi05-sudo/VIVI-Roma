@@ -1,0 +1,124 @@
+{
+"sanclemente":{
+ "story":{"it":[
+  "San Clemente è una città verticale. La basilica che si visita fu costruita nel XII secolo sopra una chiesa del IV secolo, a sua volta poggiata su edifici romani e su un tempio del dio Mitra.",
+  "Gli strati inferiori furono riscoperti dal 1857 dal priore irlandese Joseph Mullooly; ancora oggi la chiesa è affidata ai Domenicani irlandesi. In fondo agli scavi si sente scorrere l'acqua di un antico condotto."],
+ "en":[
+  "San Clemente is a vertical city. The basilica you enter was built in the 12th century on top of a 4th-century church, which in turn stands on Roman buildings and a temple of the god Mithras.",
+  "The lower levels were rediscovered from 1857 by the Irish prior Joseph Mullooly; the church is still run by Irish Dominicans. At the bottom of the excavations you can hear water running through an ancient channel."]},
+ "sources":["https://basilicasanclemente.com/eng/opening-hours-and-info/","https://it.wikipedia.org/wiki/Basilica_di_San_Clemente"],
+ "unverified":"Prezzo e orari degli scavi: non riportati nelle pagine ufficiali consultate.",
+ "set":{
+  "chicca":["Nella basilica inferiore un affresco dell'XI secolo ha le battute dei personaggi scritte in volgare: è una delle prime frasi in italiano arrivate fino a noi.","In the lower basilica an 11th-century fresco has its characters' lines written in the vernacular: one of the earliest Italian sentences to survive."],
+  "bookingNote":["Per gli scavi la prenotazione online è obbligatoria.","Online booking is required for the excavations."],
+  "source":"https://basilicasanclemente.com/eng/opening-hours-and-info/","checked":"2026-12-04"}},
+"bocca":{
+ "story":{"it":[
+  "La Bocca della Verità è un grande disco di marmo antico con un volto barbuto, forse un tombino o una fontana di epoca romana. Dal 1632 si trova nel portico di Santa Maria in Cosmedin.",
+  "La leggenda medievale vuole che morda la mano di chi mente. La scena del film Vacanze romane del 1953, con Gregory Peck e Audrey Hepburn, l'ha resa famosa in tutto il mondo. La chiesa, con il campanile romanico, fu affidata nell'VIII secolo alla comunità greca: «Cosmedin» viene dal greco e significa ornamento."],
+ "en":[
+  "The Mouth of Truth is a large disc of ancient marble with a bearded face, perhaps a Roman drain cover or fountain. Since 1632 it has stood in the portico of Santa Maria in Cosmedin.",
+  "Medieval legend says it bites the hand of anyone who lies. The scene in the 1953 film Roman Holiday, with Gregory Peck and Audrey Hepburn, made it famous worldwide. The church, with its Romanesque bell tower, was given to the Greek community in the 8th century: 'Cosmedin' comes from the Greek for ornament."]},
+ "sources":["https://it.wikipedia.org/wiki/Bocca_della_Verit%C3%A0"],
+ "unverified":"Condizioni di accesso al portico (orari, eventuale offerta): non verificate.",
+ "set":{"chicca":["Dentro la chiesa è custodito il cranio attribuito a san Valentino, patrono degli innamorati.","Inside the church is the skull attributed to Saint Valentine, patron saint of lovers."]}},
+"laterano":{
+ "story":{"it":[
+  "È la cattedrale di Roma, cioè la chiesa del papa come vescovo della città: un'iscrizione la definisce madre e capo di tutte le chiese. La fondò l'imperatore Costantino all'inizio del IV secolo.",
+  "Più volte distrutta e ricostruita, deve l'interno attuale a Francesco Borromini, che lo rinnovò per il Giubileo del 1650. La facciata monumentale, di Alessandro Galilei, è del 1735."],
+ "en":[
+  "It is the cathedral of Rome, the pope's church as bishop of the city: an inscription calls it the mother and head of all churches. Emperor Constantine founded it in the early 4th century.",
+  "Destroyed and rebuilt several times, it owes its present interior to Francesco Borromini, who renewed it for the Jubilee of 1650. The monumental façade, by Alessandro Galilei, dates from 1735."]},
+ "sources":["https://it.wikipedia.org/wiki/Basilica_di_San_Giovanni_in_Laterano"],
+ "set":{"chicca":["Le grandi porte di bronzo dell'ingresso centrale sono romane: vengono dalla Curia, l'edificio del Senato nel Foro Romano.","The great bronze doors of the central entrance are Roman: they come from the Curia, the Senate House in the Roman Forum."]}},
+"scalasanta":{
+ "story":{"it":[
+  "Secondo la tradizione sono i gradini del palazzo di Ponzio Pilato a Gerusalemme, saliti da Gesù durante il processo e portati a Roma da sant'Elena, madre di Costantino. I fedeli li salgono in ginocchio.",
+  "L'edificio fu costruito da Domenico Fontana per papa Sisto V nel 1589. In cima si trova il Sancta Sanctorum, l'antica cappella privata dei papi."],
+ "en":[
+  "According to tradition, these are the steps of Pontius Pilate's palace in Jerusalem, climbed by Jesus during his trial and brought to Rome by Saint Helena, Constantine's mother. The faithful climb them on their knees.",
+  "The building was designed by Domenico Fontana for Pope Sixtus V in 1589. At the top is the Sancta Sanctorum, the popes' ancient private chapel."]},
+ "sources":["https://it.wikipedia.org/wiki/Scala_Santa"]},
+"sanpaolo":{
+ "story":{"it":[
+  "La basilica sorge sulla tomba dell'apostolo Paolo, lungo la via Ostiense, fuori dalle mura. Dopo una prima chiesa costantiniana, alla fine del IV secolo fu costruita una basilica grandiosa, che rimase quasi intatta fino all'incendio del 1823.",
+  "Quella che vediamo è la ricostruzione ottocentesca, fedele alle proporzioni antiche. Lungo le pareti corrono i medaglioni con i ritratti di tutti i papi; il chiostro duecentesco, con colonnine tortili e mosaici, è attribuito ai Vassalletto."],
+ "en":[
+  "The basilica stands over the tomb of the apostle Paul, along the Via Ostiense, outside the walls. After a first church built under Constantine, a grand basilica rose at the end of the 4th century and survived almost intact until the fire of 1823.",
+  "What we see is the 19th-century reconstruction, faithful to the ancient proportions. Medallions with portraits of every pope run along the walls; the 13th-century cloister, with twisted columns and mosaics, is attributed to the Vassalletto family."]},
+ "sources":["https://it.wikipedia.org/wiki/Basilica_di_San_Paolo_fuori_le_mura"],
+ "set":{"chicca":["Una leggenda popolare dice che quando non ci sarà più spazio per i ritratti dei papi arriverà la fine del mondo.","A popular legend says that when there is no more room for popes' portraits, the world will end."]}},
+"sanluigi":{
+ "story":{"it":[
+  "È la chiesa nazionale dei francesi a Roma, completata nel 1589. Nella Cappella Contarelli, in fondo a sinistra, si trovano tre tele di Caravaggio dedicate a san Matteo, dipinte tra il 1599 e il 1602.",
+  "Fu la sua prima commissione pubblica: la Vocazione, il Martirio e San Matteo e l'angelo fecero scalpore per la luce teatrale e per i santi rappresentati come gente comune."],
+ "en":[
+  "It is the national church of the French in Rome, completed in 1589. In the Contarelli Chapel, at the far left, hang three canvases by Caravaggio devoted to Saint Matthew, painted between 1599 and 1602.",
+  "It was his first public commission: the Calling, the Martyrdom and Saint Matthew and the Angel caused a sensation for their theatrical light and for saints shown as ordinary people."]},
+ "sources":["https://it.wikipedia.org/wiki/San_Luigi_dei_Francesi"]},
+"smpopolo":{
+ "story":{"it":[
+  "Una leggenda racconta che papa Pasquale II fece costruire la prima cappella nel 1099 per scacciare i demoni che infestavano un noce cresciuto sulla tomba di Nerone. La chiesa attuale, rinascimentale, è un piccolo museo.",
+  "Nella Cappella Cerasi ci sono due tele di Caravaggio, la Conversione di san Paolo e la Crocifissione di san Pietro; la Cappella Chigi fu progettata da Raffaello e completata da Bernini."],
+ "en":[
+  "Legend says Pope Paschal II had the first chapel built in 1099 to drive out the demons haunting a walnut tree that grew on Nero's tomb. The present Renaissance church is a small museum.",
+  "The Cerasi Chapel holds two Caravaggio canvases, the Conversion of Saint Paul and the Crucifixion of Saint Peter; the Chigi Chapel was designed by Raphael and completed by Bernini."]},
+ "sources":["https://it.wikipedia.org/wiki/Basilica_di_Santa_Maria_del_Popolo"]},
+"signazio":{
+ "story":{"it":[
+  "La chiesa dei Gesuiti dedicata a sant'Ignazio di Loyola fu costruita a partire dal 1626. La grande cupola prevista non fu mai realizzata.",
+  "Al suo posto, nel 1685, il gesuita Andrea Pozzo dipinse su una tela piana una cupola in prospettiva, perfettamente illusoria. Sempre Pozzo affrescò la volta della navata con il Trionfo di sant'Ignazio, dove le architetture dipinte sembrano proseguire quelle vere."],
+ "en":[
+  "The Jesuit church dedicated to Saint Ignatius of Loyola was built from 1626. The great dome that was planned was never built.",
+  "Instead, in 1685 the Jesuit Andrea Pozzo painted a perspective dome on a flat canvas, a perfect illusion. Pozzo also frescoed the nave vault with the Triumph of Saint Ignatius, where painted architecture seems to continue the real one."]},
+ "sources":["https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Ignazio_di_Loyola_in_Campo_Marzio"]},
+"smmaggiore":{
+ "story":{"it":[
+  "Una delle quattro basiliche papali. La tradizione racconta che la Madonna indicò il luogo con una nevicata miracolosa in pieno agosto: ogni 5 agosto la scena viene ricordata con una pioggia di petali bianchi.",
+  "I mosaici della navata e dell'arco trionfale risalgono al V secolo, al pontificato di Sisto III. Il campanile romanico è il più alto di Roma. Nella basilica è sepolto papa Francesco, morto nel 2025."],
+ "en":[
+  "One of the four papal basilicas. Tradition says the Virgin marked the site with a miraculous snowfall in the middle of August: every 5 August the scene is recalled with a shower of white petals.",
+  "The mosaics of the nave and triumphal arch date from the 5th century, under Pope Sixtus III. Its Romanesque bell tower is the tallest in Rome. Pope Francis, who died in 2025, is buried in the basilica."]},
+ "sources":["https://it.wikipedia.org/wiki/Basilica_di_Santa_Maria_Maggiore"]},
+"smtrastevere":{
+ "story":{"it":[
+  "È una delle chiese più antiche di Roma dedicate a Maria, fondata tra il III e il IV secolo. L'edificio attuale fu ricostruito nel XII secolo da papa Innocenzo II, con colonne antiche di recupero lungo la navata.",
+  "Nell'abside, sotto i mosaici del XII secolo, Pietro Cavallini compose alla fine del Duecento le Storie della Vergine, con una vivacità che anticipa la pittura di Giotto."],
+ "en":[
+  "It is one of the oldest churches in Rome dedicated to Mary, founded between the 3rd and 4th centuries. The present building was rebuilt in the 12th century by Pope Innocent II, with reused ancient columns along the nave.",
+  "In the apse, beneath the 12th-century mosaics, Pietro Cavallini composed the Stories of the Virgin at the end of the 13th century, with a liveliness that anticipates Giotto."]},
+ "sources":["https://it.wikipedia.org/wiki/Basilica_di_Santa_Maria_in_Trastevere"]},
+"vincoli":{
+ "story":{"it":[
+  "La basilica fu costruita nel V secolo per custodire le catene che, secondo la tradizione, tennero prigioniero san Pietro: sono ancora esposte sotto l'altare maggiore.",
+  "Qui si trova il Mosè di Michelangelo, scolpito per la tomba di papa Giulio II: il monumento, progettato in grande per San Pietro, fu ridimensionato più volte e finì in questa chiesa."],
+ "en":[
+  "The basilica was built in the 5th century to keep the chains that, according to tradition, held Saint Peter prisoner: they are still displayed beneath the high altar.",
+  "Here stands Michelangelo's Moses, carved for the tomb of Pope Julius II: the monument, planned on a grand scale for Saint Peter's, was scaled down several times and ended up in this church."]},
+ "sources":["https://it.wikipedia.org/wiki/Basilica_di_San_Pietro_in_Vincoli"]},
+"prassede":{
+ "story":{"it":[
+  "Papa Pasquale I fece ricostruire la chiesa nel IX secolo e la decorò con mosaici dal fondo d'oro, in un momento in cui Roma guardava all'arte di Bisanzio.",
+  "La Cappella di San Zenone fu costruita come mausoleo per sua madre Teodora: è il più importante monumento bizantino di Roma. In una nicchia si conserva un frammento di colonna venerato come quella della flagellazione."],
+ "en":[
+  "Pope Paschal I had the church rebuilt in the 9th century and decorated it with gold-ground mosaics, at a time when Rome looked to the art of Byzantium.",
+  "The Chapel of San Zeno was built as a mausoleum for his mother Theodora: it is the most important Byzantine monument in Rome. A niche holds a fragment of a column venerated as the one of the flagellation."]},
+ "sources":["https://it.wikipedia.org/wiki/Basilica_di_Santa_Prassede"]},
+"coronati":{
+ "story":{"it":[
+  "Sul Celio, il complesso dei Santi Quattro Coronati sembra una fortezza. Fu ricostruito all'inizio del XII secolo, dopo il sacco dei Normanni del 1084, e protetto da mura per difendere la vicina residenza papale del Laterano.",
+  "Nell'Oratorio di San Silvestro, affrescato nel 1246, si racconta la leggenda di Costantino guarito dalla lebbra da papa Silvestro. Il chiostro è custodito dalle monache agostiniane di clausura."],
+ "en":[
+  "On the Caelian Hill, the Santi Quattro Coronati complex looks like a fortress. It was rebuilt in the early 12th century, after the Norman sack of 1084, and walled to protect the nearby papal residence at the Lateran.",
+  "The Oratory of San Silvestro, frescoed in 1246, tells the legend of Constantine healed of leprosy by Pope Sylvester. The cloister is kept by enclosed Augustinian nuns."]},
+ "sources":["https://it.wikipedia.org/wiki/Santi_Quattro_Coronati"]},
+"cappuccini":{
+ "story":{"it":[
+  "Il convento fu voluto dalla famiglia Barberini e completato nel 1631; la chiesa è Santa Maria della Concezione. Il museo racconta la storia dei frati cappuccini e custodisce un San Francesco in meditazione attribuito a Caravaggio.",
+  "La visita termina nella cripta, decorata nel Settecento con le ossa di migliaia di frati disposte in motivi barocchi. Un'iscrizione ricorda ai visitatori: quello che voi siete noi eravamo, quello che noi siamo voi sarete."],
+ "en":[
+  "The convent was commissioned by the Barberini family and completed in 1631; the church is Santa Maria della Concezione. The museum tells the story of the Capuchin friars and holds a Saint Francis in Meditation attributed to Caravaggio.",
+  "The visit ends in the crypt, decorated in the 18th century with the bones of thousands of friars arranged in Baroque patterns. An inscription reminds visitors: what you are, we once were; what we are, you will be."]},
+ "sources":["https://turismoroma.it/it/node/222","https://it.wikipedia.org/wiki/Cripta_dei_Cappuccini"],
+ "unverified":"Prezzo del biglietto: non riportato nelle pagine ufficiali consultate."}
+}

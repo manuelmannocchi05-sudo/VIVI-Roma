@@ -1,0 +1,59 @@
+{
+"galleriaborghese":{
+ "story":{"it":[
+  "La villa fu costruita all'inizio del Seicento per il cardinale Scipione Borghese, nipote di papa Paolo V e collezionista instancabile, come luogo di svago e vetrina della sua raccolta. Il giovane Gian Lorenzo Bernini scolpì per lui il David, il Ratto di Proserpina e Apollo e Dafne, ancora nelle sale per cui erano stati pensati.",
+  "Accanto ci sono i dipinti di Caravaggio, Raffaello e Tiziano e la Paolina Borghese di Antonio Canova, ritratta come Venere vincitrice. Le visite sono a turni di due ore e i posti sono contati: l'atmosfera resta quella di una casa privata."],
+ "en":[
+  "The villa was built in the early 17th century for Cardinal Scipione Borghese, nephew of Pope Paul V and a tireless collector, as a pleasure house and showcase for his collection. The young Gian Lorenzo Bernini carved David, the Rape of Proserpina and Apollo and Daphne for him, still in the rooms they were made for.",
+  "Beside them hang paintings by Caravaggio, Raphael and Titian, together with Antonio Canova's Pauline Borghese, portrayed as Venus Victrix. Visits run in two-hour slots with limited places, so it still feels like a private house."]},
+ "sources":["https://cultura.gov.it/luogo/museo-galleria-borghese","https://www.ticketone.it/event/galleria-borghese-galleria-borghese-21975269/","https://it.wikipedia.org/wiki/Galleria_Borghese"],
+ "set":{
+  "cost":["18 € intero sul canale di vendita ufficiale (TicketOne), 4 € ridotto per i cittadini UE dai 18 ai 25 anni; per i minori di 18 anni solo 2 € di prenotazione.","€18 full price on the official sales channel (TicketOne), €4 reduced for EU citizens aged 18 to 25; under-18s pay only the €2 booking fee."],
+  "source":"https://www.ticketone.it/event/galleria-borghese-galleria-borghese-21975269/","checked":"2026-12-04"}},
+"doria":{
+ "story":{"it":[
+  "La galleria fu istituita nel 1651 da Giambattista Pamphilj, diventato papa con il nome di Innocenzo X, che legò quadri e arredi di famiglia perché restassero uniti. Nel Settecento l'eredità passò ai Doria Pamphilj, che vivono ancora nel palazzo.",
+  "Qui è conservato il ritratto di Innocenzo X dipinto da Velázquez nel 1650, accanto al busto dello stesso papa scolpito da Bernini. Tra i capolavori ci sono anche due Caravaggio giovanili: il Riposo durante la fuga in Egitto e la Maddalena penitente."],
+ "en":[
+  "The gallery was founded in 1651 by Giambattista Pamphilj, who became Pope Innocent X, and who bound the family's paintings and furnishings together so they would never be split. In the 18th century the inheritance passed to the Doria Pamphilj, who still live in the palace.",
+  "It holds the portrait of Innocent X painted by Velázquez in 1650, beside Bernini's bust of the same pope. The masterpieces also include two early Caravaggios: the Rest on the Flight into Egypt and the Penitent Magdalene."]},
+ "sources":["https://turismoroma.it/it/node/123","https://it.wikipedia.org/wiki/Galleria_Doria_Pamphilj"],
+ "unverified":"Prezzo e orari: le fonti disponibili non concordano e il sito ufficiale non è stato consultabile; da controllare su doriapamphilj.it."},
+"barberini":{
+ "story":{"it":[
+  "Il palazzo fu costruito dal 1625 per la famiglia di papa Urbano VIII Barberini, con il contributo di Carlo Maderno, Gian Lorenzo Bernini e Francesco Borromini. Nel salone principale, Pietro da Cortona dipinse tra il 1632 e il 1639 il Trionfo della Divina Provvidenza, un soffitto che sembra aprirsi sul cielo.",
+  "Oggi ospita le Gallerie Nazionali di Arte Antica: la Fornarina di Raffaello, la Giuditta e Oloferne di Caravaggio e opere di Tiziano, Lippi e Holbein."],
+ "en":[
+  "The palace was built from 1625 for the family of Pope Urban VIII Barberini, with contributions from Carlo Maderno, Gian Lorenzo Bernini and Francesco Borromini. In the main hall, between 1632 and 1639, Pietro da Cortona painted the Triumph of Divine Providence, a ceiling that seems to open onto the sky.",
+  "Today it houses the National Galleries of Ancient Art: Raphael's Fornarina, Caravaggio's Judith Beheading Holofernes and works by Titian, Lippi and Holbein."]},
+ "sources":["https://it.wikipedia.org/wiki/Palazzo_Barberini"],
+ "set":{"chicca":["Prima di uscire cerca la scala elicoidale ovale di Borromini, sul lato destro del palazzo: salendo, sembra avvitarsi su sé stessa.","Before you leave, find Borromini's oval spiral staircase on the right side of the palace: as you climb, it seems to twist around itself."]}},
+"farnesina":{
+ "story":{"it":[
+  "Fu costruita tra il 1506 e il 1510 su progetto di Baldassarre Peruzzi per Agostino Chigi, il banchiere più ricco del suo tempo. Raffaello vi dipinse il Trionfo di Galatea e progettò la Loggia di Amore e Psiche, affrescata dalla sua bottega come un pergolato di fiori e frutti.",
+  "Nel 1579 la villa fu acquistata dai Farnese, da cui prende il nome. Oggi appartiene all'Accademia dei Lincei."],
+ "en":[
+  "It was built between 1506 and 1510 to designs by Baldassarre Peruzzi for Agostino Chigi, the richest banker of his day. Raphael painted the Triumph of Galatea here and designed the Loggia of Cupid and Psyche, frescoed by his workshop like a pergola of flowers and fruit.",
+  "In 1579 the villa was bought by the Farnese family, who gave it its name. Today it belongs to the Accademia dei Lincei."]},
+ "sources":["https://it.wikipedia.org/wiki/Villa_Farnesina"],
+ "set":{"chicca":["Nella Sala delle Prospettive, al primo piano, si leggono ancora graffiti lasciati dai lanzichenecchi durante il Sacco di Roma del 1527.","In the Hall of Perspectives, on the first floor, you can still read graffiti left by German soldiers during the Sack of Rome in 1527."]}},
+"montemartini":{
+ "story":{"it":[
+  "Fu la prima centrale elettrica pubblica di Roma, inaugurata nel 1912 e intitolata all'assessore Giovanni Montemartini. Dismessa nel dopoguerra, nel 1997 accolse temporaneamente le sculture dei Musei Capitolini in restauro.",
+  "L'accostamento tra statue antiche e turbine fu così riuscito che la mostra è diventata permanente: dei e imperatori di marmo stanno davanti alle grandi caldaie e ai motori diesel dell'impianto."],
+ "en":[
+  "It was Rome's first public power station, opened in 1912 and named after councillor Giovanni Montemartini. Closed after the war, in 1997 it temporarily housed sculptures from the Capitoline Museums during restoration.",
+  "The pairing of ancient statues and turbines worked so well that the display became permanent: marble gods and emperors stand in front of the plant's huge boilers and diesel engines."]},
+ "sources":["https://it.wikipedia.org/wiki/Centrale_Montemartini"]},
+"torlonia":{
+ "story":{"it":[
+  "La villa fu trasformata dall'inizio dell'Ottocento per i Torlonia, banchieri da poco nobilitati, con progetti di Giuseppe Valadier e altri architetti: un parco romantico con finti ruderi, serre e piccoli edifici a sorpresa.",
+  "Dal 1925 al 1943 fu la residenza di Mussolini, che vi fece costruire rifugi antiaerei oggi visitabili. Aperta al pubblico come parco dal 1978, conserva la Casina delle Civette, con le sue vetrate in stile Liberty."],
+ "en":[
+  "The villa was transformed from the early 19th century for the Torlonia family, newly ennobled bankers, with designs by Giuseppe Valadier and others: a romantic park with fake ruins, greenhouses and small surprise buildings.",
+  "From 1925 to 1943 it was Mussolini's residence, and he had air-raid shelters built that can be visited today. Open to the public as a park since 1978, it keeps the Casina delle Civette with its Art Nouveau stained glass."]},
+ "sources":["https://www.museiincomuneroma.it/en/node/2017","https://it.wikipedia.org/wiki/Villa_Torlonia_(Roma)"],
+ "set":{
+  "cost":["Il parco è gratuito. Musei per i non residenti (mostre incluse): Casino Nobile 13,50 € (ridotto 9 €), Casina delle Civette 10,50 € (ridotto 7 €), bunker e rifugi 12 € (ridotto 6 €).","The park is free. Museums for non-residents (exhibitions included): Casino Nobile €13.50 (reduced €9), Casina delle Civette €10.50 (reduced €7), bunkers and shelters €12 (reduced €6)."],
+  "source":"https://www.museiincomuneroma.it/en/node/2017","checked":"2026-12-04"}}
+}
