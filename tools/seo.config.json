@@ -1,0 +1,5 @@
+{
+  "siteUrl": "",
+  "indexable": false,
+  "_nota": "siteUrl: indirizzo definitivo (es. https://www.esempio.it), da impostare solo con l'autorizzazione del titolare. indexable: true solo al lancio. Finché indexable è false, ogni pagina pubblicata ha noindex e robots.txt blocca i motori di ricerca."
+}

@@ -40,3 +40,22 @@ test("inglese: scaricato in parallelo solo per chi usa l'inglese, e salvato per 
 test("tutte le pagine hanno l'icona (niente /favicon.ico mancante)",()=>{
   for(const f of HTML_PAGES)assert.match(R(f),/<link rel="icon"/,f);
 });
+
+test("privacy e termini: pubblicati come bozza, bilingui, collegati dall'app, senza email in chiaro",()=>{
+  for(const f of ["privacy.html","termini.html"]){
+    const h=R(f);
+    assert.match(h,/class="lg-draft"/,f);assert.match(h,/id="en"/,f);assert.match(h,/lang="en"/,f);
+    assert.doesNotMatch(h,/@gmail|viviroma\.contact/i,f);
+    assert.match(h,/href="\/crediti\.html#contatti"|href="\/privacy\.html"/,f);
+  }
+  const p=R("privacy.html");
+  for(const k of ["vivi-roma:viaggi:v1","vivi-roma:progress:","vivi-roma:ultimo","vivi-roma:lingua","vivi-roma:corrente","Cloudflare","Garante"])assert.ok(p.includes(k),k);
+  assert.match(R("index.html"),/href="privacy\.html" data-i18n-attr="href:legal\.privacyHref"/);
+  assert.match(R("index.html"),/href="termini\.html" data-i18n-attr="href:legal\.termsHref"/);
+  assert.match(R("crediti.html"),/href="privacy\.html"/);
+});
+test("ogni chiave di memoria usata nel codice è descritta nell'informativa",()=>{
+  const p=R("privacy.html"),js=["js/main.js","js/trips.js","js/i18n.js"].map(R).join("\n");
+  const keys=new Set([...js.matchAll(/"(vivi-roma:[a-z]+(?::v1)?)/g)].map(m=>m[1]).filter(k=>k!=="vivi-roma:"));
+  for(const k of keys)assert.ok(p.includes(k),"manca nell'informativa: "+k);
+});

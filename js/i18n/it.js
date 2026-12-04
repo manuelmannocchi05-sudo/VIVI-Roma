@@ -249,6 +249,7 @@ export default {
   "map.zoomIn":"Ingrandisci","map.zoomOut":"Riduci",
 
   "trips.progressAria":"Tappe visitate","trips.started":"Viaggio iniziato","trips.notStarted":"Non ancora iniziato","trips.resume":"Riprendi","trips.resumeAria":p=>"Riprendi "+p.title,"trips.rename":"Rinomina","trips.renameAria":p=>"Rinomina "+p.title,"dlg.rename.title":"Dai un nome al viaggio","dlg.rename.label":"Titolo","dlg.rename.hint":"Lascia vuoto per usare il titolo proposto.","dlg.save":"Salva","toast.renamed":"Titolo aggiornato","trips.emptyKicker":"La tua raccolta",
+  "legal.privacyPage":"Informativa sulla privacy","legal.termsPage":"Termini d'uso","legal.privacyHref":"privacy.html","legal.termsHref":"termini.html",
   "trips.eyebrow":"Salvati su questo dispositivo",
   "trips.title":"I miei viaggi",
   "trips.note":"Gli itinerari restano in questo browser, su questo dispositivo: non sono sincronizzati con altri dispositivi e possono andare persi se cancelli i dati di navigazione. Per conservarli altrove, usa «Condividi» o la stampa in PDF.",

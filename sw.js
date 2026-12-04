@@ -12,7 +12,7 @@
    le copie vecchie. La pagina già aperta non viene ricaricata (un quiz in corso non si perde): la nuova
    versione si vede alla prossima apertura. */
 /* precache:start */
-const VERSION="5cfff7e123dc";
+const VERSION="674a1179532f";
 const TILES_VERSION="2026-11-19-dd5a2f8a";
 const PRECACHE=["./",
  "./crediti.html",
@@ -23,9 +23,11 @@ const PRECACHE=["./",
  "./js/data/photos.js?v=42bfb2f6cc",
  "./js/data/places-en.js?v=c6172c315d",
  "./js/data/places.js?v=afa54f0421",
+ "./js/data/stories-en.js?v=e5c8fdf851",
+ "./js/data/stories-it.js?v=cb55755d5f",
  "./js/i18n.js?v=111c7df471",
- "./js/i18n/en.js?v=60589aa019",
- "./js/i18n/it.js?v=6dc1452ae1",
+ "./js/i18n/en.js?v=273b9b17ed",
+ "./js/i18n/it.js?v=a010018eda",
  "./js/main.js?v=ec067752fc",
  "./js/map-style.js?v=bf3dc62ad2",
  "./js/metrics-config.js?v=53ebc59861",

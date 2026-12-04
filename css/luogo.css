@@ -1,0 +1,57 @@
+/* VIVI Roma — pagine statiche dei luoghi (/luoghi/…, /en/places/…). Stessa identità dell'app, nessuno script. */
+@font-face{font-family:"Playfair Display";src:url(/fonts/playfair-display-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Playfair Display";font-style:italic;src:url(/fonts/playfair-display-latin-wght-italic.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root{--petrol:#005064;--petrol-d:#003440;--petrol-dd:#00222B;--teal:#3FB6BF;--teal-l:#8AD6DB;--mist:#E4EFF0;--bg:#F8F5F0;--ink:#171717;--line:#E2DDD4;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--sans)}
+a{color:var(--petrol)}
+a:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:4px}
+.lg-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(20px,env(safe-area-inset-right)) 12px max(20px,env(safe-area-inset-left));background:var(--petrol-d);color:#fff}
+.lg-brand{font-family:var(--serif);font-size:1.35rem;font-weight:600;color:#fff;text-decoration:none;letter-spacing:.01em}
+.lg-brand i{color:var(--teal-l)}
+.lg-lang{padding:6px 14px;border:1px solid rgba(255,255,255,.35);border-radius:99px;color:#fff;font-size:.85rem;font-weight:600;text-decoration:none}
+.lg-main{max-width:760px;margin:0 auto;padding:18px 20px 40px}
+.lg-wide{max-width:1100px}
+.lg-crumbs{margin:0 0 14px;font-size:.82rem;color:#5d6a6d}
+.lg-crumbs a{color:inherit}
+.lg-hero{position:relative;margin:0 -20px 22px;background:var(--petrol-dd)}
+.lg-hero img{display:block;width:100%;height:auto;max-height:68vh;object-fit:cover}
+.lg-hero figcaption{padding:6px 20px;font-size:.72rem;color:#5d6a6d;background:var(--bg)}
+.lg-hero figcaption a{color:inherit}
+.lg-kicker{margin:0 0 6px;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--petrol)}
+h1{margin:0;font-family:var(--serif);font-size:clamp(2.3rem,8vw,3.4rem);font-weight:600;line-height:1.05;letter-spacing:-.015em}
+.lg-gloss{margin:6px 0 0;font-family:var(--serif);font-style:italic;color:#4b585b}
+.lg-lead{margin:18px 0 8px;font-family:var(--serif);font-size:1.3rem;line-height:1.5}
+h2{margin:30px 0 10px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--petrol)}
+section p{margin:0 0 14px}
+.lg-box{margin:22px 0;padding:4px 20px 6px;border-radius:18px;background:#fff;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(0,52,64,.06)}
+.lg-box h2{margin-top:16px}
+.lg-gem{background:linear-gradient(135deg,#E6F4F5,#F4FAFA)}
+.lg-dl{margin:0;padding:4px 18px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.lg-dl div{padding:11px 0;border-bottom:1px solid var(--line)}
+.lg-dl div:last-child{border-bottom:0}
+.lg-dl dt{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5d6a6d}
+.lg-dl dd{margin:2px 0 0}
+.lg-note{margin:10px 0 0;font-size:.86rem;color:#4b585b}
+.lg-links{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+.lg-links li+li{border-top:1px solid var(--line)}
+.lg-links a{display:block;padding:14px 18px;font-weight:600;text-decoration:none}
+.lg-cta{margin:36px 0 0;padding:26px 24px;border-radius:24px;background:var(--petrol-d);color:#fff}
+.lg-cta h2{margin:0 0 8px;color:var(--teal-l)}
+.lg-cta p{margin:0 0 18px;color:rgba(255,255,255,.86)}
+.lg-btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:99px;background:var(--teal);color:var(--petrol-dd);font-weight:700;text-decoration:none}
+.lg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.lg-grid a{display:block;overflow:hidden;border-radius:16px;background:#fff;color:var(--ink);font-weight:600;text-decoration:none;box-shadow:0 1px 0 var(--line)}
+.lg-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--mist)}
+.lg-grid span{display:block;padding:10px 12px 12px;font-family:var(--serif);font-size:1.05rem;line-height:1.2}
+.lg-foot{padding:22px 20px 34px;text-align:center;font-size:.82rem;color:#5d6a6d}
+.lg-foot a{color:inherit}
+@media (min-width:760px){.lg-hero{margin:0 0 26px;border-radius:24px;overflow:hidden}.lg-hero figcaption{padding:8px 4px}}
+.lg-legal h1{font-size:clamp(2rem,7vw,2.8rem);margin-top:10px}
+.lg-legal ul{padding-left:1.2em}
+.lg-legal li{margin:0 0 6px}
+.lg-legal hr{margin:48px 0 28px;border:0;border-top:1px solid var(--line)}
+.lg-draft{padding:14px 16px;border-radius:14px;background:#FCEBDD;color:#5b3510;font-size:.92rem}
+code{font-size:.85em;background:var(--mist);padding:1px 5px;border-radius:5px}

@@ -306,6 +306,7 @@ export default {
   "map.zoomIn":"Zoom in","map.zoomOut":"Zoom out",
 
   "trips.progressAria":"Stops visited","trips.started":"Trip started","trips.notStarted":"Not started yet","trips.resume":"Resume","trips.resumeAria":p=>"Resume "+p.title,"trips.rename":"Rename","trips.renameAria":p=>"Rename "+p.title,"dlg.rename.title":"Name your trip","dlg.rename.label":"Title","dlg.rename.hint":"Leave empty to use the suggested title.","dlg.save":"Save","toast.renamed":"Title updated","trips.emptyKicker":"Your collection",
+  "legal.privacyPage":"Privacy notice","legal.termsPage":"Terms of use","legal.privacyHref":"privacy.html#en","legal.termsHref":"termini.html#en",
   "trips.eyebrow":"Saved on this device",
   "trips.title":"My trips",
   "trips.note":"Your itineraries stay in this browser, on this device: they aren't synced with other devices and can be lost if you clear your browsing data. To keep them somewhere else, use “Share” or print them as a PDF.",

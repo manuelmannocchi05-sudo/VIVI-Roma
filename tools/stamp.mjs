@@ -67,7 +67,7 @@ export function stampEnPreload(html,{imports}){
 }
 /* Content-Security-Policy in _headers: gli script in linea delle pagine (lingua, import map) sono ammessi
    solo con la loro impronta sha256, ricalcolata qui a ogni modifica. Nessun altro script in linea può girare. */
-export const HTML_PAGES=["index.html","crediti.html","404.html"];
+export const HTML_PAGES=["index.html","crediti.html","404.html","privacy.html","termini.html"];
 export function inlineScriptHashes(htmls){
   const out=new Set();
   for(const h of htmls)for(const m of h.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g))
