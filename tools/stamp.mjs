@@ -80,7 +80,7 @@ export function cspValue(hashes){
     "form-action 'self'","frame-ancestors 'none'","upgrade-insecure-requests"].join("; ");
 }
 export function stampHeaders(headers,htmls){
-  const line="/*\n  Content-Security-Policy: "+cspValue(inlineScriptHashes(htmls));
+  const line="  Content-Security-Policy: "+cspValue(inlineScriptHashes(htmls));
   if(!/# csp:start[\s\S]*?# csp:end/.test(headers))throw new Error("_headers: manca il segnaposto csp");
   return headers.replace(/# csp:start[\s\S]*?# csp:end/,"# csp:start\n"+line+"\n# csp:end");
 }
