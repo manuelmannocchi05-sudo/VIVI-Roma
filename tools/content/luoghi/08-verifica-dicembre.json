@@ -1,0 +1,123 @@
+{
+ "callisto": {
+  "set": {
+   "hours": [
+    "Giovedì–martedì 9–12 e 14–17; ultimo ingresso 15 minuti prima della chiusura.",
+    "Thursday to Tuesday 9 am to 12 noon and 2 pm to 5 pm; last entry 15 minutes before closing."
+   ],
+   "closed": [
+    "Mercoledì, 1° gennaio, Pasqua, 25 dicembre e un periodo di manutenzione tra fine gennaio e metà febbraio.",
+    "Wednesdays, 1 January, Easter, 25 December and a maintenance period between late January and mid-February."
+   ],
+   "booking": "required",
+   "bookingNote": [
+    "Visita solo guidata, con prenotazione online richiesta sul sito ufficiale.",
+    "Guided visits only; online booking required on the official website."
+   ],
+   "source": "https://www.catacombe.roma.it/en/orari.php",
+   "checked": "2026-12-04"
+  },
+  "unverified": "Prezzo del biglietto: il sito ufficiale lo mostra solo in fase di prenotazione; le fonti secondarie non concordano."
+ },
+ "argentina": {
+  "set": {
+   "hours": [
+    "Il percorso è aperto martedì–domenica 9.30–16 in inverno (ultimo ingresso 15.45) e 9.30–19 in estate (ultimo ingresso 18.45).",
+    "The walkway is open Tuesday to Sunday 9:30 am to 4 pm in winter (last entry 3:45 pm) and 9:30 am to 7 pm in summer (last entry 6:45 pm)."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "Lunedì.",
+    "Mondays."
+   ],
+   "cost": [
+    "Dalla strada si vede liberamente; il percorso sulla passerella è a pagamento per i non residenti (tariffa non confermata) e gratuito per i residenti a Roma e nella Città metropolitana.",
+    "You can see it freely from the street; the walkway tour is paid for non-residents (price not confirmed) and free for residents of Rome and its Metropolitan City."
+   ],
+   "source": "https://turismoroma.it/it/luoghi/area-sacra-di-largo-di-torre-argentina",
+   "checked": "2026-12-04"
+  }
+ },
+ "acattolico": {
+  "set": {
+   "source": "https://www.turismoroma.it/it/luoghi/cimitero-acattolico",
+   "checked": "2026-12-04"
+  }
+ },
+ "barberini": {
+  "set": {
+   "cost": [
+    "15 € con il biglietto unico Palazzo Barberini + Galleria Corsini, valido 20 giorni; 2 € per i cittadini UE dai 18 ai 25 anni (tariffe pubblicate dalla fonte ufficiale nel 2024, non riconfermate).",
+    "€15 with the joint Palazzo Barberini + Galleria Corsini ticket, valid for 20 days; €2 for EU citizens aged 18 to 25 (prices published by the official source in 2024, not reconfirmed)."
+   ],
+   "hours": [
+    "Martedì–domenica 10–19, ultimo ingresso alle 18.",
+    "Tuesday to Sunday 10 am to 7 pm, last entry 6 pm."
+   ],
+   "closed": [
+    "Lunedì e 25 dicembre.",
+    "Mondays and 25 December."
+   ],
+   "source": "https://cultura.gov.it/luogo/gallerie-nazionali-di-arte-antica-palazzo-barberini",
+   "checked": "2026-12-04"
+  }
+ },
+ "montemartini": {
+  "set": {
+   "cost": [
+    "11 € intero, 6,50 € ridotto per i non residenti (solo museo). Gratuito per i residenti a Roma e nella Città metropolitana.",
+    "€11 full price, €6.50 reduced for non-residents (museum only). Free for residents of Rome and its Metropolitan City."
+   ],
+   "source": "https://www.centralemontemartini.org/en/node/276",
+   "checked": "2026-12-04"
+  }
+ },
+ "bioparco": {
+  "set": {
+   "source": "https://www.turismoroma.it/it/node/5109",
+   "checked": "2026-12-04"
+  },
+  "unverified": "Prezzo del biglietto: non riportato nella fonte ufficiale consultata."
+ },
+ "scalasanta": {
+  "set": {
+   "hours": [
+    "Scala Santa: lunedì–sabato 6–13.30 e 15–18.30; domenica e festivi 7–13.30 e 15–18.30. Sancta Sanctorum: lunedì–sabato 9–13.30 e 15–17.15; domenica e festivi 15–17.15.",
+    "Holy Stairs: Monday to Saturday 6 am to 1:30 pm and 3 pm to 6:30 pm; Sundays and holidays 7 am to 1:30 pm and 3 pm to 6:30 pm. Sancta Sanctorum: Monday to Saturday 9 am to 1:30 pm and 3 pm to 5:15 pm; Sundays and holidays 3 pm to 5:15 pm."
+   ],
+   "source": "https://www.turismoroma.it/it/luoghi/santuario-pontificio-della-scala-santa",
+   "checked": "2026-12-04"
+  }
+ },
+ "caracalla": {
+  "set": {
+   "cost": [
+    "8 € intero, 2 € ridotto (2 € in più quando ci sono mostre); gratuito per i minori di 18 anni.",
+    "€8 full price, €2 reduced (€2 extra during exhibitions); free for under-18s."
+   ]
+  }
+ },
+ "sanpietro": {
+  "set": {
+   "bookingNote": [
+    "La salita alla cupola, a piedi o con ascensore fino alla terrazza, si prenota sul sito ufficiale della Basilica.",
+    "The climb to the dome, on foot or by lift to the terrace, is booked on the Basilica's official website."
+   ]
+  }
+ },
+ "trionfale": {
+  "set": {
+   "hours": [
+    "Lunedì–sabato 7–14; martedì e venerdì orario prolungato fino alle 19.",
+    "Monday to Saturday 7 am to 2 pm; on Tuesdays and Fridays it stays open until 7 pm."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "Domenica.",
+    "Sundays."
+   ],
+   "source": "https://turismoroma.it/it/luoghi/mercato-rionale-trionfale",
+   "checked": "2026-12-04"
+  }
+ }
+}
