@@ -939,6 +939,7 @@ function goNextStop(){
 /* Sito ufficiale: solo quando la fonte verificata è il sito del luogo stesso (non un portale turistico o ministeriale). */
 const OFFICIAL_HOSTS=["colosseo.it","museivaticani.va","arapacis.it","museicapitolini.org","mercatiditraiano.it","museivillatorlonia.it","centralemontemartini.org","villafarnesina.it"];
 function officialSite(p){
+  if(p.site)return p.site;   /* sito del luogo indicato nel catalogo quando la fonte verificata è un portale */
   if(!p.source)return null;
   try{const u=new URL(p.source),h=u.hostname.replace(/^www\./,"");return OFFICIAL_HOSTS.includes(h)?u.origin+"/":null;}catch(e){return null;}
 }

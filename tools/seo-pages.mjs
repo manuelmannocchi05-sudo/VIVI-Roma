@@ -20,7 +20,7 @@ export const readConfig=()=>JSON.parse(fs.readFileSync(path.join(ROOT,"tools/seo
 const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const clip=(s,n)=>{s=String(s||"").replace(/\s+/g," ").trim();return s.length<=n?s:s.slice(0,s.lastIndexOf(" ",n-1)).replace(/[,;:.]$/,"")+"…";};
 const OFFICIAL_HOSTS=["colosseo.it","museivaticani.va","arapacis.it","museicapitolini.org","mercatiditraiano.it","museivillatorlonia.it","centralemontemartini.org","villafarnesina.it"];
-const officialSite=p=>{try{const u=new URL(p.source),h=u.hostname.replace(/^www\./,"");return OFFICIAL_HOSTS.includes(h)?u.origin+"/":null;}catch(e){return null;}};
+const officialSite=p=>{if(p.site)return p.site;try{const u=new URL(p.source),h=u.hostname.replace(/^www\./,"");return OFFICIAL_HOSTS.includes(h)?u.origin+"/":null;}catch(e){return null;}};
 const CATS=["history","art","hidden","romantic","nature","food","religious","local","night","family"];
 const catOf=p=>{const c=p.cats.find(x=>CATS.includes(x));return c?answerLabel("interests",c):p.cats.includes("iconic")?t("why.must"):"";};
 const fmtDate=(d,lang)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||"");if(!m)return "";

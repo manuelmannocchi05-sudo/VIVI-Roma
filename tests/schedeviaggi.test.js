@@ -25,7 +25,8 @@ test("scheda: niente dati inventati (si mostra solo ciò che è nel catalogo)",(
 test("sito ufficiale: solo domini dei luoghi, presenti tra le fonti verificate",()=>{
   const m=js.match(/OFFICIAL_HOSTS=\[([^\]]+)\]/);assert.ok(m);
   const hosts=JSON.parse("["+m[1]+"]");
-  const srcHosts=new Set(PLACES.filter(p=>p.source).map(p=>new URL(p.source).hostname.replace(/^www\./,"")));
+  const srcHosts=new Set(PLACES.flatMap(p=>[p.source,p.site].filter(Boolean)).map(u=>new URL(u).hostname.replace(/^www\./,"")));
+  for(const p of PLACES)if(p.site)assert.ok(hosts.includes(new URL(p.site).hostname.replace(/^www\./,"")),p.id+": sito non tra i domini ufficiali");
   for(const h of hosts)assert.ok(srcHosts.has(h),h+" non è una fonte del catalogo");
   for(const h of ["turismoroma.it","cultura.gov.it","wikipedia.org"])assert.ok(!hosts.includes(h));
 });

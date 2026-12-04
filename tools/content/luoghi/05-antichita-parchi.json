@@ -1,0 +1,100 @@
+{
+"appia":{
+ "story":{"it":[
+  "La via Appia fu aperta nel 312 a.C. dal censore Appio Claudio Cieco per collegare Roma a Capua; poi fu prolungata fino a Brindisi. I Romani la chiamavano regina viarum, la regina delle strade.",
+  "Lungo il percorso, fuori città, sorsero tombe monumentali e, sotto terra, le catacombe cristiane. Il tratto romano è oggi un parco regionale e dal 2024 la via Appia è Patrimonio mondiale UNESCO."],
+ "en":[
+  "The Via Appia was opened in 312 BC by the censor Appius Claudius Caecus to link Rome with Capua; it was later extended to Brindisi. The Romans called it regina viarum, the queen of roads.",
+  "Outside the city, monumental tombs rose along its course and, underground, the Christian catacombs. The Roman stretch is now a regional park, and since 2024 the Via Appia has been a UNESCO World Heritage Site."]},
+ "sources":["https://it.wikipedia.org/wiki/Via_Appia"],
+ "set":{"chicca":["La tomba di Cecilia Metella, un enorme cilindro del I secolo a.C., nel Medioevo fu inglobata in un castello: guarda la merlatura aggiunta in cima.","The tomb of Caecilia Metella, a huge cylinder from the 1st century BC, was absorbed into a castle in the Middle Ages: look at the battlements added on top."]}},
+"caracalla":{
+ "story":{"it":[
+  "Le terme furono costruite tra il 212 e il 216 d.C. sotto l'imperatore Caracalla: potevano accogliere più di mille persone alla volta tra piscine, sale calde e fredde, palestre e biblioteche. Sotto i pavimenti, gallerie di servizio facevano circolare legna, acqua e schiavi.",
+  "Funzionarono fino al VI secolo, quando furono tagliati gli acquedotti. Dal 1937 le rovine ospitano d'estate la stagione all'aperto del Teatro dell'Opera di Roma."],
+ "en":[
+  "The baths were built between 212 and 216 AD under Emperor Caracalla: they could host more than a thousand people at a time, with pools, hot and cold rooms, gyms and libraries. Beneath the floors, service tunnels moved firewood, water and slaves.",
+  "They worked until the 6th century, when the aqueducts were cut. Since 1937 the ruins have hosted the Rome Opera's open-air summer season."]},
+ "sources":["https://it.wikipedia.org/wiki/Terme_di_Caracalla"],
+ "set":{"chicca":["I grandi mosaici con gli atleti trovati qui nel 1824 sono oggi ai Musei Vaticani: sui pavimenti rimasti guarda invece i motivi geometrici bianchi e neri.","The large mosaics of athletes found here in 1824 are now in the Vatican Museums: on the floors that remain, look instead for the black-and-white geometric patterns."]}},
+"circo":{
+ "story":{"it":[
+  "Nella valle tra Palatino e Aventino si svolgevano le corse dei carri fin dall'età dei re: il Circo Massimo diventò il più grande edificio per spettacoli dell'antichità, con una pista di circa 600 metri.",
+  "Al centro della pista correva la spina, decorata da statue e obelischi; due di questi oggi si trovano in Piazza del Popolo e a San Giovanni in Laterano. Ancora oggi la valle ospita concerti e grandi feste cittadine."],
+ "en":[
+  "Chariot races were held in the valley between the Palatine and the Aventine from the age of the kings: the Circus Maximus became the largest entertainment building of antiquity, with a track about 600 metres long.",
+  "Down the middle of the track ran the spina, decorated with statues and obelisks; two of them now stand in Piazza del Popolo and at San Giovanni in Laterano. The valley still hosts concerts and big city celebrations."]},
+ "sources":["https://it.wikipedia.org/wiki/Circo_Massimo"]},
+"massimo":{
+ "story":{"it":[
+  "Palazzo Massimo, costruito alla fine dell'Ottocento come collegio dei Gesuiti, è una delle sedi del Museo Nazionale Romano. Raccoglie ritratti, statue e mosaici dell'antica Roma.",
+  "Al piano superiore sono ricomposti gli affreschi della villa di Livia, moglie di Augusto: una stanza dipinta come un giardino pieno di alberi e uccelli. Al piano terra c'è il Pugile in riposo, un bronzo greco con le ferite ancora visibili sul volto."],
+ "en":[
+  "Palazzo Massimo, built at the end of the 19th century as a Jesuit college, is one of the seats of the National Roman Museum. It gathers portraits, statues and mosaics from ancient Rome.",
+  "Upstairs, the frescoes from the villa of Livia, wife of Augustus, have been reassembled: a room painted as a garden full of trees and birds. On the ground floor is the Boxer at Rest, a Greek bronze with wounds still visible on his face."]},
+ "sources":["https://it.wikipedia.org/wiki/Palazzo_Massimo_alle_Terme"]},
+"callisto":{
+ "story":{"it":[
+  "Le catacombe prendono il nome dal diacono Callisto, poi papa, che all'inizio del III secolo le amministrava: furono il cimitero ufficiale della Chiesa di Roma. Le gallerie si sviluppano su più livelli per chilometri.",
+  "Nella Cripta dei Papi furono sepolti diversi pontefici del III secolo; poco più avanti si trova la cripta di santa Cecilia. La visita è solo guidata e il complesso è curato dai Salesiani."],
+ "en":[
+  "The catacombs are named after the deacon Callixtus, later pope, who managed them in the early 3rd century: they were the official cemetery of the Church of Rome. The galleries run for kilometres on several levels.",
+  "Several 3rd-century popes were buried in the Crypt of the Popes; just beyond lies the crypt of Saint Cecilia. Visits are guided only, and the complex is cared for by the Salesians."]},
+ "sources":["https://it.wikipedia.org/wiki/Catacombe_di_San_Callisto"]},
+"acquedotti":{
+ "story":{"it":[
+  "Nel parco corrono i resti di più acquedotti: le grandi arcate sono quelle dell'Acqua Claudia, completata nel 52 d.C. dall'imperatore Claudio, che portavano anche l'Aniene Nuovo. Accanto scorre l'Acqua Felice, voluta da papa Sisto V nel Cinquecento.",
+  "È uno dei paesaggi più cinematografici di Roma: Federico Fellini ci girò la scena iniziale de La dolce vita, con la statua di Cristo trasportata in elicottero sopra gli archi."],
+ "en":[
+  "Several aqueducts cross the park: the great arches belong to the Aqua Claudia, completed in AD 52 by Emperor Claudius, which also carried the Anio Novus. Beside it runs the Acqua Felice, built for Pope Sixtus V in the 16th century.",
+  "It is one of Rome's most cinematic landscapes: Federico Fellini shot the opening of La Dolce Vita here, with a statue of Christ flown by helicopter over the arches."]},
+ "sources":["https://it.wikipedia.org/wiki/Parco_degli_Acquedotti"]},
+"acattolico":{
+ "story":{"it":[
+  "Dal Settecento qui vengono sepolti i non cattolici morti a Roma: protestanti, ortodossi, ebrei, atei. Tra cipressi e gatti riposano i poeti John Keats e Percy Bysshe Shelley e il pensatore Antonio Gramsci.",
+  "Il cimitero è addossato alle Mura Aureliane e alla Piramide Cestia, la tomba a forma di piramide che il magistrato Caio Cestio si fece costruire intorno al 12 a.C."],
+ "en":[
+  "Since the 18th century, non-Catholics who died in Rome have been buried here: Protestants, Orthodox, Jews, atheists. Among cypresses and cats lie the poets John Keats and Percy Bysshe Shelley and the thinker Antonio Gramsci.",
+  "The cemetery leans against the Aurelian Walls and the Pyramid of Cestius, the pyramid-shaped tomb the magistrate Gaius Cestius had built around 12 BC."]},
+ "sources":["https://it.wikipedia.org/wiki/Cimitero_acattolico_di_Roma"]},
+"portasebastiano":{
+ "story":{"it":[
+  "È la porta più grande e meglio conservata delle Mura Aureliane, costruite tra il 271 e il 275 d.C. Si chiamava Porta Appia, perché da qui partiva la via Appia; il nome attuale viene dalla vicina basilica di San Sebastiano.",
+  "Dentro le torri si trova il Museo delle Mura, che racconta la storia della cinta difensiva e permette di camminare per un tratto lungo il camminamento di ronda."],
+ "en":[
+  "It is the largest and best-preserved gate in the Aurelian Walls, built between AD 271 and 275. It was called Porta Appia because the Via Appia began here; its present name comes from the nearby basilica of San Sebastiano.",
+  "Inside the towers is the Museum of the Walls, which tells the story of the city's defences and lets you walk along a stretch of the sentry path."]},
+ "sources":["https://it.wikipedia.org/wiki/Porta_San_Sebastiano"]},
+"vittoriano":{
+ "story":{"it":[
+  "Il monumento a Vittorio Emanuele II, primo re dell'Italia unita, fu progettato da Giuseppe Sacconi, inaugurato nel 1911 per i cinquant'anni dell'Unità e completato nel 1935. È rivestito di marmo bianco di Botticino, molto diverso dal travertino del centro.",
+  "Al centro c'è l'Altare della Patria, dove dal 1921 riposa il Milite Ignoto. I romani lo hanno soprannominato in tanti modi, dalla «macchina da scrivere» alla «torta nuziale»."],
+ "en":[
+  "The monument to Victor Emmanuel II, first king of united Italy, was designed by Giuseppe Sacconi, inaugurated in 1911 for the fiftieth anniversary of unification and completed in 1935. It is clad in white Botticino marble, very different from the travertine of the old centre.",
+  "At its heart is the Altar of the Fatherland, where the Unknown Soldier has rested since 1921. Romans have given it many nicknames, from 'the typewriter' to 'the wedding cake'."]},
+ "sources":["https://it.wikipedia.org/wiki/Vittoriano"]},
+"orto":{
+ "story":{"it":[
+  "Il giardino si trova sulle pendici del Gianicolo, dove un tempo c'era il parco di Palazzo Corsini. Dal 1883 è l'Orto Botanico dell'Università Sapienza di Roma.",
+  "Tra serre, bambuseto, giardino giapponese e collezioni di piante medicinali, il percorso sale fino a scorci sulla città. La scalinata delle undici fontane è un elemento settecentesco del giardino Corsini."],
+ "en":[
+  "The garden lies on the slopes of the Janiculum, where the grounds of Palazzo Corsini once were. Since 1883 it has been the Botanical Garden of Sapienza University of Rome.",
+  "Among greenhouses, a bamboo grove, a Japanese garden and medicinal plant collections, the path climbs to views over the city. The staircase of the eleven fountains is an 18th-century feature of the Corsini garden."]},
+ "sources":["https://it.wikipedia.org/wiki/Orto_botanico_di_Roma"]},
+"bioparco":{
+ "story":{"it":[
+  "Il giardino zoologico di Roma aprì nel 1911 dentro Villa Borghese. Il progetto si ispirava alle idee del tedesco Carl Hagenbeck: fossati e rocce artificiali al posto delle sbarre, per mostrare gli animali in ambienti più naturali.",
+  "Dal 1998 si chiama Bioparco e si dedica soprattutto alla conservazione delle specie minacciate e all'educazione ambientale."],
+ "en":[
+  "Rome's zoo opened in 1911 inside Villa Borghese. Its design followed the ideas of the German Carl Hagenbeck: moats and artificial rocks instead of bars, to show animals in more natural settings.",
+  "Since 1998 it has been called the Bioparco and focuses on the conservation of threatened species and environmental education."]},
+ "sources":["https://it.wikipedia.org/wiki/Bioparco_di_Roma"]},
+"explora":{
+ "story":{"it":[
+  "Explora è il museo dei bambini di Roma, aperto nel 2001 in un vecchio deposito dei tram vicino a Piazza del Popolo. È pensato per i più piccoli: si impara toccando, provando e giocando.",
+  "Le visite si fanno a turni, per evitare la ressa: i bambini possono fare la spesa al mercato, giocare con l'acqua, scoprire come funziona la città e sperimentare con la scienza."],
+ "en":[
+  "Explora is Rome's children's museum, opened in 2001 in an old tram depot near Piazza del Popolo. It is designed for young children: they learn by touching, trying and playing.",
+  "Visits run in timed sessions to avoid crowds: children can shop at the market, play with water, discover how a city works and experiment with science."]},
+ "sources":["https://it.wikipedia.org/wiki/Explora_-_Il_Museo_dei_Bambini_di_Roma"]}
+}
