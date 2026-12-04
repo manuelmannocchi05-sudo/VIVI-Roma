@@ -3246,3 +3246,127 @@ html[data-screen="itinerario"] .toast{bottom:calc(var(--sab) + 92px)}
 .sh-story-more{clear:both;padding-top:12px}
 .sh-story-more p{margin:0 0 12px;font-size:1rem;line-height:1.65;color:#2c3436}
 .sh-story-more p:last-child{margin-bottom:0}
+
+/* ==========================================================================
+   VIVI Roma 2.0 · itinerario dinamico (fase 1): modifica delle giornate
+   ========================================================================== */
+.day-edit{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:0 18px 0 14px;border:1.5px solid var(--petrol);border-radius:999px;background:#FFFFFF;color:var(--petrol);font:600 .86rem/1 var(--sans);cursor:pointer;transition:background-color .2s,color .2s,transform .16s var(--ease)}
+.day-edit .ico svg{width:17px;height:17px;stroke-width:1.9}
+.day-edit:hover{background:var(--mist)}
+.day-edit:active{transform:scale(.97)}
+.day-edit.on{background:var(--petrol);color:#FFFFFF}
+.break-user{position:relative;flex-wrap:wrap;background:#FFFFFF;border:1.5px dashed var(--mist-d)}
+.break-user>div:not(.edit-tools){flex:1;min-width:0}
+.brk-mins{display:block;font-size:.84rem;color:var(--grey-d)}
+.brk-item{list-style:none}
+.brk-item .break{margin-top:0}
+.ess-custom{color:var(--petrol);font-weight:600}
+/* comandi sulla tappa: sopra il pulsante esteso che apre la scheda */
+.edit-tools{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.et-brk{flex-basis:100%;margin-top:6px;padding-top:10px}
+.et-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#FFFFFF;color:var(--petrol);font:600 .8rem/1 var(--sans);cursor:pointer;transition:background-color .18s,border-color .18s,transform .14s var(--ease)}
+.et-btn .ico svg{width:17px;height:17px;stroke-width:1.9}
+.et-btn:hover:not(:disabled){border-color:var(--petrol);background:var(--mist)}
+.et-btn:active:not(:disabled){transform:scale(.94)}
+.et-btn:disabled{opacity:.38;cursor:default}
+.et-del{color:var(--grey-d)}
+.et-del:hover:not(:disabled){color:#8A2E22;border-color:#C9A39C;background:#FBF1EF}
+.et-sep{flex:1}
+#days.is-editing .stop{transition:box-shadow .3s}
+.stop.just-edited{animation:vivi-flash 1.4s var(--ease)}
+@keyframes vivi-flash{0%{box-shadow:0 0 0 0 rgba(63,182,191,.0)}25%{box-shadow:0 0 0 4px rgba(63,182,191,.55)}100%{box-shadow:0 0 0 0 rgba(63,182,191,0)}}
+/* pannello della giornata */
+.edit-panel{margin:22px 0 8px;padding:20px 18px 16px;border-radius:var(--r);background:linear-gradient(180deg,#FFFFFF,var(--bg-soft));border:1px solid var(--line);box-shadow:var(--shadow-s);animation:vivi-rise .4s var(--ease) both}
+@keyframes vivi-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ed-kicker{margin:0 0 10px;font:700 .72rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--petrol)}
+.ed-facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+.ed-facts li{display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 9px;border-radius:99px;background:#FFFFFF;border:1px solid var(--line-s);font-size:.79rem;color:var(--ink-2)}
+.ed-facts .ico{color:var(--petrol)}
+.ed-facts .ico svg{width:15px;height:15px;stroke-width:1.8}
+.ed-meter{height:8px;margin:0 0 14px;border-radius:99px;background:var(--mist);overflow:hidden}
+.ed-meter span{display:block;width:var(--w);height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--teal),var(--petrol));transition:width .5s var(--ease)}
+.ed-meter.over span{background:linear-gradient(90deg,var(--gold),#C9822F)}
+.ed-warn{margin:0 0 14px;padding:14px 16px;border-radius:16px;background:#FFF7E8;border:1px solid #F0D9A8;font-size:.88rem;line-height:1.45;color:var(--ink-2)}
+.ed-warn p{margin:0 0 6px}
+.ed-warn-t{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.ed-warn-t .ico{color:#B57A1C}
+.ed-fixes{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ed-fixes .ed-fine{flex-basis:100%;margin:0}
+.ed-fixes .btn{background:#FFFFFF;border-color:#E3C88F}
+.ed-main{display:flex;flex-wrap:wrap;gap:8px}
+.ed-main .btn{gap:8px}
+.ed-main .btn .ico svg{width:17px;height:17px}
+.ed-main .btn-line{background:#FFFFFF;border-color:var(--line);color:var(--ink)}
+.ed-sub-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:12px}
+.btn-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--petrol);font:600 .84rem/1 var(--sans);cursor:pointer}
+.btn-link .ico svg{width:16px;height:16px;stroke-width:1.9}
+.btn-link:disabled{opacity:.4;cursor:default}
+.btn-link.ed-done{margin-left:auto}
+.ed-fine{margin:10px 0 0;font-size:.78rem;line-height:1.45;color:var(--grey-d)}
+/* finestra di scelta: dal basso su telefono, al centro su computer */
+.dlg-edit{width:min(560px,100%);max-height:min(88vh,760px);margin:auto auto 0;padding:0;border-radius:26px 26px 0 0;overflow:hidden;display:none;flex-direction:column}
+.dlg-edit[open]{display:flex;animation:vivi-sheet .34s var(--ease)}
+@keyframes vivi-sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:760px){.dlg-edit{margin:auto;border-radius:26px}}
+.ed-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 22px 12px;border-bottom:1px solid var(--line-s)}
+.ed-head h3{margin:0;font-size:1.5rem;line-height:1.15}
+.ed-sub{margin:6px 0 0;font-size:.84rem}
+.ed-close{flex:none;width:44px;height:44px;margin:-6px -8px 0 0;border:0;border-radius:50%;background:var(--bg-soft);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
+.ed-body{padding:14px 22px calc(22px + env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain}
+.ed-note{display:flex;align-items:flex-start;gap:8px;margin:0 0 12px;font-size:.86rem;color:var(--ink-2)}
+.ed-note .ico{flex:none;color:var(--petrol)}
+.ed-note .ico svg{width:17px;height:17px}
+.ed-empty{padding:14px;border-radius:14px;background:var(--bg-soft);font-size:.88rem}
+.alt-list{display:grid;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.alt{animation:vivi-rise .35s var(--ease) both}
+.alt:nth-child(2){animation-delay:.04s}.alt:nth-child(3){animation-delay:.08s}.alt:nth-child(4){animation-delay:.12s}.alt:nth-child(5){animation-delay:.16s}.alt:nth-child(6){animation-delay:.2s}
+.alt-pick{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px 10px 10px;border:1px solid var(--line);border-radius:18px;background:#FFFFFF;color:inherit;text-align:left;font:inherit;cursor:pointer;transition:border-color .18s,box-shadow .2s,transform .14s var(--ease)}
+.alt-pick:hover{border-color:var(--petrol);box-shadow:var(--shadow-s)}
+.alt-pick:active{transform:scale(.985)}
+.alt-ph{position:relative;flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:14px;overflow:hidden;background:var(--mist);color:var(--petrol)}
+.alt-ph img{width:100%;height:100%;object-fit:cover}
+.alt-txt{flex:1;min-width:0;display:grid;gap:3px}
+.alt-txt strong{font-size:.98rem;line-height:1.2}
+.alt-gloss,.alt-meta{font-size:.78rem;color:var(--grey-d)}
+.alt-facts{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.78rem;color:var(--ink-2)}
+.alt-facts>span{display:inline-flex;align-items:center;gap:4px}
+.alt-facts .ico svg{width:13px;height:13px}
+.alt-warn{color:#9A6512;font-weight:600}
+.alt-check{font-size:.74rem;color:var(--grey-d)}
+.alt-check.ok{color:var(--petrol)}
+.alt-txt .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.alt-txt .chip{padding:3px 8px;font-size:.7rem}
+.chip-off{background:var(--bg-soft);color:var(--grey-d)}
+.alt-go{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--mist);color:var(--petrol)}
+.alt-none{padding:12px;font-size:.86rem;color:var(--grey-d)}
+.ed-label{display:block;margin:14px 0 6px;font-size:.8rem;font-weight:600;color:var(--ink-2)}
+.ed-search,.ed-select{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--ivory);font:400 1rem/1.2 var(--sans);color:var(--ink)}
+.ed-search:focus,.ed-select:focus{outline:2px solid var(--teal);outline-offset:1px;background:#FFFFFF}
+.alt-found{margin-top:10px}
+.ed-stepper{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0 6px}
+.ed-step{width:52px;height:52px;border:1.5px solid var(--petrol);border-radius:50%;background:#FFFFFF;color:var(--petrol);font:500 1.6rem/1 var(--sans);cursor:pointer;transition:transform .14s var(--ease),background-color .18s}
+.ed-step:active:not(:disabled){transform:scale(.92)}
+.ed-step:disabled{opacity:.35}
+.ed-val{min-width:110px;text-align:center;font:700 1.6rem/1 var(--serif);color:var(--ink)}
+.ed-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:16px}
+.ed-days{display:grid;gap:8px}
+.ed-day{display:grid;gap:3px;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#FFFFFF;text-align:left;font:inherit;cursor:pointer}
+.ed-day span{font-size:.82rem;color:var(--grey-d)}
+.ed-day:hover:not(:disabled){border-color:var(--petrol)}
+.ed-day:disabled{opacity:.45;cursor:default}
+.ed-kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ed-kind{display:grid;justify-items:center;gap:6px;padding:14px 8px;border:1.5px solid var(--line);border-radius:16px;background:#FFFFFF;font:600 .82rem/1.2 var(--sans);color:var(--ink);cursor:pointer}
+.ed-kind .ico svg{width:22px;height:22px;color:var(--petrol)}
+.ed-kind[aria-checked="true"]{border-color:var(--petrol);background:var(--mist)}
+.ed-order{margin:0 0 6px;padding-left:22px;font-size:.92rem;line-height:1.7}
+.ed-order .fixed{color:var(--grey-d)}
+@media (prefers-reduced-motion:reduce){.edit-panel,.alt,.dlg-edit[open]{animation:none}.stop.just-edited{animation:none}}
+@media print{.day-edit,.edit-tools,.edit-panel{display:none!important}}
+/* in modifica le schede si compattano: foto bassa, solo nome, dati essenziali e comandi */
+.results #days.is-editing .stop .photo,.results #days.is-editing .stop.st-hero .photo,.results #days.is-editing .stop.st-tall .photo,.results #days.is-editing .stop.st-wide .photo{aspect-ratio:auto;height:112px;min-height:0;transition:height .35s var(--ease)}
+.results #days.is-editing .stop .photo-credit,.results #days.is-editing .stop .cur-tag{display:none}
+#days.is-editing .stop-desc,#days.is-editing .stop .chips,#days.is-editing .stop-actions,#days.is-editing .stop .gloss{display:none}
+#days.is-editing .stop-body{padding-top:12px}
+#days.is-editing .stop-body h4{margin-bottom:8px}
+#days.is-editing .edit-tools{margin-top:10px}
+#days.is-editing .day-head .dh-comp,#days.is-editing .route-card{display:none}

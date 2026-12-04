@@ -1,6 +1,6 @@
 /* VIVI Roma — interfaccia: quiz, risultati, foto, mappa, navigazione. */
 import {PLACES,buildItinerary,restoreItinerary} from "./planner.js";
-import {createStore,tripFromPlan,tripTitle,MAX_TRIPS,NAME_MAX,shareUrl,shareText,decodeShare} from "./trips.js";
+import {createStore,tripFromPlan,tripTitle,MAX_TRIPS,NAME_MAX,shareUrl,shareText,decodeShare,applyExtra} from "./trips.js";
 import {activeSteps,STEPS,QUIZ,moodsOf,engineAnswers} from "./quiz-data.js";
 import {loadLang,t,getLang,setLang,detectLang,onLangChange,locale,num1,numHalf,qText,optText,stepText,moodLabels,answerLabel,durationLabel,paceLabel,placeText,placeGloss,areaText,foodTip,applyStatic} from "./i18n.js";
 import {PHOTOS} from "./data/photos.js";
@@ -43,6 +43,11 @@ const ICON_PATHS={
   ext:'<path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/>',
   book:'<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H20"/>',
   check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+  down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+  swap:'<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
   info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/>',
   chevL:'<path d="m15 6-6 6 6 6"/>',
   chevR:'<path d="m9 6 6 6-6 6"/>',
@@ -101,6 +106,8 @@ function scrollToEl(node,block){node.scrollIntoView({behavior:reduceMotion()?"au
    QUIZ: 8 passaggi (STEPS, 9 «In famiglia»), una domanda per schermata (QUIZ). Le domande multi:true accettano più risposte.
    ========================================================================== */
 const state={step:0,answers:{company:null,familiarity:null,duration:null,days:null,interests:[],mood:[],pace:null,budget:null,walking:"medium",kids:null},plan:null,active:0,map:null,mapLayers:[],tiles:null,tileOk:false,tileWarned:false,savedId:null,selected:null,status:null};
+/* Itinerario ricostruito dal catalogo con le modifiche dell'utente (pause e durate scelte): VIVI Roma 2.0, fase 1. */
+const restorePlan=(a,days,extra=null)=>applyExtra(restoreItinerary(engineAnswers(a),days),extra);
 const isNarrow=()=>window.matchMedia("(max-width:760px)").matches;
 const stepEls=[];
 const Q=Object.fromEntries(QUIZ.map(q=>[q.key,q]));
@@ -437,9 +444,52 @@ function generateItinerary(){
     }));
   },40));
 }
+/* ==========================================================================
+   ITINERARIO DINAMICO (VIVI Roma 2.0, fase 1): modifiche dopo la generazione.
+   Logica in editor.js, interfaccia in edit-ui.js: si scaricano solo quando l'utente apre la modifica.
+   ========================================================================== */
+let editMod=null,editP=null;
+function loadEdit(){
+  if(!editP)editP=import("./edit-ui.js").then(m=>{m.init(editCtx());editMod=m;return m;},()=>{editP=null;return null;});
+  return editP;
+}
+function toggleEdit(di){
+  loadEdit().then(m=>{
+    if(!m){toast(t("edit.loadErr"));return;}
+    m.toggle(di);
+  });
+}
+/* Applica un itinerario modificato: ricostruisce dal catalogo, conserva tappe visitate e tappa corrente, salva da solo. */
+function applyEdit(days,extra,{status="status.edited"}={}){
+  const old=state.plan,vis=new Set(),curIds=old.days.map((d,di)=>(d.stops[state.cur?state.cur[di]:0]||{}).id);
+  old.days.forEach((d,di)=>d.stops.forEach((x,i)=>{if(isVisited(di,i))vis.add(x.id);}));
+  if(!state.orig)state.orig=old.days.map(d=>d.stops.map(x=>x.id));
+  const plan=restorePlan(state.answers,days,extra);
+  if(!plan.days.length)return false;
+  state.plan=plan;
+  state.visited=plan.days.map(d=>d.stops.map(x=>vis.has(x.id)));
+  state.cur=plan.days.map((d,di)=>{const k=d.stops.findIndex(x=>x.id===curIds[di]);return k>=0?k:0;});
+  if(state.active>=plan.days.length)state.active=plan.days.length-1;
+  /* salvataggio automatico: aggiorna il viaggio salvato, oppure lo salva la prima volta */
+  const st=getStore();let r;
+  if(state.savedId&&st.get(state.savedId))r=st.update(state.savedId,{days,extra,orig:state.orig});
+  else{r=st.save(tripFromPlan(state.answers,plan,undefined,{orig:state.orig}));if(r.ok){state.savedId=r.trip.id;setLast(r.trip.id);if(!r.existing)track("trip_save");}}
+  if(r.ok)setTripStatus([[state.savedId&&status==="status.edited"?"status.edited":status]]);
+  else setTripStatus([["err."+(["quota","full"].includes(r.error)?r.error:"unavailable"),{max:MAX_TRIPS}]]);
+  rerenderResults();
+  saveSession();renderTrips();
+  return r.ok;
+}
+function editCtx(){
+  return {state,$,$$,el,icon,toast,confirmDialog,fmtKm,track,interestLabel,dayTitle,reduceMotion,
+    PHOTOS,placePhoto,lazyLoad,isVisited,applyEdit,rerender:rerenderResults,
+    here:()=>{try{if(state.meDot){const ll=state.meDot.getLatLng();return {lat:ll.lat,lng:ll.lng};}}catch(e){}return null;}};
+}
 /* Mostra un itinerario: appena creato, riaperto da «I miei viaggi», ricevuto da un link o ripreso dopo una ricarica.
    Prepara la schermata «itinerario» senza aprirla: la apre chi chiama (openItinerary / il quiz). */
-function showPlan(plan,{savedId=null,status=null,source="quiz",cur=null,visited=null}={}){
+function showPlan(plan,{savedId=null,status=null,source="quiz",cur=null,visited=null,orig=null}={}){
+  if(!("extra" in plan))applyExtra(plan,null);
+  state.orig=orig;state.editing=false;
   /* viaggio salvato: si riprende anche l'avanzamento della visita (tappa corrente e tappe visitate) */
   if(savedId&&!cur){const pr=readProgress(savedId);if(pr){cur=pr.cur;visited=pr.visited;}}
   state.plan=plan;state.active=0;state.savedId=savedId;state.source=source;state.cur=cur;state.visited=visited;state.mapAll=false;
@@ -569,7 +619,9 @@ function renderResults(){
   state.visited=state.visited.map(v=>v.map(Boolean));
   const host=$("#days");host.replaceChildren();
   plan.days.forEach((d,i)=>host.append(renderDay(d,i,plan.days.length)));
+  host.classList.toggle("is-editing",!!state.editing);
   watchTripCards();
+  if(state.editing&&editMod)editMod.decorate();
 }
 /* Il percorso del giorno: schizzo con le tappe nella loro posizione reciproca e l'ordine di visita.
    Linee tratteggiate in linea d'aria, dichiarate come tali: non è un percorso a piedi. */
@@ -595,6 +647,12 @@ function routeSketch(day,di){
     svg,
     el("span",{class:"rc-note",text:t("res.routeNote")}));
 }
+/* Pausa scelta dall'utente (pranzo, cena, riposo): durata indicativa decisa da lui, nessun locale suggerito. */
+const BRK_ICON={lunch:"utensils",dinner:"moon",rest:"coffee"};
+function userBreak(b,di,bi){
+  return el("div",{class:"break break-user brk-"+b.kind,"data-di":String(di),"data-k":String(bi)},icon(BRK_ICON[b.kind]),
+    el("div",null,el("strong",{text:t("brk."+b.kind)}),el("span",{class:"brk-mins",text:t("brk.mins",{min:b.mins})})));
+}
 function renderDay(day,di,total){
   const intro=day.stops.length>1?(()=>{const f=day.stops[0],l=day.stops[day.stops.length-1],via=day.areas.filter(x=>x!==f.area&&x!==l.area&&x!==f.name&&x!==l.name).map(areaText);
       return via.length?t("res.dayIntroVia",{first:f.name,last:l.name,areas:listText(via,3)}):t("res.dayIntro",{first:f.name,last:l.name});})():t("res.dayIntroOne",{first:day.stops[0].name});
@@ -611,12 +669,19 @@ function renderDay(day,di,total){
       el("p",{class:"areas",text:intro}),
       el("ul",{class:"day-facts"},
         el("li",null,icon("pin"),t("res.stops",{n:day.stops.length})),
-        el("li",null,icon("clock"),t("res.visits",{min:numHalf(day.minMins),max:numHalf(day.maxMins)})),
-        day.stops.length>1?el("li",null,icon("route"),t("res.distance",{km:num1(day.walkKm)})):null)),
+        el("li",null,icon("clock"),day.minMins===day.maxMins?t("res.visitsOne",{min:numHalf(day.minMins)}):t("res.visits",{min:numHalf(day.minMins),max:numHalf(day.maxMins)})),
+        day.breakMins?el("li",null,icon("coffee"),t("res.pauses",{min:numHalf(day.breakMins)})):null,
+        day.stops.length>1?el("li",null,icon("route"),t("res.distance",{km:num1(day.walkKm)})):null),
+      /* itinerario dinamico: modifica della giornata (il modulo si scarica solo al primo uso) */
+      el("button",{type:"button",class:"day-edit"+(state.editing?" on":""),"aria-pressed":String(!!state.editing),onclick:()=>toggleEdit(di)},
+        icon(state.editing?"check":"pen"),el("span",{text:t(state.editing?"edit.done":"edit.start")}))),
     day.stops.length>1?routeSketch(day,di):null);
   const list=el("ol",{class:"stops timeline","aria-label":t("res.indexAria")});
-  const breakAfter=day.stops.length>=3?Math.floor(day.stops.length/2):-1;
+  /* pausa suggerita a metà giornata, solo se l'utente non ha scelto le sue pause */
+  const breakAfter=!day.breaks.length&&day.stops.length>=3?Math.floor(day.stops.length/2):-1;
+  const userBreaks=k=>day.breaks.map((b,bi)=>[b,bi]).filter(([b])=>b.at===k).map(([b,bi])=>userBreak(b,di,bi));
   const bt=state.answers.budget==="low"?t("res.break.low"):state.answers.budget==="high"?t("res.break.high"):"";
+  if(day.breaks.some(b=>b.at===0))list.append(el("li",{class:"stop-item brk-item"},userBreaks(0)));
   day.stops.forEach((p,i)=>{
     const li=el("li",{class:"stop-item","data-n":String(i+1)});
     /* distanza in linea d'aria calcolata dalle coordinate: nessun tempo o percorso stradale inventato */
@@ -628,6 +693,7 @@ function renderDay(day,di,total){
         el("strong",{text:t("res.break.title")}),
         t("res.break.text",{name:p.name,food:foodTip(day,day.foodTip)})+bt+t("res.break.note"))));
     }
+    li.append(...userBreaks(i+1));
     list.append(li);
   });
   return el("section",{class:"day",id:"day-"+di,role:"tabpanel","aria-labelledby":total>1?"tab-"+di:null,"aria-label":total===1?t("res.singleAria"):null,hidden:di!==state.active},head,list,dayEnd(di,total));
@@ -693,7 +759,7 @@ function whyOf(p){
 function essentials(p){
   const bk=bookingLabel(p.booking);
   return el("ul",{class:"essentials"},
-    el("li",{class:"ess"},icon("clock"),t("stop.visit",{time:p.time})),
+    el("li",{class:"ess"+(p.customMins?" ess-custom":"")},icon("clock"),p.customMins?t("stop.visitCustom",{min:p.customMins}):t("stop.visit",{time:p.time})),
     el("li",{class:"ess fee-"+p.fee},icon("coin"),t("fee."+p.fee)),
     bk?el("li",{class:"ess ess-book"},icon("ticket"),bk):null,
     p.closed?el("li",{class:"ess ess-closed"},icon("closed"),t("info.closed")+": "+placeText(p.closed)):null);
@@ -719,7 +785,7 @@ function renderStop(p,di,i){
   const photo=el("div",{class:"photo"},icon(CAT_ICON[main]),el("span",{class:"photo-n","aria-hidden":"true",text:String(n)}),el("span",{class:"cur-tag",text:t("cur.tag")}));
   const why=whyOf(p),gloss=placeGloss(p);
   /* i nomi dei luoghi restano in italiano; in inglese, sotto il nome, una breve spiegazione */
-  const card=el("article",{class:"stop "+shape,id:"stop-"+di+"-"+n,tabindex:"-1","data-di":String(di),"data-i":String(i),"aria-label":t("stop.aria",{n,name:p.name+(gloss?" ("+gloss+")":"")})},
+  const card=el("article",{class:"stop "+shape,id:"stop-"+di+"-"+n,tabindex:"-1","data-di":String(di),"data-i":String(i),"data-pid":p.id,"aria-label":t("stop.aria",{n,name:p.name+(gloss?" ("+gloss+")":"")})},
     photo,
     el("div",{class:"stop-body"},
       el("p",{class:"stop-top"},el("span",{class:"badge-n","aria-hidden":"true",text:String(n)}),el("span",{text:t("stop.top",{n,area:areaText(p.area)})})),
@@ -1593,7 +1659,7 @@ function syncSaveBtn(){
 }
 function saveCurrent(){
   if(!state.plan)return;
-  const r=getStore().save(tripFromPlan(state.answers,state.plan));
+  const r=getStore().save(tripFromPlan(state.answers,state.plan,undefined,{orig:state.orig}));
   if(!r.ok){toast(errText(r.error));setTripStatus([["err."+(["quota","full"].includes(r.error)?r.error:"unavailable"),{max:MAX_TRIPS}]]);return;}
   state.savedId=r.trip.id;syncSaveBtn();setLast(r.trip.id);saveSession();
   if(!r.existing)track("trip_save");
@@ -1604,7 +1670,7 @@ function saveCurrent(){
    Più recenti per primi; oltre TRIPS_PAGE viaggi compare «Mostra altri». */
 const TRIPS_PAGE=6;
 let tripsShown=TRIPS_PAGE;
-const tripPlan=trip=>restoreItinerary(engineAnswers(trip.answers),trip.days);
+const tripPlan=trip=>restorePlan(trip.answers,trip.days,trip.extra);
 /* Raccolta dei viaggi (fase 6): copertina fotografica a mosaico, titolo personalizzabile, durata e tappe,
    avanzamento delle visite (salvato su questo dispositivo), riprendi, condividi, rinomina, elimina. */
 const tripName=trip=>trip.name||t("res.cover.title."+trip.answers.company);
@@ -1750,8 +1816,8 @@ function openTrip(id,opts){
   const trip=getStore().get(id);
   if(!trip){toast(t("toast.tripGone"));renderTrips();return;}
   loadAnswers(trip.answers);
-  const plan=restoreItinerary(engineAnswers(state.answers),trip.days);
-  showPlan(plan,{savedId:trip.id,source:"saved",status:[["status.reopened"]].concat(plan.missing.length?[["status.missing",{n:plan.missing.length}]]:[])});
+  const plan=restorePlan(state.answers,trip.days,trip.extra);
+  showPlan(plan,{savedId:trip.id,source:"saved",orig:trip.orig||null,status:[["status.reopened"]].concat(plan.missing.length?[["status.missing",{n:plan.missing.length}]]:[])});
   setLast(trip.id);
   if(!opts||opts.open!==false)openItinerary();
 }
@@ -1807,7 +1873,7 @@ function openFromLink(){
   const data=decodeShare(decodeURIComponent(m[1]));
   if(!data){toast(t("toast.linkInvalid"));return false;}
   loadAnswers(data.answers);
-  const plan=restoreItinerary(engineAnswers(state.answers),data.days);
+  const plan=restorePlan(state.answers,data.days,data.extra||null);
   if(!plan.days.length){toast(t("toast.linkEmpty"));return false;}
   const saved=getStore().find(tripFromPlan(state.answers,plan));
   track("share_open");
@@ -2091,7 +2157,7 @@ function setLast(id){try{if(id)localStorage.setItem(LAST_KEY,id);else localStora
 /* L'itinerario aperto resta nella sessione della scheda: se il telefono ricarica la pagina, si riprende da lì. */
 function saveSession(){
   if(!state.plan)return;
-  try{const tr=tripFromPlan(state.answers,state.plan);sessionStorage.setItem(SESSION_KEY,JSON.stringify({answers:tr.answers,days:tr.days,savedId:state.savedId||null,cur:state.cur||null,visited:state.visited||null}));}catch(e){}
+  try{const tr=tripFromPlan(state.answers,state.plan,undefined,{orig:state.orig});sessionStorage.setItem(SESSION_KEY,JSON.stringify({answers:tr.answers,days:tr.days,extra:tr.extra||null,orig:tr.orig||null,savedId:state.savedId||null,cur:state.cur||null,visited:state.visited||null}));}catch(e){}
   saveProgress();
 }
 function readSession(){try{const x=JSON.parse(sessionStorage.getItem(SESSION_KEY)||"null");return x&&x.answers&&Array.isArray(x.days)?x:null;}catch(e){return null;}}
@@ -2099,17 +2165,17 @@ function restoreSession(){
   const x=readSession();if(!x)return false;
   try{
     loadAnswers({interests:[],mood:[],...x.answers});
-    const plan=restoreItinerary(engineAnswers(state.answers),x.days);
+    const plan=restorePlan(state.answers,x.days,x.extra||null);
     if(!plan.days.length)return false;
     const saved=x.savedId&&getStore().get(x.savedId)?x.savedId:null;
-    showPlan(plan,{savedId:saved,source:"session",cur:Array.isArray(x.cur)?x.cur:null,visited:Array.isArray(x.visited)?x.visited:null});
+    showPlan(plan,{savedId:saved,source:"session",orig:Array.isArray(x.orig)?x.orig:null,cur:Array.isArray(x.cur)?x.cur:null,visited:Array.isArray(x.visited)?x.visited:null});
     return true;
   }catch(e){return false;}
 }
 function resumeTarget(){
   if(state.plan)return {kind:"current",answers:state.answers,plan:state.plan};
   const x=readSession();
-  if(x){try{const a={interests:[],mood:[],...x.answers};const plan=restoreItinerary(engineAnswers(a),x.days);if(plan.days.length)return {kind:"current",answers:a,plan};}catch(e){}}
+  if(x){try{const a={interests:[],mood:[],...x.answers};const plan=restorePlan(a,x.days,x.extra||null);if(plan.days.length)return {kind:"current",answers:a,plan};}catch(e){}}
   const r=getStore().list();if(!r.trips.length)return null;
   const last=getLast(),trip=r.trips.find(x=>x.id===last);
   return trip?{kind:"last",trip}:{kind:"recent",trip:r.trips[0]};
@@ -2138,7 +2204,7 @@ function onResume(){
 function openSample(){
   loadAnswers(SAMPLE);
   if(!samplePlan)samplePlan=buildItinerary(engineAnswers(SAMPLE));
-  showPlan(restoreItinerary(engineAnswers(state.answers),tripFromPlan(state.answers,samplePlan).days),{savedId:null,source:"sample",status:[["status.sample"]]});
+  showPlan(restorePlan(state.answers,tripFromPlan(state.answers,samplePlan).days),{savedId:null,source:"sample",status:[["status.sample"]]});
   openItinerary();
 }
 /* Durata dalla Home: stessa logica del quiz (mezza giornata, un giorno, più giorni con 2–7 giorni).
