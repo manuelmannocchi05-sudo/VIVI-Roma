@@ -1,5 +1,5 @@
 {
-  "siteUrl": "",
+  "siteUrl": "https://vivi-roma.pages.dev",
   "indexable": false,
-  "_nota": "siteUrl: indirizzo definitivo (es. https://www.esempio.it), da impostare solo con l'autorizzazione del titolare. indexable: true solo al lancio. Finché indexable è false, ogni pagina pubblicata ha noindex e robots.txt blocca i motori di ricerca."
+  "_nota": "siteUrl: indirizzo pubblico ufficiale della prima versione (dominio gratuito Cloudflare Pages), deciso dal titolare il 4/12/2026. indexable: true solo al lancio, con l'autorizzazione del titolare. Finché indexable è false, ogni pagina pubblicata ha noindex e robots.txt blocca i motori di ricerca. Per il passaggio a un dominio personalizzato vedi docs/migrazione-seo.md."
 }

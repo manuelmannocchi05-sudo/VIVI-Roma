@@ -1,6 +1,8 @@
 # VIVI Roma — Procedura di pubblicazione
 
-Aggiornato il 4 dicembre 2026. Ogni passaggio qui sotto modifica la produzione o la configurazione di Cloudflare: **va eseguito solo con l'autorizzazione del titolare**.
+Aggiornato il 4 dicembre 2026.
+
+**Decisioni del titolare (4/12/2026):** lancio a costo zero su `https://vivi-roma.pages.dev` (piano gratuito Cloudflare), produzione dal ramo `design-vivi-petrolio`, nessun dominio acquistato, nessuna pubblicazione sugli store, Analytics spenti, privacy e termini in bozza fino alla revisione. Il dominio personalizzato è rimandato: le sezioni 2 e 3 valgono per quel momento, insieme a `docs/migrazione-seo.md`. Per il lancio sul dominio gratuito basta impostare `indexable: true`, perché `siteUrl` è già `https://vivi-roma.pages.dev`. Ogni passaggio qui sotto modifica la produzione o la configurazione di Cloudflare: **va eseguito solo con l'autorizzazione del titolare**.
 
 ## 1. Quale ramo va in produzione oggi (verificato il 4/12/2026)
 
@@ -17,7 +19,7 @@ Per pubblicare la versione `design-vivi-petrolio` ci sono due strade, entrambe d
 
 Consigliata la **A**: è reversibile con un clic e non tocca la storia dei rami.
 
-## 2. Collegare il dominio definitivo
+## 2. Collegare un dominio personalizzato (rimandato)
 
 Prerequisito: il dominio è già acquistato dal titolare. **Il dominio va aggiunto prima in Cloudflare e solo dopo nel DNS**, altrimenti il sito risponde con l'errore 522.
 

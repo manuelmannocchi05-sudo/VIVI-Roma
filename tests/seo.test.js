@@ -10,8 +10,14 @@ const ROOT=path.resolve(path.dirname(new URL(import.meta.url).pathname),"..");
 const tmp=()=>{const d=fs.mkdtempSync(path.join(os.tmpdir(),"seo-"));fs.copyFileSync(path.join(ROOT,"index.html"),path.join(d,"index.html"));return d;};
 const R=(d,f)=>fs.readFileSync(path.join(d,f),"utf8");
 
-test("configurazione nel repository: non indicizzabile e senza dominio (fino all'autorizzazione)",()=>{
-  const c=readConfig();assert.equal(c.indexable,false);assert.equal(c.siteUrl,"");
+test("configurazione nel repository: indirizzo pubblico deciso dal titolare, indicizzazione spenta fino al lancio",()=>{
+  const c=readConfig();assert.equal(c.indexable,false);assert.equal(c.siteUrl,"https://vivi-roma.pages.dev");
+});
+test("dominio gratuito con indicizzazione spenta: canonical assoluti ma noindex e robots.txt che blocca",async()=>{
+  const d=tmp();await buildSeo(d,{siteUrl:"https://vivi-roma.pages.dev",indexable:false});
+  assert.equal(R(d,"robots.txt"),"User-agent: *\nDisallow: /\n");
+  assert.match(R(d,"luoghi/colosseo/index.html"),/<meta name="robots" content="noindex">/);
+  assert.match(R(d,"luoghi/colosseo/index.html"),/<link rel="canonical" href="https:\/\/vivi-roma\.pages\.dev\/luoghi\/colosseo\/">/);
 });
 test("prima del lancio: noindex ovunque, robots.txt blocca, nessuna sitemap",async()=>{
   const d=tmp();const n=await buildSeo(d,{siteUrl:"",indexable:false});
