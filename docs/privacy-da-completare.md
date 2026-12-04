@@ -15,7 +15,7 @@ Questo elenco serve a completare la bozza in `docs/legale-privacy.md`, sezione 5
 
 ### 2. Il servizio
 7. Nome pubblico e indirizzo definitivo del sito: dominio tuo oppure indirizzo dell'hosting.
-8. Hosting scelto per la beta: GitHub Pages oppure Cloudflare Pages (vedi `docs/hosting-confronto.md`). Cambiano il fornitore citato e le condizioni sui trasferimenti di dati.
+8. ~~Hosting~~ — deciso: Cloudflare Pages. Da citare nell'informativa come fornitore, con le sue condizioni sui trasferimenti di dati.
 9. ~~Mappa~~ — deciso: Protomaps ospitata con il sito, senza richieste a terzi. Resta da decidere se mantenere la riserva OSM per i browser più vecchi (Safari < 16.4): se sì, va citata nell'informativa.
 10. Se il servizio sarà **gratuito**, con **ricavi** (sponsor, pubblicità, app a pagamento) o di **promozione** della tua attività. Incide su informativa, hosting e immagini dei beni culturali.
 11. A chi è rivolto: tutti, oppure anche minori di 14 anni come utenti diretti.

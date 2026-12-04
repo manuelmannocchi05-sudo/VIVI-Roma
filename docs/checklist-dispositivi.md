@@ -13,9 +13,9 @@ Le prove automatiche sono già state fatte al computer; qui serve verificare que
 2. **Controlla la versione del telefono** e annotala:
    - iPhone: Impostazioni → Generali → Info → «Versione iOS»;
    - Android: Impostazioni → Info sul telefono → «Versione Android».
-3. **Indirizzo da aprire** (anteprima del ramo `restyling-premium`, non il sito pubblico):
-   `https://raw.githack.com/manuelmannocchi05-sudo/VIVI-Roma/restyling-premium/index.html`
-   - Se la pagina non si apre o appare senza grafica, dimmelo: è un servizio esterno di anteprima e a volte è lento. Si può provare anche dopo la pubblicazione su Cloudflare.
+3. **Indirizzo da aprire** (anteprima del ramo `design-vivi-petrolio`, non il sito pubblico):
+   `https://design-vivi-petrolio.vivi-roma.pages.dev/`
+   - Per una prova rapida di 15 minuti basta la lista semplice in `docs/pubblicazione.md`, sezione 5.
 4. **Come segnalarmi un problema**: fai uno screenshot e scrivimi:
    - quale telefono e quale versione;
    - il numero del passo qui sotto;

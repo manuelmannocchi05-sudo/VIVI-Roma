@@ -13,6 +13,8 @@ Aggiornato il 4 dicembre 2026 (ramo `design-vivi-petrolio`). Il rapporto complet
 
 ## Pubblicazione
 
+- Procedura completa (ramo di produzione, dominio, SEO, rollback, prova sul telefono): `docs/pubblicazione.md`.
+
 - `node tools/stamp.mjs` dopo ogni modifica (versioni dei file, service worker, impronte della Content-Security-Policy in `_headers`).
 - Cloudflare Pages: comando di build `node tools/cf-dist.mjs`, cartella `dist` (genera anche le 156 pagine dei luoghi, `robots.txt` e `sitemap.xml`).
 
