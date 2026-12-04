@@ -161,7 +161,7 @@ export const SOURCES={
 };
 /* informazioni che non è stato possibile verificare, luogo per luogo */
 export const UNVERIFIED={
-"argentina":"Prezzo e orari della passerella: non verificati (le pagine ufficiali consultate non li riportano).",
+"argentina":"Prezzo della passerella per i non residenti: non riportato nella fonte ufficiale consultata.",
 "bioparco":"Prezzo del biglietto: non riportato nella fonte ufficiale consultata.",
 "bocca":"Condizioni di accesso al portico (orari, eventuale offerta): non verificate.",
 "callisto":"Prezzo del biglietto: il sito ufficiale lo mostra solo in fase di prenotazione; le fonti secondarie non concordano.",
