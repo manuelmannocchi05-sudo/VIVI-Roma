@@ -995,6 +995,14 @@ function sheetNextBtn(di,i){
       el("span",{class:"snx-txt"},el("span",{class:"snx-k",text:kicker}),q?el("span",{class:"snx-n",lang:"it",text:q.name}):null),
       q?el("span",{class:"snx-go","aria-hidden":"true"},icon("chevR")):null));
 }
+/* Racconto del luogo: file separati per lingua, scaricati alla prima scheda aperta (e salvati per l'uso offline). */
+const storyMods={};
+const loadStories=l=>storyMods[l]||(storyMods[l]=import(l==="en"?"./data/stories-en.js":"./data/stories-it.js").catch(()=>{delete storyMods[l];return null;}));
+function storyBlock(p){
+  const box=el("div",{class:"sh-story-more"});
+  loadStories(getLang()).then(m=>{const st=m&&m.STORIES[p.id];if(st&&st.length&&box.isConnected!==false)box.replaceChildren(...st.map(x=>el("p",{text:x})));});
+  return box;
+}
 function sheetContent(di,i){
   const day=state.plan.days[di],p=day.stops[i],n=i+1,total=day.stops.length,ph=PHOTOS[p.id],gloss=placeGloss(p),why=whyOf(p);
   const main=p.cats.find(c=>CAT_ICON[c])||"star",cat=stopCat(p),site=officialSite(p);
@@ -1025,6 +1033,7 @@ function sheetContent(di,i){
       sheetFacts(p),
       sec("sh-story",t("sheet.story"),
         el("p",{class:"sh-desc",text:placeText(p.desc)}),
+        storyBlock(p),
         why.length?el("div",{class:"sh-why"},el("p",{class:"sh-why-k",text:t("sheet.why")}),el("div",{class:"chips"},why.map(w=>el("span",{class:"chip",text:w})))):null),
       (p.chicca||p.consiglio)?el("div",{class:"sh-tips"},
         p.chicca?el("div",{class:"box box-gem sh-tip"},el("span",{class:"tip-i","aria-hidden":"true"},icon("sparkle")),el("b",{text:t("stop.chicca")}),el("p",{text:placeText(p.chicca)})):null,

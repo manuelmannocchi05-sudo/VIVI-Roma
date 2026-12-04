@@ -1,0 +1,76 @@
+{
+"colosseo":{
+ "story":{"it":[
+  "Voluto da Vespasiano e inaugurato dal figlio Tito nell'80 d.C. con cento giorni di giochi, l'Anfiteatro Flavio sorse dove c'era il lago artificiale della Domus Aurea di Nerone: un gesto politico che restituiva al popolo lo spazio del palazzo imperiale.",
+  "Ottanta arcate al piano terra facevano entrare e uscire in fretta decine di migliaia di spettatori, sistemati sulle gradinate secondo il rango. Sotto l'arena, i sotterranei nascondevano montacarichi e gabbie che facevano comparire animali e scenografie.",
+  "Finiti gli spettacoli, il Colosseo fu fortezza, cava di travertino e luogo di devozione. Il nome deriva probabilmente dalla statua colossale di Nerone che sorgeva lì accanto."],
+ "en":[
+  "Commissioned by Vespasian and inaugurated by his son Titus in AD 80 with a hundred days of games, the Flavian Amphitheatre rose on the site of the artificial lake of Nero's Domus Aurea: a political gesture that gave the emperor's palace grounds back to the people.",
+  "Eighty ground-floor arches let tens of thousands of spectators in and out quickly, seated by rank on the tiers. Beneath the arena, the underground passages hid lifts and cages that made animals and stage sets appear.",
+  "When the shows ended, the Colosseum became a fortress, a travertine quarry and a place of devotion. Its name probably comes from the colossal statue of Nero that stood nearby."]},
+ "sources":["https://colosseo.it/orari/","https://colosseo.it/biglietti/colosseo-foro-romano-palatino/","https://it.wikipedia.org/wiki/Colosseo"],
+ "set":{
+  "chicca":["Sopra molte arcate del primo ordine si leggono ancora i numeri romani incisi: indicavano agli spettatori l'ingresso giusto per il loro posto.","Above many ground-floor arches you can still read the carved Roman numerals: they told spectators which entrance led to their seat."],
+  "consiglio":["Prenota online l'orario d'ingresso al Colosseo: lo stesso biglietto vale 24 ore anche per Foro Romano e Palatino.","Book your Colosseum entry time online: the same ticket is valid for 24 hours for the Roman Forum and Palatine Hill too."],
+  "cost":["Biglietto 24h Colosseo, Foro Romano e Palatino: 18 € intero, 2 € per i cittadini UE dai 18 ai 25 anni. Si resta nel Colosseo al massimo 75 minuti. Gratuito la prima domenica del mese.","24-hour Colosseum, Roman Forum and Palatine ticket: €18 full price, €2 for EU citizens aged 18 to 25. You can stay inside the Colosseum for up to 75 minutes. Free on the first Sunday of the month."],
+  "hours":["Apre alle 8.30. Fino al 28 febbraio 2027 il Parco chiude alle 16.30, ultimo ingresso alle 15.30; d'estate chiude più tardi.","Opens at 8:30 am. Until 28 February 2027 the park closes at 4:30 pm, last entry 3:30 pm; it closes later in summer."],
+  "closed":["25 dicembre e 1° gennaio.","25 December and 1 January."],
+  "bookingNote":["Ingresso al Colosseo solo all'orario prenotato.","Entry to the Colosseum only at your booked time."],
+  "source":"https://colosseo.it/biglietti/colosseo-foro-romano-palatino/","checked":"2026-12-04"}},
+"foropalatino":{
+ "story":{"it":[
+  "Nella valle tra Palatino e Campidoglio, un tempo paludosa e bonificata con la Cloaca Massima, nacque la piazza della vita pubblica romana: qui c'erano la Curia del Senato, i Rostri degli oratori, i templi di Saturno e di Vesta, attraversati dalla Via Sacra.",
+  "Il Palatino è il colle dove la tradizione colloca la fondazione di Roma da parte di Romolo. Augusto vi abitò e Domiziano vi costruì un immenso palazzo: proprio dal nome del colle deriva la parola «palazzo».",
+  "All'estremità del Foro, l'Arco di Tito celebra la presa di Gerusalemme del 70 d.C.: nei rilievi interni si vedono il candelabro a sette bracci e gli altri arredi del Tempio portati a Roma in trionfo."],
+ "en":[
+  "In the valley between the Palatine and Capitoline hills, once marshland drained by the Cloaca Maxima, Rome's public square was born: here stood the Senate House, the speakers' Rostra and the temples of Saturn and Vesta, crossed by the Via Sacra.",
+  "The Palatine is the hill where tradition places Romulus' founding of Rome. Augustus lived here and Domitian built a vast palace: the word 'palace' itself comes from the hill's name.",
+  "At the end of the Forum, the Arch of Titus celebrates the capture of Jerusalem in AD 70: the reliefs inside show the seven-branched candelabrum and the other Temple treasures carried to Rome in triumph."]},
+ "sources":["https://colosseo.it/orari/","https://colosseo.it/biglietti/colosseo-foro-romano-palatino/","https://it.wikipedia.org/wiki/Foro_Romano","https://it.wikipedia.org/wiki/Palatino"],
+ "set":{
+  "cost":["Compreso nel biglietto 24h Colosseo, Foro Romano e Palatino (18 € intero, 2 € cittadini UE dai 18 ai 25 anni). Solo Foro e Palatino: Forum Pass SUPER, 18 € intero.","Included in the 24-hour Colosseum, Roman Forum and Palatine ticket (€18 full price, €2 for EU citizens aged 18 to 25). Forum and Palatine only: Forum Pass SUPER, €18 full price."],
+  "hours":["Apre alle 9. Fino al 28 febbraio 2027 chiude alle 16.30, ultimo ingresso alle 15.30; d'estate chiude più tardi.","Opens at 9 am. Until 28 February 2027 it closes at 4:30 pm, last entry 3:30 pm; it closes later in summer."],
+  "closed":["25 dicembre e 1° gennaio.","25 December and 1 January."],
+  "source":"https://colosseo.it/orari/","checked":"2026-12-04"}},
+"fori":{
+ "story":{"it":[
+  "Quando il Foro Romano divenne troppo piccolo, i potenti costruirono nuove piazze monumentali accanto: Giulio Cesare per primo, poi Augusto, Vespasiano con il Tempio della Pace, Nerva e infine Traiano, il cui foro fu inaugurato all'inizio del II secolo d.C.",
+  "La Colonna Traiana racconta in un fregio a spirale le guerre contro i Daci. La grande strada che oggi taglia l'area fu aperta nel 1932: per realizzarla venne demolito un intero quartiere, l'Alessandrino, e gli scavi portarono alla luce i fori che vedi dall'alto."],
+ "en":[
+  "When the Roman Forum grew too small, Rome's rulers built new monumental squares beside it: first Julius Caesar, then Augustus, Vespasian with the Temple of Peace, Nerva and finally Trajan, whose forum opened in the early 2nd century AD.",
+  "Trajan's Column tells the story of the wars against the Dacians in a spiral frieze. The wide road that crosses the area today opened in 1932: a whole neighbourhood, the Alessandrino, was demolished to build it, and the excavations revealed the forums you see from above."]},
+ "sources":["https://colosseo.it/biglietti/forum-pass-super/","https://it.wikipedia.org/wiki/Fori_imperiali"],
+ "set":{
+  "chicca":["Il fregio della Colonna Traiana, lungo circa 200 metri, avvolge la colonna con oltre duemila figure: un fumetto di pietra delle campagne in Dacia.","The frieze of Trajan's Column, around 200 metres long, wraps the column with more than two thousand figures: a stone comic strip of the Dacian campaigns."],
+  "cost":["La vista da Via dei Fori Imperiali è libera; l'area archeologica è compresa nel Forum Pass SUPER (18 € intero, 2 € cittadini UE dai 18 ai 25 anni) e nel biglietto 24h del Colosseo.","The view from Via dei Fori Imperiali is free; the archaeological area is included in the Forum Pass SUPER (€18 full price, €2 for EU citizens aged 18 to 25) and in the 24-hour Colosseum ticket."],
+  "source":"https://colosseo.it/biglietti/forum-pass-super/","checked":"2026-12-04"}},
+"pantheon":{
+ "story":{"it":[
+  "L'iscrizione sulla facciata ricorda Marco Agrippa, che costruì il primo tempio nel 27 a.C.; l'edificio che vediamo fu però rifatto dall'imperatore Adriano intorno al 120 d.C. La cupola, con un diametro di oltre 43 metri, è ancora oggi la più grande mai costruita in calcestruzzo non armato.",
+  "Nel 609 papa Bonifacio IV lo consacrò come chiesa di Santa Maria ad Martyres: è per questo che è arrivato fino a noi quasi intatto. Dentro riposano Raffaello e i primi due re d'Italia, Vittorio Emanuele II e Umberto I."],
+ "en":[
+  "The inscription on the façade recalls Marcus Agrippa, who built the first temple in 27 BC; the building we see, however, was rebuilt by Emperor Hadrian around AD 120. Its dome, more than 43 metres across, is still the largest ever built in unreinforced concrete.",
+  "In 609 Pope Boniface IV consecrated it as the church of Santa Maria ad Martyres, which is why it has survived almost intact. Raphael and the first two kings of Italy, Victor Emmanuel II and Umberto I, are buried inside."]},
+ "sources":["https://cultura.gov.it/luogo/pantheon","https://cultura.gov.it/comunicato/28917","https://it.wikipedia.org/wiki/Pantheon_(Roma)"],
+ "set":{
+  "chicca":["Quando piove, l'acqua entra dall'oculo: guarda il pavimento al centro, ha piccoli fori di scolo pensati proprio per questo.","When it rains, water falls through the oculus: look at the centre of the floor, where small drainage holes were made for exactly this."],
+  "cost":["7 € intero (dal 1° luglio 2026); 2 € per i giovani dai 18 ai 25 anni; gratuito per i minori di 18 anni. Ingresso libero e gratuito per chi partecipa alle celebrazioni.","€7 full price (since 1 July 2026); €2 for young people aged 18 to 25; free for under-18s. Free entry for those attending services."],
+  "hours":["Tutti i giorni dalle 9 alle 19, ultimo ingresso alle 18.30. Durante le messe (sabato e prefestivi alle 17, domenica e festivi alle 10.30) entrano solo i fedeli.","Daily 9 am to 7 pm, last entry 6:30 pm. During mass (Saturdays and eves of holidays at 5 pm, Sundays and holidays at 10:30 am) only worshippers may enter."],
+  "closed":["25 dicembre e 1° gennaio.","25 December and 1 January."],
+  "bookingNote":["Prenotazione online facoltativa; senza, si entra in ordine di arrivo.","Online booking is optional; without it, entry is first come, first served."],
+  "source":"https://cultura.gov.it/luogo/pantheon","checked":"2026-12-04"}},
+"trevi":{
+ "story":{"it":[
+  "La fontana è la «mostra» finale dell'Acqua Vergine, l'acquedotto che Agrippa portò in città nel 19 a.C. e che ancora oggi la alimenta. Il progetto attuale è di Nicola Salvi: i lavori iniziarono nel 1732 e si conclusero trent'anni dopo, nel 1762.",
+  "Al centro, Oceano guida un cocchio a forma di conchiglia trainato da cavalli marini, uno agitato e uno calmo, come gli umori del mare. Le monete lanciate ogni giorno vengono raccolte dal Comune e destinate in beneficenza."],
+ "en":[
+  "The fountain is the grand final display of the Aqua Virgo, the aqueduct Agrippa brought into the city in 19 BC, which still feeds it today. The present design is by Nicola Salvi: work began in 1732 and ended thirty years later, in 1762.",
+  "In the centre, Oceanus drives a shell-shaped chariot pulled by sea horses, one wild and one calm, like the moods of the sea. The coins thrown in every day are collected by the city and given to charity."]},
+ "sources":["https://turismoroma.it/it/node/168455","https://it.wikipedia.org/wiki/Fontana_di_Trevi"],
+ "set":{
+  "chicca":["La tradizione vuole che la moneta si lanci con la mano destra sopra la spalla sinistra, dando le spalle alla fontana: è la promessa di tornare a Roma.","Tradition says you throw the coin with your right hand over your left shoulder, with your back to the fountain: it promises your return to Rome."],
+  "cost":["2 € per entrare nell'area vicino alla vasca (turisti e non residenti). Gratis per i residenti a Roma e nella Città metropolitana, per i bambini fino a 5 anni e per le persone con disabilità con accompagnatore.","€2 to enter the area next to the basin (visitors and non-residents). Free for residents of Rome and its Metropolitan City, children up to 5 and people with disabilities with a companion."],
+  "hours":["Biglietto richiesto tutti i giorni dalle 9 alle 22; l'orario può cambiare per manutenzione o ordine pubblico.","Ticket required daily from 9 am to 10 pm; times may change for maintenance or public order."],
+  "bookingNote":["Biglietto online, negli Infopoint turistici o all'ingresso (solo con carta).","Ticket online, at tourist Infopoints or at the entrance (card only)."],
+  "source":"https://turismoroma.it/it/node/168455","checked":"2026-12-04"}}
+}

@@ -3240,3 +3240,9 @@ html[data-screen="itinerario"] .toast{bottom:calc(var(--sab) + 92px)}
   .trip-card,.trip-card.tc-out,.trip-card.tc-flash .tc,.tc-bar span,.trips-empty{animation:none}
   .tc:hover,.tc:hover .tc-pic img{transform:none}
 }
+
+/* racconto del luogo (pre-lancio): paragrafi sotto l'attacco */
+.sh-story-more:empty{display:none}
+.sh-story-more{clear:both;padding-top:12px}
+.sh-story-more p{margin:0 0 12px;font-size:1rem;line-height:1.65;color:#2c3436}
+.sh-story-more p:last-child{margin-bottom:0}

@@ -44,7 +44,7 @@ test("lingua: tutti i testi dei 77 luoghi tradotti, senza prezzi o anni inventat
       assert.deepEqual(nums(en,/\b((?:19|20)\d\d)\b/g),nums(p[f],/\b((?:19|20)\d\d)\b/g),p.id+"."+f+": anni diversi");
     }
   }
-  assert.equal(n,483,"testi controllati: "+n);
+  assert.ok(n>=483,"testi controllati: "+n);   /* cresce quando si aggiungono chiusure, note di prenotazione… */
   for(const k of Object.keys(GLOSS))assert.ok(PLACES.some(p=>p.id===k),"spiegazione per un luogo inesistente: "+k);
   for(const k of Object.keys(AREA))assert.ok(PLACES.some(p=>p.area===k),"zona inesistente: "+k);
   assert.equal(FOOD_TIPS.length,4);
