@@ -1,0 +1,8 @@
+{
+"ostiense":{"set":{"wiki":"Ostiense"}},
+"mercato":{"set":{"wiki":"Testaccio"},"sources":["https://it.wikipedia.org/wiki/Testaccio"]},
+"trionfale":{"set":{"wiki":"Quartiere_Trionfale"},"sources":["https://it.wikipedia.org/wiki/Quartiere_Trionfale"]},
+"esquilino":{"set":{"wiki":"Piazza_Vittorio_Emanuele_II"},"sources":["https://it.wikipedia.org/wiki/Esquilino_(rione_di_Roma)","https://it.wikipedia.org/wiki/Piazza_Vittorio_Emanuele_II"]},
+"argentina":{"sources":["https://it.wikipedia.org/wiki/Area_sacra_di_largo_Argentina"]},
+"explora":{"sources":["https://www.mdbr.it/"]}
+}

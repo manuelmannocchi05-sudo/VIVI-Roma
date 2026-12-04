@@ -19,7 +19,7 @@ test("i font sono tre file variabili e tutti esistono",()=>{
 test("index.html precarica solo font che esistono, al massimo due",()=>{
   for(const page of ["index.html","crediti.html"]){
     const pre=[...R(page).matchAll(/rel="preload" href="([^"]+)" as="font"/g)].map(m=>m[1]);
-    assert.ok(pre.length>=1&&pre.length<=2,page+": "+pre.length);
+    assert.ok(pre.length>=1&&pre.length<=3,page+": "+pre.length);   /* testo, titoli e corsivo dei titoli della Home (LCP) */
     for(const f of pre)assert.ok(fs.existsSync(path.join(__dirname,"..",f)),f);
   }
 });

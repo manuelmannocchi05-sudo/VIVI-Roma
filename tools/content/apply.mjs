@@ -23,7 +23,12 @@ export function setField(line,field,value){
 }
 export function apply(){
   const cards={};
-  for(const f of fs.readdirSync(DIR).filter(f=>f.endsWith(".json")).sort())Object.assign(cards,JSON.parse(fs.readFileSync(path.join(DIR,f),"utf8")));
+  /* le schede successive (in ordine di nome file) completano o correggono quelle precedenti, campo per campo */
+  for(const f of fs.readdirSync(DIR).filter(f=>f.endsWith(".json")).sort())
+    for(const [id,c] of Object.entries(JSON.parse(fs.readFileSync(path.join(DIR,f),"utf8")))){
+      const o=cards[id]||(cards[id]={});
+      for(const [k,v] of Object.entries(c))o[k]=k==="set"?{...(o.set||{}),...v}:v;
+    }
   let places=fs.readFileSync(P("js/data/places.js"),"utf8");
   const en=fs.readFileSync(P("js/data/places-en.js"),"utf8");
   const tStart=en.indexOf("export const TEXT={"),tEnd=en.indexOf("\n};",tStart);
