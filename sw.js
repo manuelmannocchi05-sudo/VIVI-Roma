@@ -12,25 +12,27 @@
    le copie vecchie. La pagina già aperta non viene ricaricata (un quiz in corso non si perde): la nuova
    versione si vede alla prossima apertura. */
 /* precache:start */
-const VERSION="4317afd7d1c8";
+const VERSION="0814365a3360";
 const TILES_VERSION="2026-11-19-dd5a2f8a";
 const PRECACHE=["./",
  "./crediti.html",
  "./manifest.webmanifest",
  "./icon.svg",
- "./css/style.css?v=3cd3c9d230",
+ "./css/style.css?v=6a20c301dd",
  "./js/contact.js?v=c592acc8b5",
  "./js/data/photos.js?v=42bfb2f6cc",
  "./js/data/places-en.js?v=a97f135004",
- "./js/data/places.js?v=359dca137b",
+ "./js/data/places.js?v=b32897a4f0",
  "./js/data/stories-en.js?v=52f7efd8b4",
  "./js/data/stories-it.js?v=5e57748de8",
  "./js/edit-ui.js?v=6d27b5236f",
  "./js/editor.js?v=b8391a3280",
  "./js/i18n.js?v=111c7df471",
- "./js/i18n/en.js?v=5f1215c4bb",
- "./js/i18n/it.js?v=eed0db3120",
- "./js/main.js?v=00df5e85de",
+ "./js/i18n/en.js?v=2457b480db",
+ "./js/i18n/it.js?v=9fd3efabc6",
+ "./js/live-ui.js?v=0ebfa785c9",
+ "./js/live.js?v=674d7fb3b3",
+ "./js/main.js?v=1811e27b1b",
  "./js/map-style.js?v=bf3dc62ad2",
  "./js/metrics-config.js?v=53ebc59861",
  "./js/metrics-schema.js?v=d4d92e7968",

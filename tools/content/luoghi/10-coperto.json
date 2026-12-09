@@ -1,0 +1,387 @@
+{
+ "colosseo": {
+  "set": {
+   "cover": "part"
+  }
+ },
+ "fori": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "pantheon": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "trevi": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "navona": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "spagna": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "trastevere": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "monti": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "testaccio": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "campo": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "gianicolo": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "pincio": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "borghese": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "aranci": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "coppede": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "appia": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "castel": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "sanpietro": {
+  "set": {
+   "cover": "part"
+  }
+ },
+ "sanclemente": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "caracalla": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "popolo": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "margutta": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "garbatella": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "ostiense": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "mercato": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "isola": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "ghetto": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "bocca": {
+  "set": {
+   "cover": "part"
+  }
+ },
+ "circo": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "laterano": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "eur": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "prati": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "torlonia": {
+  "set": {
+   "cover": "part"
+  }
+ },
+ "sanpaolo": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "foropalatino": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "campidoglio": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "capitolini": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "traiano": {
+  "set": {
+   "cover": "part"
+  }
+ },
+ "arapacis": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "argentina": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "massimo": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "callisto": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "acquedotti": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "acattolico": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "portasebastiano": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "vaticani": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "galleriaborghese": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "doria": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "barberini": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "sanluigi": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "smpopolo": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "signazio": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "farnesina": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "montemartini": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "trionfale": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "esquilino": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "pigneto": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "sanlorenzo": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "trilussa": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "giulia": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "coronari": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "malta": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "fontanone": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "vittoriano": {
+  "set": {
+   "cover": "part"
+  }
+ },
+ "pamphilj": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "caffarella": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "celimontana": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "orto": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "bioparco": {
+  "set": {
+   "cover": "out"
+  }
+ },
+ "explora": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "smmaggiore": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "smtrastevere": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "vincoli": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "prassede": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "coronati": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "scalasanta": {
+  "set": {
+   "cover": "in"
+  }
+ },
+ "cappuccini": {
+  "set": {
+   "cover": "in"
+  }
+ }
+}

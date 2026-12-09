@@ -885,7 +885,20 @@ function initTripMotion(){
 function startTrip(){
   if(!state.plan)return;
   const di=state.active,i=state.cur?state.cur[di]||0:0;
-  setCurrent(di,i);openStop(di,i);
+  setCurrent(di,i);
+  navigate("live");   /* VIVI Live: il compagno di viaggio durante la visita */
+}
+/* ---------- VIVI Live (VIVI Roma 2.0, fase 2): moduli live.js (regole) e live-ui.js (schermata), scaricati al primo uso ---------- */
+let liveMod=null,liveP=null;
+function loadLive(){
+  if(!liveP)liveP=import("./live-ui.js").then(m=>{m.init(liveCtx());liveMod=m;return m;},()=>{liveP=null;return null;});
+  return liveP;
+}
+function liveCtx(){
+  return {state,$,$$,el,icon,toast,confirmDialog,track,interestLabel,dayTitle,reduceMotion,PHOTOS,placePhoto,lazyLoad,
+    isVisited,setVisited,setCurrent,showDay,openStop,applyEdit,dirUrl,navigate,appBack,shareCurrent:()=>shareContent(state.answers,state.plan,shareUrl(location.href,state.answers,state.plan)),
+    editDay:di=>{navigate("itinerario");setTimeout(()=>{showDay(di);if(!state.editing)toggleEdit(di);},60);},
+    here:()=>{try{if(state.meDot){const ll=state.meDot.getLatLng();return {lat:ll.lat,lng:ll.lng};}}catch(e){}return null;}};
 }
 /* Contatti (js/contact.js): modulo caricato quando il browser è libero, fuori dal primo caricamento.
    Se un link viene usato prima che il modulo sia pronto, il clic attende il modulo e poi apre l'email. */
@@ -953,6 +966,7 @@ function setCurrent(di,i){
   $$(".stop.is-current").forEach(c=>c.classList.remove("is-current"));
   const c=$("#stop-"+di+"-"+(i+1));if(c)c.classList.add("is-current");
   markMarkers();renderCurBar();renderMapSheet();saveSession();
+  if(liveMod&&liveMod.isOpen())liveMod.refresh();
 }
 /* Tappe visitate: le segna l'utente («Visitata» nel pannello della mappa) o si segnano lasciando una tappa con
    «Successiva». Segnando la tappa corrente, la corrente diventa la prima tappa successiva non ancora visitata. */
@@ -967,6 +981,7 @@ function setVisited(di,i,on,{advance=true}={}){
   syncVisitState();saveSession();
 }
 function syncVisitState(){
+  if(liveMod&&liveMod.isOpen())liveMod.refresh();
   $$("#days .stop").forEach(c=>{const di=+c.dataset.di,i=+c.dataset.i;c.classList.toggle("is-visited",isVisited(di,i));c.classList.toggle("is-current",di===state.active&&state.cur[di]===i);});
   markMarkers();renderCurBar();renderMapSheet();
   if(state.sheet)syncSheetVisit(state.sheet[0],state.sheet[1]);
@@ -1719,7 +1734,7 @@ function tripCard(trip,last,feature){
         el("ul",{class:"tc-tags","aria-label":t("trips.interests")},ints.slice(0,3).map(x=>el("li",{text:x})),ints.length>3?el("li",{class:"more",text:"+"+(ints.length-3)}):null),
         el("p",{class:"tc-offline",hidden:true}),
         el("div",{class:"tc-foot"},
-          el("button",{type:"button",class:"btn btn-wine btn-sm tc-go","aria-label":t(resume?"trips.resumeAria":"trips.openAria",{title:full}),onclick:()=>openTrip(trip.id)},
+          el("button",{type:"button",class:"btn btn-wine btn-sm tc-go","aria-label":t(resume?"trips.resumeAria":"trips.openAria",{title:full}),onclick:()=>openTrip(trip.id,resume?{live:true}:undefined)},
             el("span",{text:t(resume?"trips.resume":"trips.open")}),icon("chevR")),
           el("div",{class:"tc-actions"},
             ib("tc-share","share",t("trips.share"),t("trips.shareAria",{title:full}),()=>shareTrip(trip)),
@@ -1819,7 +1834,8 @@ function openTrip(id,opts){
   const plan=restorePlan(state.answers,trip.days,trip.extra);
   showPlan(plan,{savedId:trip.id,source:"saved",orig:trip.orig||null,status:[["status.reopened"]].concat(plan.missing.length?[["status.missing",{n:plan.missing.length}]]:[])});
   setLast(trip.id);
-  if(!opts||opts.open!==false)openItinerary();
+  if(opts&&opts.live)navigate("live");
+  else if(!opts||opts.open!==false)openItinerary();
 }
 function confirmDialog(text,{title="dlg.delete.title",ok="dlg.delete"}={}){
   const d=$("#confirmDlg");
@@ -1913,6 +1929,7 @@ function rerenderResults(){
   $$(".day").forEach((d,k)=>{d.hidden=k!==state.active;});
   $$(".day-tab").forEach((tb,k)=>{const on=k===state.active;tb.setAttribute("aria-selected",String(on));tb.tabIndex=on?0:-1;tb.classList.toggle("active",on);});
   $$("#mapDays .md-btn").forEach((b,k)=>b.setAttribute("aria-pressed",String(k===state.active)));
+  if(liveMod&&liveMod.isOpen())liveMod.refresh();
   renderCurBar();
   if(sel&&sel[0]===state.active)selectStop(sel[0],sel[1],{from:"lang"});
   if(state.sheet){const [di,i]=state.sheet;$("#sheetBody").replaceChildren(...sheetContent(di,i).filter(Boolean));}
@@ -2008,7 +2025,7 @@ const scrollMem={};
 function routeOf(hash){
   const h=String(hash||"").replace(/^#/,"");
   if(/^itinerario=/.test(h))return "link";
-  if(h==="crea"||SCREENS.includes(h))return h;
+  if(h==="crea"||h==="live"||SCREENS.includes(h))return h;
   return OLD_HASH[h]||"scopri";
 }
 function histState(){const s=history.state;return s&&typeof s==="object"&&s.vivi?s:null;}
@@ -2018,7 +2035,8 @@ function pushState(route,extra,replace){
   history[replace?"replaceState":"pushState"]({vivi:1,r:route,d,...(extra||{})},"",urlFor(route));
 }
 function navigate(route,{replace=false}={}){
-  if(route===screen&&route!=="crea"&&!replace){window.scrollTo({top:0,behavior:reduceMotion()?"auto":"smooth"});return;}   /* tocco sulla scheda già aperta: si torna all'inizio */
+  const liveOn=!!(liveMod&&liveMod.isOpen());   /* sotto VIVI Live c'è già l'itinerario: andarci significa uscire da Live */
+  if(route===screen&&route!=="crea"&&!replace&&!liveOn){window.scrollTo({top:0,behavior:reduceMotion()?"auto":"smooth"});return;}   /* tocco sulla scheda già aperta: si torna all'inizio */
   if(route==="crea"){const cur=histState();pushState("crea",{qs:firstOpenStep(),q0:replace?(cur?cur.d:0):(cur?cur.d+1:1)},replace);}
   else pushState(route,null,replace);
   render(route,histState());
@@ -2030,6 +2048,15 @@ function render(route,st,{initial=false}={}){
   if(route!=="itinerario"&&route!=="mappa")stopLocate();
   if(route==="crea"){openQuiz(st,initial);return;}
   closeQuizUI();
+  /* VIVI Live (fase 2): schermata a tutto schermo sopra l'itinerario; la scheda del luogo si apre sopra Live */
+  if(route==="live"){
+    if(!state.plan&&!restoreSession()){navigate("scopri",{replace:true});return;}
+    setMapMode(false);
+    if(screen!=="itinerario")showScreen("itinerario",{focus:false});
+    loadLive().then(m=>{if(!m){toast(t("live.loadErr"));navigate("itinerario",{replace:true});return;}m.open();syncSheet(st);});
+    return;
+  }
+  if(liveMod)liveMod.close();
   if(route==="itinerario"){
     if(!state.plan&&!restoreSession()){navigate("scopri",{replace:true});return;}
     setMapMode(false);
@@ -2194,10 +2221,11 @@ function renderResume(){
   card.dataset.kind=tg.kind;card.dataset.trip=tg.trip?tg.trip.id:"";
   card.hidden=false;
 }
+/* «Riprendi il viaggio»: si torna in VIVI Live (fase 2) */
 function onResume(){
   const card=$("#resumeCard");
-  if(card.dataset.trip){openTrip(card.dataset.trip);return;}
-  if(state.plan||restoreSession())openItinerary();else renderResume();
+  if(card.dataset.trip){openTrip(card.dataset.trip,{live:true});return;}
+  if(state.plan||restoreSession())navigate("live");else renderResume();
 }
 
 /* ---------- Esempio, scelte rapide, impostazioni ---------- */

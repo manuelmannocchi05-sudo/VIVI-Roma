@@ -11,7 +11,7 @@ test("copertina: titolo, dati essenziali, «Inizia il viaggio» e mappa",()=>{
   for(const id of ["tripHero","resCoverMedia","resMosaic","resultTitle","tripFacts","startTrip","heroMap"])assert.match(html,new RegExp('id="'+id+'"'));
   /* le azioni esistenti restano, con gli stessi id */
   for(const id of ["saveBtn","shareBtn","resMapBtn","printBtn","editBtn","dayTabs","days","mapCol","curBar"])assert.match(html,new RegExp('id="'+id+'"'));
-  assert.match(js,/function startTrip\(\)\{[\s\S]*setCurrent\(di,i\);openStop\(di,i\);/);
+  assert.match(js,/function startTrip\(\)\{[\s\S]*setCurrent\(di,i\);\s*navigate\("live"\);/);
 });
 test("dati del viaggio solo dal motore: niente costi o tempi inventati",()=>{
   const r=js.slice(js.indexOf("function renderResults("),js.indexOf("function routeSketch("));
