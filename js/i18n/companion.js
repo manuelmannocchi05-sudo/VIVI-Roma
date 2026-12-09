@@ -1,6 +1,8 @@
 /* VIVI Roma 2.0 — testi dell'itinerario dinamico (edit.*) e di VIVI Live (live.*), in italiano e inglese.
    Si scaricano solo con edit-ui.js e live-ui.js (addTexts), per non pesare sul primo caricamento. */
 export const IT={
+  "live.listen":"Ascolta","live.listenAria":p=>"Ascolta la storia di "+p.name,
+  "live.arrive":p=>"Siamo arrivati: "+p.name+".","live.arriveListen":"Ascolta la storia","live.arriveLater":"Non ora",
   "edit.started":"Modalità modifica: puoi cambiare ordine, durate, tappe e pause. Ogni modifica si salva da sola.",
   "edit.finished":"Fatto! Il tuo viaggio è aggiornato.",
   "edit.finishedSaved":"Fatto! Il viaggio aggiornato è in «I miei viaggi».",
@@ -312,6 +314,8 @@ export const IT={
   "live.share":"Condividi il viaggio"
 };
 export const EN={
+  "live.listen":"Listen","live.listenAria":p=>"Listen to the story of "+p.name,
+  "live.arrive":p=>"Here we are: "+p.name+".","live.arriveListen":"Listen to the story","live.arriveLater":"Not now",
   "edit.started":"Edit mode: you can change order, durations, stops and breaks. Every change saves itself.",
   "edit.finished":"Done! Your trip is up to date.",
   "edit.finishedSaved":"Done! The updated trip is in “My trips”.",

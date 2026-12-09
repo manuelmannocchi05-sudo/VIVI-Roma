@@ -417,5 +417,9 @@ export default {
   "edit.start":"Edit",
   "edit.done":"Done",
   "edit.loadErr":"I can't open editing right now: check your connection and try again.",
-  "live.loadErr":"I can't open VIVI Live: check your connection and try again."
+  "live.loadErr":"I can't open VIVI Live: check your connection and try again.",
+  "voice.listen":"Listen","voice.listenAria":p=>"Listen to the audio guide: "+p.name,"voice.loadErrShort":"I can't open the audio guide: check your connection and try again.",
+  "voice.sheetTitle":"Audio guide","voice.sheetText":"A guide that tells you about the place while you look at it, in your device's voice.",
+  "voice.mode.quick":"Quick listen","voice.mode.full":"Full audio guide","voice.mode.cur":"Curiosities",
+  "voice.libCta":"Listen to Rome","voice.libCtaSub":"77 narrated audio guides, in Italian and English"
 };

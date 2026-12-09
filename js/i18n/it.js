@@ -360,5 +360,9 @@ export default {
   "edit.start":"Modifica",
   "edit.done":"Fine",
   "edit.loadErr":"Non riesco ad aprire la modifica: controlla la connessione e riprova.",
-  "live.loadErr":"Non riesco ad aprire VIVI Live: controlla la connessione e riprova."
+  "live.loadErr":"Non riesco ad aprire VIVI Live: controlla la connessione e riprova.",
+  "voice.listen":"Ascolta","voice.listenAria":p=>"Ascolta l'audioguida: "+p.name,"voice.loadErrShort":"Non riesco ad aprire l'audioguida: controlla la connessione e riprova.",
+  "voice.sheetTitle":"Audioguida","voice.sheetText":"Una guida che ti racconta il luogo mentre lo guardi, con la voce del tuo dispositivo.",
+  "voice.mode.quick":"Ascolto rapido","voice.mode.full":"Audioguida completa","voice.mode.cur":"Curiosità",
+  "voice.libCta":"Ascolta Roma","voice.libCtaSub":"77 audioguide narrative, in italiano e in inglese"
 };

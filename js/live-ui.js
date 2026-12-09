@@ -13,6 +13,8 @@ import {ACTIONS,propose,dayPart,dayProgress,tripProgress,remainingMins,nextIndex
   variant,closedHint,verified,isDone} from "./live.js";
 
 let C=null,root=null,open_=false,returnFocus=null,pos=null,introSeen=new Set(),summary=null,prop=null,lastKey="";
+/* VIVI Voice: all'arrivo a una nuova tappa VIVI propone l'audioguida (mai in automatico) */
+let arrival=null,hooks=null;const arrivalOff=new Set();
 const POS_TTL=10*60*1000;   /* la posizione letta vale 10 minuti, poi si richiede */
 const S=()=>C.state;
 const plan=()=>S().plan;
@@ -49,6 +51,7 @@ export function init(ctx){
     else if(summary){e.preventDefault();closeSummary();}
   });
   document.body.append(root);
+  import("./data/audio-meta.js").then(m=>{hooks=m.META;if(open_)render({});}).catch(()=>{});
   /* la scheda del luogo si apre sopra Live: mentre è aperta Live non riceve il focus */
   new MutationObserver(()=>{if(open_){root.inert=document.documentElement.classList.contains("sheet-open");const app=C.$("#app");if(app)app.inert=true;}})
     .observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
@@ -88,12 +91,14 @@ function render({focus=false}={}){
   const dp=dayProgress(x.m,x.di,x.visited),tp=tripProgress(x.m,x.visited);
   const key=x.di+"|"+x.cur;
   const changed=lastKey&&lastKey!==key;lastKey=key;
+  if(changed&&!isDone(x.visited,x.di,x.cur))arrival=x.p.id;
   const sc=root.querySelector(".lv-scroll"),y=sc?sc.scrollTop:0;
   root.replaceChildren(
     el("div",{class:"lv-scroll"},
       hero(x,dp),
       el("div",{class:"lv-body"},
         intro(x,dp),
+        arrivalCard(x),
         primary(x),
         nextCard(x),
         needs(x),
@@ -136,10 +141,24 @@ function intro(x,dp){
       el("p",{class:"lv-intro-m",text:t("live.introMeta",{n:d.stops,h:hrs(d.mins)})}),
       el("button",{type:"button",class:"btn btn-red btn-sm",onclick:()=>{introSeen.add("intro-"+x.di);render({});}},t("live.go"))));
 }
+function arrivalCard(x){
+  const {el}=C,p=x.p;
+  if(arrival!==p.id||arrivalOff.has(p.id))return null;
+  const hk=hooks&&hooks[p.id]?hooks[p.id][getLang()].hook:null;
+  const off=()=>{arrivalOff.add(p.id);render({});};
+  return el("section",{class:"lv-arrive","aria-label":t("live.arriveListen")},
+    el("span",{class:"lv-avatar","aria-hidden":"true",text:"V"}),
+    el("div",null,
+      el("p",{class:"lv-intro-t",text:t("live.arrive",{name:p.name})+(hk?" "+hk.replace(/^[^.!?]*[.!]\s*/,""):"")}),
+      el("div",{class:"lv-arrive-b"},
+        el("button",{type:"button",class:"btn btn-red btn-sm",onclick:()=>{arrivalOff.add(p.id);C.listen(p.id,"full");render({});}},C.icon("headphones"),t("live.arriveListen")),
+        el("button",{type:"button",class:"btn-link",onclick:off},t("live.arriveLater")))));
+}
 function primary(x){
   const {el}=C,p=x.p,done=isDone(x.visited,x.di,x.cur);
   return el("div",{class:"lv-primary"},
     el("a",{class:"lv-act",href:C.dirUrl(p),target:"_blank",rel:"noopener","aria-label":t("live.dirAria",{name:p.name})},ic("walk"),el("span",{text:t("live.dir")})),
+    el("button",{type:"button",class:"lv-act lv-listen",onclick:()=>C.listen(p.id,"full"),"aria-label":t("live.listenAria",{name:p.name})},C.icon("headphones"),el("span",{text:t("live.listen")})),
     el("button",{type:"button",class:"lv-act",onclick:()=>C.openStop(x.di,x.cur),"aria-label":t("live.storyAria",{name:p.name})},ic("book"),el("span",{text:t("live.story")})),
     el("button",{type:"button",class:"lv-act lv-visit"+(done?" on":""),"aria-pressed":String(done),onclick:()=>markVisited(x)},C.icon("check"),el("span",{text:t(done?"live.visited":"live.visit")})));
 }

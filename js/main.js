@@ -49,6 +49,7 @@ const ICON_PATHS={
   undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
   swap:'<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
   info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/>',
+  headphones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/>',
   chevL:'<path d="m15 6-6 6 6 6"/>',
   chevR:'<path d="m9 6 6 6-6 6"/>',
   /* quiz: persone, passeggino, monumento (tratto 1,5 come le altre) */
@@ -797,6 +798,7 @@ function renderStop(p,di,i){
       why.length?el("div",{class:"chips"},why.map(w=>el("span",{class:"chip",text:w}))):null,
       el("div",{class:"stop-actions"},
         el("a",{class:"btn btn-line btn-sm st-dir",href:dirUrl(p),target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind:"directions",place:p.id}),"aria-label":t("stop.directionsAria",{name:p.name})},icon("pin"),t("stop.directions")),
+        listenBtn(p),
         el("span",{class:"stop-more","aria-hidden":"true"},t("stop.openCard"),el("span",{class:"arrow",text:"→"})))),
     el("div",{class:"stop-print"},stopDetail(p)));
   const ph=PHOTOS[p.id];
@@ -894,9 +896,28 @@ function loadLive(){
   if(!liveP)liveP=import("./live-ui.js").then(m=>{m.init(liveCtx());liveMod=m;return m;},()=>{liveP=null;return null;});
   return liveP;
 }
+/* ---------- VIVI Voice (VIVI Roma 2.0, fase 3): audioguide con la sintesi vocale del dispositivo ----------
+   Moduli voice.js e voice-ui.js e testi delle audioguide, scaricati al primo «Ascolta». */
+let voiceMod=null,voiceP=null;
+function loadVoice(){
+  if(!voiceP)voiceP=import("./voice-ui.js").then(m=>{m.init({el,icon,toast,track,PHOTOS,placePhoto,reduceMotion,place:id=>PLACES.find(p=>p.id===id),places:()=>PLACES});voiceMod=m;return m;},()=>{voiceP=null;return null;});
+  return voiceP;
+}
+/* Su iPhone la sintesi vocale parte solo dentro un tocco dell'utente: una lettura vuota e muta, subito, «sblocca» la voce
+   per l'audioguida che parte appena il modulo è pronto. */
+function unlockSpeech(){
+  try{if("speechSynthesis" in window&&!speechSynthesis.speaking&&!speechSynthesis.pending){const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u);}}catch(e){}
+}
+function listen(id,mode="full",opts){
+  unlockSpeech();
+  loadVoice().then(m=>{if(!m){toast(t("voice.loadErrShort"));return;}m.open(id,mode,opts);});
+}
+function listenBtn(p,cls="btn btn-line btn-sm st-listen"){
+  return el("button",{type:"button",class:cls,onclick:e=>{e.stopPropagation();listen(p.id,"full");},"aria-label":t("voice.listenAria",{name:p.name})},icon("headphones"),el("span",{text:t("voice.listen")}));
+}
 function liveCtx(){
   return {state,$,$$,el,icon,toast,confirmDialog,track,interestLabel,dayTitle,reduceMotion,PHOTOS,placePhoto,lazyLoad,
-    isVisited,setVisited,setCurrent,showDay,openStop,applyEdit,dirUrl,navigate,appBack,shareCurrent:()=>shareContent(state.answers,state.plan,shareUrl(location.href,state.answers,state.plan)),
+    isVisited,setVisited,setCurrent,showDay,openStop,applyEdit,dirUrl,navigate,appBack,listen,shareCurrent:()=>shareContent(state.answers,state.plan,shareUrl(location.href,state.answers,state.plan)),
     editDay:di=>{navigate("itinerario");setTimeout(()=>{showDay(di);if(!state.editing)toggleEdit(di);},60);},
     here:()=>{try{if(state.meDot){const ll=state.meDot.getLatLng();return {lat:ll.lat,lng:ll.lng};}}catch(e){}return null;}};
 }
@@ -1103,6 +1124,7 @@ function sheetContent(di,i){
   const act=(cls,ic,txt,attrs)=>el(attrs.href?"a":"button",{class:"sh-act "+cls,...(attrs.href?{}:{type:"button"}),...attrs},el("span",{class:"sh-act-i"},icon(ic)),el("span",{class:"sh-act-t",text:txt}));
   const actions=el("div",{class:"sh-actions"+(site?" has-site":"")},
     act("sh-dir","route",t("stop.directions"),{href:dirUrl(p),target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind:"directions",place:p.id}),"aria-label":t("stop.directionsAria",{name:p.name})}),
+    act("sh-listen","headphones",t("voice.listen"),{onclick:()=>listen(p.id,"full"),"aria-label":t("voice.listenAria",{name:p.name})}),
     sheetVisitBtn(di,i),
     act("sh-onmap","pin",t("sheet.mapShort"),{onclick:()=>showOnMap(di,i),"aria-label":t("stop.onMapAria",{name:p.name})}),
     site?act("sh-site","globe",t("sheet.siteShort"),{href:site,target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind:"official",place:p.id}),"aria-label":t("sheet.siteAria",{name:p.name})}):null);
@@ -1113,6 +1135,9 @@ function sheetContent(di,i){
     el("div",{class:"sh-main"},
       actions,
       sheetFacts(p),
+      sec("sh-voice",t("voice.sheetTitle"),
+        el("p",{class:"sh-voice-t",text:t("voice.sheetText")}),
+        el("div",{class:"sh-voice-b"},["quick","full","cur"].map(m=>el("button",{type:"button",class:"btn btn-line btn-sm",onclick:()=>listen(p.id,m)},icon(m==="cur"?"sparkle":"headphones"),t("voice.mode."+m))))),
       sec("sh-story",t("sheet.story"),
         el("p",{class:"sh-desc",text:placeText(p.desc)}),
         storyBlock(p),
@@ -1269,6 +1294,7 @@ function renderMapSheet(){
     el("div",{class:"ms-actions"},
       el("a",{class:"btn btn-red ms-dir",href:dirUrl(p),target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind:"directions",place:p.id}),"aria-label":t("stop.directionsAria",{name:p.name})},icon("route"),el("span",{text:t("stop.directions")})),
       el("button",{type:"button",class:"ms-btn ms-visit","aria-pressed":String(vis),onclick:()=>setVisited(di,i,!vis)},icon("check"),el("span",{text:t("visit.done")})),
+      el("button",{type:"button",class:"ms-btn ms-listen",onclick:()=>listen(p.id,"full"),"aria-label":t("voice.listenAria",{name:p.name})},icon("headphones"),el("span",{text:t("voice.listen")})),
       el("button",{type:"button",class:"ms-btn ms-open",onclick:()=>openStop(di,i)},icon("info"),el("span",{text:t("map.fullCard")}))),
     big,
     essentials(p),
@@ -1915,6 +1941,7 @@ function applyLang(){
   $$(".cat-card").forEach(card=>{const img=$("img",card);if(img)img.alt=t("cat."+card.dataset.interest+".alt");});
   renderTrips();
   if(state.plan)rerenderResults();
+  if(voiceMod)voiceMod.onLang();
 }
 /* Ridisegna i risultati nella nuova lingua mantenendo giornata attiva, vista della mappa e tappa selezionata. */
 function rerenderResults(){
@@ -2428,6 +2455,7 @@ function initApp(){
   $("#resMapBtn").addEventListener("click",openMapView);
   $("#heroMap").addEventListener("click",openMapView);
   $("#startTrip").addEventListener("click",startTrip);
+  $("#voiceLib").addEventListener("click",()=>{unlockSpeech();loadVoice().then(m=>{if(m)m.openLibrary();else toast(t("voice.loadErrShort"));});});
   /* «Elenco»: dalla mappa all'itinerario (indietro se si è arrivati dall'itinerario; altrimenti nuova voce,
      anche se la schermata mostrata è già quella dell'itinerario) */
   $("#mapList").addEventListener("click",()=>{const st=histState();if(st&&st.from==="itinerario")history.back();else{pushState("itinerario",null);render("itinerario",histState());}});
