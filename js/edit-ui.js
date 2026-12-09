@@ -3,7 +3,9 @@
    qui ci sono i comandi sulle tappe, le finestre di scelta, «Annulla» e le animazioni.
    Ogni modifica è un'azione esplicita dell'utente: il viaggio viene ricostruito dal catalogo e salvato da solo.
    Le proposte per alleggerire una giornata si applicano solo dopo conferma. */
-import {t,num1,numHalf,placeText,areaText,paceLabel,placeGloss,getLang} from "./i18n.js";
+import {t,num1,numHalf,placeText,areaText,paceLabel,placeGloss,getLang,addTexts} from "./i18n.js";
+import {IT as TXT_IT,EN as TXT_EN} from "./i18n/companion.js";
+addTexts(TXT_IT,TXT_EN);   /* testi della modifica e di VIVI Live, scaricati con questo modulo */
 import {timeRange} from "./planner.js";
 import {makeModel,cloneModel,extraOf,sameModel,placeOf,stopMins,midMins,dayStats,dayWarnings,addStop,removeStop,replaceStop,moveStop,
   moveToDay,setMins,addBreak,removeBreak,setBreak,defaultBreakAt,recalcRest,alternatives,fixes,searchPlaces,

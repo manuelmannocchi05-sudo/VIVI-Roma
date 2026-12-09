@@ -5,7 +5,9 @@
    il programma di oggi e i riepiloghi di fine giornata e di fine viaggio.
    Una tappa diventa visitata solo quando l'utente lo dice: la posizione non segna nulla da sola.
    La posizione si chiede solo quando l'utente la vuole (una lettura, nessun tracciamento) e resta in memoria. */
-import {t,num1,numHalf,placeText,areaText,placeGloss,getLang,paceLabel} from "./i18n.js";
+import {t,num1,numHalf,placeText,areaText,placeGloss,getLang,paceLabel,addTexts} from "./i18n.js";
+import {IT as TXT_IT,EN as TXT_EN} from "./i18n/companion.js";
+addTexts(TXT_IT,TXT_EN);   /* testi della modifica e di VIVI Live, scaricati con questo modulo */
 import {makeModel,extraOf,placeOf} from "./editor.js";
 import {ACTIONS,propose,dayPart,dayProgress,tripProgress,remainingMins,nextIndex,distanceTo,dayIntro,daySummary,tripSummary,
   variant,closedHint,verified,isDone} from "./live.js";

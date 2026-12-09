@@ -6,8 +6,10 @@ import {makeModel,dayStats,extraOf} from "../js/editor.js";
 import {ACTIONS,VARIANTS,propose,variant,dayPart,dayProgress,tripProgress,remainingMins,nextIndex,distanceTo,dayIntro,daySummary,tripSummary,
   closedHint,verified,candidates,remapVisited} from "../js/live.js";
 import {cleanExtra} from "../js/trips.js";
-import IT from "../js/i18n/it.js";
-import EN from "../js/i18n/en.js";
+import IT0 from "../js/i18n/it.js";
+import EN0 from "../js/i18n/en.js";
+import {IT as CIT,EN as CEN} from "../js/i18n/companion.js";
+const IT={...IT0,...CIT},EN={...EN0,...CEN};
 
 const A={company:"couple",familiarity:"first",duration:"multi",days:"3",interests:["history","art"],mood:["iconic"],pace:"balanced",budget:"mid",walking:"medium",kids:null};
 const plan=buildItinerary(A);

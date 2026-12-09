@@ -41,9 +41,12 @@ export function setLang(l,storage){
 export function onLangChange(f){listeners.push(f);}
 export function locale(){return lang==="en"?"en-GB":"it-IT";}
 
+/* Testi aggiuntivi caricati a richiesta (VIVI Roma 2.0: modifica dell'itinerario e VIVI Live, js/i18n/companion.js) */
+const XIT={},XEN={};
+export function addTexts(it,en){Object.assign(XIT,it||{});Object.assign(XEN,en||{});}
 export function t(key,params){
-  let v=(lang==="en"?EN:IT)[key];
-  if(v===undefined)v=IT[key];
+  let v=lang==="en"?(EN[key]!==undefined?EN[key]:XEN[key]):undefined;
+  if(v===undefined)v=IT[key]!==undefined?IT[key]:XIT[key];
   if(v===undefined)return key;
   return typeof v==="function"?v(params||{}):v;
 }

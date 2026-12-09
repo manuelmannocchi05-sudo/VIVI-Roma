@@ -4,13 +4,20 @@ import assert from "node:assert/strict";
 import {STEPS,QUIZ,WALK_OPTS} from "../js/quiz-data.js";
 import {PLACES,buildItinerary,restoreItinerary} from "../js/planner.js";
 import {TEXT,GLOSS,AREA,FOOD_TIPS} from "../js/data/places-en.js";
-import {loadLang,IT,EN,t,setLang,getLang,detectLang,LANG_KEY,qText,optText,durationLabel} from "../js/i18n.js";
+import {loadLang,IT,EN,t,setLang,getLang,detectLang,LANG_KEY,qText,optText,durationLabel,addTexts} from "../js/i18n.js";
+import {IT as CIT,EN as CEN} from "../js/i18n/companion.js";
+addTexts(CIT,CEN);
 await loadLang("en");   /* l'inglese si carica a richiesta */
 import {shareText,shareUrl,decodeShare,tripTitle} from "../js/trips.js";
 
 const memory=()=>{const m=new Map();return {getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v))};};
 const FIELDS=["desc","chicca","consiglio","cost","hours","hoursNote","closed","bookingNote","when"];
 
+test("testi a richiesta (modifica e VIVI Live): stesse chiavi e stessi tipi in italiano e in inglese", ()=>{
+  assert.deepEqual(Object.keys(CIT).filter(k=>!(k in CEN)),[]);assert.deepEqual(Object.keys(CEN).filter(k=>!(k in CIT)),[]);
+  for(const k of Object.keys(CIT))assert.equal(typeof CIT[k],typeof CEN[k],k);
+  for(const k of Object.keys(CIT))assert.ok(!(k in IT),"chiave duplicata: "+k);
+});
 test("lingua: stesse chiavi e stessi tipi in italiano e in inglese", ()=>{
   const it=Object.keys(IT),en=Object.keys(EN).filter(k=>!/^(q|walk)\./.test(k));
   assert.deepEqual(it.filter(k=>!(k in EN)),[],"chiavi senza inglese");
@@ -57,7 +64,7 @@ test("lingua: note del motore e messaggi con parametri", ()=>{
       const s=t("note."+k,{total:77,used:9,planned:12,n:2});
       assert.ok(s&&!s.startsWith("note.")&&!/undefined|NaN/.test(s),l+" note."+k);
     }
-    for(const k of Object.keys(IT)){
+    for(const k of [...Object.keys(IT),...Object.keys(CIT)]){
       const v=t(k,{n:2,total:7,title:"X",label:"X",name:"X",area:"X",time:"X",km:"1",min:"1",max:"2",days:2,stops:3,date:"1",dist:"X",food:"X",url:"X",author:"X",license:"X",ints:["A","B"],list:"A · B",first:"X",last:"Y",areas:"Z",dur:"X",themes:"X",span:"X",who:"X",moods:"X",id:"x",stops:3,used:1,planned:2,max:30,h:"1",limit:"2",visit:"3",pace:"X",kind:"X",from:"1",to:"2",breaks:4,done:1,total:3,a:"1",b:"2",d:"1 km",what:"X",days:"X",need:60,old:"X",first:"X",areas:"X",when:"X",mins:30,date:"1/1/2026",m:100});
       assert.ok(typeof v==="string"&&!/undefined|NaN|\[object/.test(v),l+" "+k+": "+v);
     }
