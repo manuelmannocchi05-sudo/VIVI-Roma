@@ -72,7 +72,7 @@ function offRow(){
   if(o.st==="all")return el("div",{class:"vp-off is-ok"},el("span",{class:"vp-off-t"},ic("check"),t("voice.offReady",{mb:mbTxt(o.bytes)})),
     isSingle(cur.id,cur.lang)?el("button",{type:"button",class:"vp-off-b",onclick:delOffline},t("off.dayDelete")):null);
   return el("div",{class:"vp-off"},el("span",{class:"vp-off-t",text:t("voice.offHint")}),
-    el("button",{type:"button",class:"vp-off-b is-get",onclick:getOffline,disabled:!!dl},ic("down"),t(o.st==="partial"?"voice.offResume":"voice.offGet",{mb:mbTxt(o.st==="partial"?o.miss:o.bytes)})));
+    el("button",{type:"button",class:"vp-off-b is-get",onclick:getOffline,disabled:!!dl},ic("dl"),t(o.st==="partial"?"voice.offResume":"voice.offGet",{mb:mbTxt(o.st==="partial"?o.miss:o.bytes)})));
 }
 function paintOff(){const r=ui&&!ui.hidden&&ui.querySelector(".vp-off");const n=offRow();if(r&&n)r.replaceWith(n);}
 const mbTxt=b=>{const v=Math.max(0.1,b/1048576);return v.toLocaleString(getLang()==="en"?"en-GB":"it-IT",{maximumFractionDigits:1})+" MB";};
@@ -253,7 +253,8 @@ const IC={
   back:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.2h3.2"/><text x="12" y="15.3" text-anchor="middle" font-size="7.2" font-weight="700" fill="currentColor" stroke="none" font-family="inherit">15</text>',
   fwd:'<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v3.2h-3.2"/><text x="12" y="15.3" text-anchor="middle" font-size="7.2" font-weight="700" fill="currentColor" stroke="none" font-family="inherit">15</text>',
   x:'<path d="M6 6l12 12M18 6 6 18"/>',
-  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>'
+  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  dl:'<path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/>'
 };
 function ic(n){const s=C.el("span",{class:"ico","aria-hidden":"true"});s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+IC[n]+'</svg>';return s;}
 const minTxt=m=>m<1?t("voice.lessMin"):t("voice.aboutMin",{n:Math.max(1,Math.round(m))});

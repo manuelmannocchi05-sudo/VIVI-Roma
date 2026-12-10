@@ -3788,3 +3788,5 @@ html.quiz-open .vmini{display:none}
 .off-dok{color:var(--petrol);font-weight:700}
 .off-dbtn{min-height:40px;padding:0 14px;border:1px solid var(--petrol);border-radius:99px;background:transparent;color:var(--petrol);font-weight:600;cursor:pointer}
 .off-dbtn:disabled{opacity:.5}
+.vp-rates .vp-rate{flex:1 1 0;min-width:0;padding:0 4px}
+.vp-off{padding:8px 8px 8px 14px}

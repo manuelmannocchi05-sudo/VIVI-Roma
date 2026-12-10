@@ -107,7 +107,8 @@ async function dayDelete(i){
 }
 async function paintDays(){
   const box=C.card()&&C.card().querySelector(".off-days");if(!box)return;
-  const {el}=C,rows=await dayRows();
+  const {el}=C;let rows;
+  try{rows=await dayRows();}catch(e){box.remove();return;}   /* elenco dei file non disponibile (offline senza download) */
   const list=el("ul",{class:"off-dlist"},rows.filter(r=>r.files.length).map(r=>{
     const busyHere=dayBusy&&dayBusy.i===r.i;
     const all=r.st.state==="all";

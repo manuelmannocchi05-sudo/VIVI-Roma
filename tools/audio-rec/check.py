@@ -42,8 +42,8 @@ def analyse(x):
     inner = max([r for r in runs[1:]] or [0]) * 0.03
     voiced = x[np.abs(x) > 0.01]
     rms = 20 * np.log10(np.sqrt(np.mean(voiced ** 2)) + 1e-9) if len(voiced) else -99
-    return {"rms": round(rms, 1), "peak": round(20 * np.log10(np.max(np.abs(x)) + 1e-9), 1),
-            "clip": int(np.sum(np.abs(x) >= 0.999)), "lead": round(lead, 2), "tail": round(tail, 2), "maxgap": round(inner, 2)}
+    return {"rms": round(float(rms), 1), "peak": round(float(20 * np.log10(np.max(np.abs(x)) + 1e-9)), 1),
+            "clip": int(np.sum(np.abs(x) >= 0.999)), "lead": round(float(lead), 2), "tail": round(float(tail), 2), "maxgap": round(float(inner), 2)}
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
