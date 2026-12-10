@@ -25,6 +25,12 @@ def resample(x, sr):
     n = int(round(len(x) * SR_OUT / sr))
     return np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
 
+def limit(y, ceil):
+    """limitatore morbido: i rari picchi oltre l'80% del massimo vengono arrotondati sotto «ceil», il resto non cambia"""
+    k = 0.8 * ceil; a = np.abs(y); over = a > k
+    y = y.copy(); y[over] = np.sign(y[over]) * (k + (ceil - k) * np.tanh((a[over] - k) / (ceil - k)))
+    return y
+
 def trim(x, thr=0.004):
     """toglie il silenzio iniziale/finale della frase, così le pause sono quelle decise qui"""
     idx = np.where(np.abs(x) > thr)[0]
@@ -81,8 +87,9 @@ for it in items:
     voiced = y[np.abs(y) > 0.01]
     rms = float(np.sqrt(np.mean(voiced ** 2))) if len(voiced) else 1e-3
     peak = float(np.max(np.abs(y))) or 1
-    g = min(10 ** (CFG["target_rms_dbfs"] / 20) / rms, 10 ** (CFG["peak_dbfs"] / 20) / peak)
-    y = np.clip(y * g * 32767, -32767, 32767).astype(np.int16)
+    g = 10 ** (CFG["target_rms_dbfs"] / 20) / rms
+    y = limit(y * g, 10 ** (CFG["peak_dbfs"] / 20))
+    y = np.clip(y * 32767, -32767, 32767).astype(np.int16)
     with wave.open(base + ".wav", "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR_OUT); w.writeframes(y.tobytes())
     dur = len(y) / SR_OUT; tot += dur
