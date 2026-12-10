@@ -101,7 +101,7 @@ export function createPlayer({synth=typeof window!=="undefined"?window.speechSyn
       if(!track)return;
       const c=chapterOf(track,idx),cur=track.chapters[c];
       /* «indietro» a metà capitolo torna all'inizio del capitolo, come nei lettori musicali */
-      const target=delta<0&&idx>cur.start+1?c:Math.max(0,Math.min(track.chapters.length-1,c+delta));
+      const target=delta<0&&idx>cur.start?c:Math.max(0,Math.min(track.chapters.length-1,c+delta));
       api.seek(track.chapters[target].start);
     },
     setRate(r){rate=r;if(playing)restart(idx);else emit();},

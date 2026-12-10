@@ -1,0 +1,126 @@
+{
+"pamphilj": {
+"src": [
+"https://www.turismoroma.it/it/luoghi/villa-doria-pamphilj"
+],
+"it": {
+"hook": "Siamo a Villa Doria Pamphilj. Ti racconto come è nato il parco pubblico più grande di Roma?",
+"quick": "Sei a Villa Doria Pamphilj, il più grande parco pubblico di Roma. Fu creata nel Seicento da Camillo Pamphilj, nipote di papa Innocenzo X, con il Casino del Bel Respiro, giardini all'italiana, fontane e pinete. Nell'Ottocento passò ai Doria Pamphilj. Acquistata dallo Stato e dal Comune tra gli anni Sessanta e Settanta del Novecento, oggi è aperta a tutti, mentre il Casino è usato dal governo italiano per ricevimenti di rappresentanza. I romani la amano per correre, passeggiare e fare picnic.",
+"cur": "Lungo il confine del parco, vicino a Porta San Pancrazio, c'è l'Arco dei Quattro Venti. Fu costruito nell'Ottocento nel punto dove sorgeva una villa distrutta durante i combattimenti del 1849, quando i difensori della Repubblica Romana, con Garibaldi, si scontrarono qui con le truppe francesi. Molti dei luoghi del parco furono teatro di quella battaglia. Oggi, tra pini e prati, è difficile immaginarlo.",
+"full": {
+"intro": "Respira profondamente. Davanti a te si aprono prati enormi, pini altissimi, viali che sembrano non finire mai. Qui la città sembra lontanissima, anche se sei a pochi minuti da Trastevere. Villa Doria Pamphilj è il grande giardino dei romani.",
+"history": "La villa nacque nel Seicento per volere di Camillo Pamphilj, nipote di papa Innocenzo X. Era una residenza di campagna fuori dalle mura, lungo l'antica via Aurelia. Camillo fece costruire il Casino del Bel Respiro, un elegante palazzetto decorato con statue e rilievi antichi, circondato da giardini all'italiana. Nei secoli la proprietà passò ai Doria Pamphilj, che la ampliarono. Nel 1849 la zona fu teatro dei combattimenti tra i difensori della Repubblica Romana e le truppe francesi. Nel Novecento lo Stato e il Comune acquistarono la villa, che divenne un grande parco pubblico.",
+"details": "Il Casino del Bel Respiro è circondato da un giardino all'italiana con siepi geometriche. Oggi è usato dal governo italiano per incontri e ricevimenti di rappresentanza, e non è aperto al pubblico. Nel resto del parco trovi laghetti, fontane, pinete, prati e il Giardino del Teatro, con una grande esedra decorata. Ci sono anche percorsi per correre e andare in bicicletta.",
+"look": "Guarda i pini marittimi, con le chiome a ombrello che disegnano il cielo. Osserva il Casino del Bel Respiro, bianco e decorato, con il giardino geometrico davanti. Vicino ai laghetti, cerca le tartarughe e gli uccelli acquatici.",
+"tips": "Il momento migliore è al mattino o nel tardo pomeriggio. Il parco è molto grande: scegli un'area e non provare a vederlo tutto. È perfetto per un picnic, soprattutto nel Giardino del Teatro e nei viali di pini. Porta acqua e scarpe comode.",
+"end": "Prima di andare, siediti sotto un pino e ascolta. Il vento tra i rami, le voci lontane, i passi sulla ghiaia. È uno dei suoni più tranquilli di Roma."
+}
+},
+"en": {
+"hook": "We're in Villa Doria Pamphilj. Shall I tell you how Rome's largest public park came to be?",
+"quick": "You're in Villa Doria Pamphilj, Rome's largest public park. It was created in the seventeenth century by Camillo Pamphilj, nephew of Pope Innocent X, with the Casino del Bel Respiro, formal Italian gardens, fountains and pine woods. In the nineteenth century it passed to the Doria Pamphilj. Bought by the state and the city in the 1960s and 70s, it's now open to everyone, while the Casino is used by the Italian government for official receptions. Romans love it for running, walking and picnics.",
+"cur": "Along the edge of the park, near Porta San Pancrazio, stands the Arch of the Four Winds. It was built in the nineteenth century where a villa had stood before being destroyed in the fighting of 1849, when the defenders of the Roman Republic, with Garibaldi, clashed here with French troops. Many parts of the park were battlefields then. Today, among the pines and lawns, it's hard to imagine.",
+"full": {
+"intro": "Take a deep breath. In front of you open huge lawns, towering pines, avenues that seem to go on forever. Here the city feels very far away, even though you're only minutes from Trastevere. Villa Doria Pamphilj is the great garden of the Romans.",
+"history": "The villa was created in the seventeenth century by Camillo Pamphilj, nephew of Pope Innocent X. It was a country residence outside the walls, along the ancient Via Aurelia. Camillo built the Casino del Bel Respiro, an elegant small palace decorated with ancient statues and reliefs, surrounded by formal gardens. Over the centuries the estate passed to the Doria Pamphilj, who enlarged it. In 1849 the area was the scene of fighting between the defenders of the Roman Republic and French troops. In the twentieth century the state and the city bought the villa, which became a great public park.",
+"details": "The Casino del Bel Respiro is surrounded by a formal Italian garden with geometric hedges. Today it's used by the Italian government for meetings and official receptions, and isn't open to the public. Elsewhere in the park you'll find ponds, fountains, pine woods, lawns and the Garden of the Theatre, with a large decorated exedra. There are also routes for running and cycling.",
+"look": "Look at the umbrella pines, their wide crowns drawn against the sky. Notice the Casino del Bel Respiro, white and decorated, with its geometric garden in front. Near the ponds, look out for turtles and water birds.",
+"tips": "The best time is the morning or late afternoon. The park is very large: pick one area and don't try to see it all. It's perfect for a picnic, especially in the Garden of the Theatre and along the pine avenues. Bring water and comfortable shoes.",
+"end": "Before you leave, sit under a pine and listen. Wind in the branches, distant voices, footsteps on gravel. It's one of the most peaceful sounds in Rome."
+}
+}
+},
+"caffarella": {
+"src": [
+"https://www.turismoroma.it/it/luoghi/parco-della-caffarella"
+],
+"it": {
+"hook": "Siamo nella Valle della Caffarella. Ti racconto la leggenda della ninfa che consigliava un re?",
+"quick": "Sei nel Parco della Caffarella, una valle verde dentro la città, parte del grande Parco dell'Appia Antica. È attraversata dal piccolo fiume Almone, e tra prati, pecore al pascolo e torri medievali conserva resti romani. Prende il nome dalla famiglia Caffarelli, che ne fu proprietaria nel Cinquecento. Qui restano il Ninfeo di Egeria e un tempio romano trasformato nella chiesa di Sant'Urbano, testimoni della grande tenuta che nel II secolo apparteneva al ricco Erode Attico.",
+"cur": "Cerca il Ninfeo di Egeria, una grotta artificiale di epoca romana con una fonte d'acqua. È legato a una leggenda delle origini di Roma: la ninfa Egeria sarebbe stata la consigliera e la compagna del re Numa Pompilio, che la incontrava di notte presso una sorgente per ricevere consigli su leggi e riti. Gli studiosi ritengono che questo ninfeo non sia il luogo originale della leggenda, ma il nome è rimasto.",
+"full": {
+"intro": "Guarda intorno a te: prati, alberi, un piccolo fiume, pecore che pascolano, una torre medievale in lontananza. Sembra di essere in campagna, e invece sei ancora a Roma. La Caffarella è uno degli ultimi pezzi di campagna romana sopravvissuti dentro la città.",
+"history": "Nel II secolo dopo Cristo questa valle faceva parte di una grande tenuta appartenuta a Erode Attico, un ricchissimo intellettuale greco, amico degli imperatori, e a sua moglie Annia Regilla. Dopo la morte della moglie, Erode trasformò la proprietà in un luogo dedicato alla sua memoria, con templi e monumenti. Nel Medioevo la valle fu coltivata e punteggiata di torri e casali. Nel Cinquecento divenne proprietà della famiglia Caffarelli, da cui prende il nome. Oggi è un'area protetta, parte del Parco dell'Appia Antica.",
+"details": "Nella valle trovi il Ninfeo di Egeria, una grotta artificiale con una fonte, e la chiesa di Sant'Urbano, che in origine era un tempio romano di epoca imperiale, poi trasformato in chiesa nel Medioevo. Più lontano ci sono il sepolcro attribuito ad Annia Regilla, in mattoni rossi, e la Torre Valca, una torre medievale vicino al fiume. Il fiume Almone era considerato sacro dagli antichi Romani.",
+"look": "Osserva il paesaggio nel suo insieme: i colori dei prati, le pecore, le rovine sparse. Avvicinati al Ninfeo di Egeria e guarda la grotta, con la sua nicchia e l'acqua. Se arrivi fino al sepolcro di Annia Regilla, osserva le decorazioni in mattoni, rosse e gialle.",
+"tips": "Il momento migliore è al mattino. Il parco si collega a piedi con la via Appia antica: scarpe comode obbligatorie, perché i sentieri possono essere fangosi dopo la pioggia. Porta acqua: i punti di ristoro sono pochi.",
+"end": "Prima di andare, fermati un momento in mezzo alla valle e ascolta. Il silenzio della Caffarella è lo stesso che sentivano gli antichi Romani, a pochi chilometri dal Foro."
+}
+},
+"en": {
+"hook": "We're in the Caffarella valley. Shall I tell you the legend of the nymph who advised a king?",
+"quick": "You're in the Caffarella Park, a green valley inside the city and part of the great Appian Way Park. The little river Almo runs through it, and among meadows, grazing sheep and medieval towers it preserves Roman remains. It takes its name from the Caffarelli family, who owned it in the sixteenth century. Here survive the Nymphaeum of Egeria and a Roman temple turned into the church of Sant'Urbano, traces of the vast estate that belonged in the second century to the wealthy Herodes Atticus.",
+"cur": "Look for the Nymphaeum of Egeria, an artificial Roman grotto with a spring. It's linked to a legend from Rome's beginnings: the nymph Egeria was said to be the adviser and companion of King Numa Pompilius, who met her at night by a spring to receive advice on laws and rituals. Scholars think this nymphaeum isn't the original setting of the legend, but the name has stuck.",
+"full": {
+"intro": "Look around you: meadows, trees, a small river, sheep grazing, a medieval tower in the distance. It feels like the countryside, yet you're still in Rome. The Caffarella is one of the last pieces of Roman countryside to survive inside the city.",
+"history": "In the second century AD this valley was part of a huge estate belonging to Herodes Atticus, an extremely wealthy Greek scholar and friend of emperors, and to his wife Annia Regilla. After his wife's death, Herodes turned the estate into a place dedicated to her memory, with temples and monuments. In the Middle Ages the valley was farmed and dotted with towers and farmhouses. In the sixteenth century it became the property of the Caffarelli family, who gave it its name. Today it's a protected area, part of the Appian Way Park.",
+"details": "In the valley you'll find the Nymphaeum of Egeria, an artificial grotto with a spring, and the church of Sant'Urbano, originally a Roman temple of the imperial age, turned into a church in the Middle Ages. Further on are the tomb attributed to Annia Regilla, in red brick, and the Torre Valca, a medieval tower near the river. The ancient Romans considered the river Almo sacred.",
+"look": "Take in the landscape as a whole: the colours of the meadows, the sheep, the scattered ruins. Go up to the Nymphaeum of Egeria and look at the grotto, with its niche and water. If you reach the tomb of Annia Regilla, notice the red and yellow brick decoration.",
+"tips": "Morning is the best time. The park connects on foot with the ancient Appian Way: comfortable shoes are a must, as paths can be muddy after rain. Bring water: there are few places to stop for refreshments.",
+"end": "Before you leave, stop for a moment in the middle of the valley and listen. The silence of the Caffarella is the same one the ancient Romans heard, just a few kilometres from the Forum."
+}
+}
+},
+"celimontana": {
+"src": [
+"https://www.turismoroma.it/it/luoghi/villa-celimontana"
+],
+"it": {
+"hook": "Siamo a Villa Celimontana. Ti racconto la leggenda dell'obelisco e della mano rimasta sotto?",
+"quick": "Sei a Villa Celimontana, un parco tranquillo sul colle Celio, a pochi minuti dal Colosseo. Nacque alla fine del Cinquecento come Villa Mattei, per volere del nobile Ciriaco Mattei, che vi raccolse statue antiche e fece erigere un obelisco egizio. Dagli anni Venti del Novecento è un parco pubblico: un'oasi verde con viali ombreggiati, poco frequentata dai turisti. D'estate ospita un festival jazz. È il posto perfetto per una pausa dopo il Colosseo e San Clemente.",
+"cur": "Guarda l'obelisco egizio nel parco. Una leggenda racconta che, quando fu spostato nella sua posizione attuale, un operaio rimase con la mano schiacciata sotto la base, e che la mano sia ancora lì. È un racconto popolare, impossibile da verificare. Di certo l'obelisco ha una lunga storia: proveniva da un tempio egizio dedicato a Iside a Roma e fu donato a Ciriaco Mattei alla fine del Cinquecento.",
+"full": {
+"intro": "Entra dal cancello e lascia alle spalle il traffico. Qui ci sono alberi alti, viali ombreggiati, panchine, famiglie che passeggiano. A pochi minuti dal Colosseo, Villa Celimontana è una pausa di silenzio che pochi turisti conoscono.",
+"history": "Il Celio è uno dei sette colli di Roma. Nell'antichità ospitava case aristocratiche, edifici pubblici e templi. Alla fine del Cinquecento il nobile Ciriaco Mattei acquistò qui un terreno e creò una villa con giardini, fontane e una collezione di statue antiche. Il Senato romano gli donò un piccolo obelisco egizio, che fece erigere nel giardino. Nei secoli la villa cambiò proprietari, e molte statue furono vendute. Negli anni Venti del Novecento il Comune di Roma acquistò la villa e la aprì al pubblico come parco.",
+"details": "Nel parco c'è l'obelisco egizio, ricomposto con parti di epoche diverse. Il palazzetto della villa oggi ospita la sede della Società Geografica Italiana. Tra i viali trovi fontane, resti di statue e scorci sul colle. Appena fuori dal parco ci sono due chiese molto antiche: Santo Stefano Rotondo, a pianta circolare, e Santa Maria in Domnica, con una fontana a forma di barca davanti, chiamata la Navicella.",
+"look": "Osserva l'obelisco e prova a distinguere le diverse parti di pietra. Poi guarda gli alberi: pini, lecci, palme. Uscendo, cerca la fontana della Navicella, davanti a Santa Maria in Domnica: è la copia di un'antica barca di marmo.",
+"tips": "Puoi visitarla in qualsiasi momento della giornata. È perfetta per una sosta dopo il Colosseo e San Clemente. D'estate verifica il programma del festival jazz. Porta qualcosa da mangiare: le panchine all'ombra sono ideali per una pausa.",
+"end": "Prima di andare, siediti un momento su una panchina. A pochi passi c'è il monumento più visitato d'Italia, eppure qui senti solo il canto degli uccelli. Roma sa ancora regalare questi piccoli segreti."
+}
+},
+"en": {
+"hook": "We're at Villa Celimontana. Shall I tell you the legend of the obelisk and the hand trapped beneath it?",
+"quick": "You're at Villa Celimontana, a peaceful park on the Caelian hill, a few minutes from the Colosseum. It began in the late sixteenth century as Villa Mattei, created by the nobleman Ciriaco Mattei, who gathered ancient statues here and set up an Egyptian obelisk. Since the 1920s it has been a public park: a green oasis with shady avenues, little visited by tourists. In summer it hosts a jazz festival. It's the perfect spot for a break after the Colosseum and San Clemente.",
+"cur": "Look at the Egyptian obelisk in the park. A legend says that when it was moved to its present position, a workman's hand was crushed under the base, and that the hand is still there. It's a popular tale that can't be verified. What's certain is that the obelisk has a long history: it came from a temple of Isis in Rome and was given to Ciriaco Mattei at the end of the sixteenth century.",
+"full": {
+"intro": "Step through the gate and leave the traffic behind. Here there are tall trees, shady avenues, benches, families out for a stroll. A few minutes from the Colosseum, Villa Celimontana is a pocket of silence that few tourists know.",
+"history": "The Caelian is one of Rome's seven hills. In ancient times it held aristocratic houses, public buildings and temples. At the end of the sixteenth century the nobleman Ciriaco Mattei bought land here and created a villa with gardens, fountains and a collection of ancient statues. The Roman Senate gave him a small Egyptian obelisk, which he set up in the garden. Over the centuries the villa changed hands, and many statues were sold. In the 1920s the City of Rome bought the villa and opened it to the public as a park.",
+"details": "In the park stands the Egyptian obelisk, reassembled from pieces of different periods. The villa's small palace now houses the Italian Geographical Society. Along the avenues you'll find fountains, remains of statues and views over the hill. Just outside the park are two very old churches: Santo Stefano Rotondo, with its circular plan, and Santa Maria in Domnica, with a boat-shaped fountain in front called the Navicella, the little ship.",
+"look": "Look at the obelisk and try to tell apart its different pieces of stone. Then look at the trees: pines, holm oaks, palms. On your way out, find the Navicella fountain in front of Santa Maria in Domnica: it's a copy of an ancient marble boat.",
+"tips": "You can visit at any time of day. It's perfect for a break after the Colosseum and San Clemente. In summer, check the jazz festival programme. Bring something to eat: the shady benches are ideal for a pause.",
+"end": "Before you leave, sit on a bench for a moment. A few steps away is the most visited monument in Italy, yet here you hear only birdsong. Rome still knows how to offer these little secrets."
+}
+}
+},
+"orto": {
+"src": [
+"https://www.turismoroma.it/it/luoghi/orto-botanico"
+],
+"it": {
+"hook": "Siamo all'Orto Botanico. Ti racconto chi passeggiava in questi giardini prima che diventassero un orto botanico?",
+"quick": "Sei all'Orto Botanico di Roma, dodici ettari di giardini sulle pendici del Gianicolo. Un tempo qui c'era il parco di Palazzo Corsini, la residenza nobiliare che si trova ai piedi del giardino. Dal 1883 è l'Orto Botanico dell'Università Sapienza di Roma. Tra serre storiche, un bambuseto, un giardino giapponese e collezioni di piante medicinali, il percorso sale fino a scorci sulla città. La scalinata delle undici fontane è un elemento settecentesco del giardino Corsini.",
+"cur": "Cerca la scalinata delle undici fontane: una lunga scala con piccoli zampilli d'acqua che scendono di gradino in gradino, fiancheggiata da alberi. Fu realizzata nel Settecento, quando questo era il giardino di Palazzo Corsini. Ascolta il rumore dell'acqua: è uno degli angoli più tranquilli di Roma. Nel Seicento, nel palazzo che c'era qui prima, aveva vissuto la regina Cristina di Svezia.",
+"full": {
+"intro": "Entra e rallenta. Intorno a te ci sono alberi altissimi, piante da tutto il mondo, il profumo della terra umida e dei fiori. Il rumore della città scompare. L'Orto Botanico è un luogo per camminare piano e guardare da vicino.",
+"history": "Prima di diventare un orto botanico, questo era il giardino di una residenza nobiliare. Nel Seicento, nel palazzo ai piedi del colle, visse la regina Cristina di Svezia, che a Roma riuniva artisti e studiosi. Nel Settecento la famiglia Corsini acquistò il palazzo e lo rinnovò, insieme al giardino che saliva verso il Gianicolo. Nel 1883 il giardino fu destinato all'Università di Roma e divenne l'Orto Botanico. Da allora è un luogo di studio e di conservazione delle piante, aperto anche al pubblico.",
+"details": "Il percorso attraversa ambienti molto diversi. Ci sono serre storiche con piante tropicali e succulente, un bosco di bambù, un giardino giapponese con un laghetto e un giardino di piante aromatiche e medicinali. Ci sono anche alberi monumentali, alcuni molto antichi. Salendo, il giardino offre scorci sulla città tra le fronde.",
+"look": "Fermati davanti al giardino giapponese e osserva come ogni elemento, acqua, pietre e piante, è disposto con cura. Poi guarda gli alberi più grandi e prova ad abbracciarne il tronco con lo sguardo. Nel giardino delle piante aromatiche, avvicinati e annusa. Ogni pianta ha un cartellino con il suo nome: è un piccolo viaggio intorno al mondo.",
+"tips": "Il momento migliore è al mattino. Verifica orari e biglietto prima di andare. Abbinalo a Villa Farnesina e a Trastevere, che sono vicinissimi. Il percorso è in salita in alcuni tratti: porta scarpe comode.",
+"end": "Prima di uscire, torna alla scalinata delle undici fontane e ascolta l'acqua. In una città fatta di pietra, questo giardino ricorda che anche Roma ha bisogno di respirare."
+}
+},
+"en": {
+"hook": "We're at the Botanical Garden. Shall I tell you who strolled in these gardens before they became a botanical garden?",
+"quick": "You're at Rome's Botanical Garden, twelve hectares of gardens on the slopes of the Janiculum. This was once the park of Palazzo Corsini, the noble residence at the foot of the garden. Since 1883 it has been the Botanical Garden of Sapienza University of Rome. Among historic greenhouses, a bamboo grove, a Japanese garden and collections of medicinal plants, the path climbs to glimpses of the city. The staircase of eleven fountains is an eighteenth-century feature of the Corsini garden.",
+"cur": "Look for the staircase of eleven fountains: a long flight of steps with small jets of water spilling from step to step, lined with trees. It was built in the eighteenth century, when this was the garden of Palazzo Corsini. Listen to the water: it's one of the most peaceful corners of Rome. In the seventeenth century, Queen Christina of Sweden lived in the palace that stood here before.",
+"full": {
+"intro": "Step inside and slow down. Around you are towering trees, plants from all over the world, the scent of damp earth and flowers. The noise of the city fades away. The Botanical Garden is a place to walk slowly and look closely.",
+"history": "Before it became a botanical garden, this was the garden of a noble residence. In the seventeenth century, Queen Christina of Sweden lived in the palace at the foot of the hill, gathering artists and scholars around her in Rome. In the eighteenth century the Corsini family bought the palace and renovated it, together with the garden climbing towards the Janiculum. In 1883 the garden was given to the University of Rome and became the Botanical Garden. Since then it has been a place for studying and conserving plants, also open to the public.",
+"details": "The route passes through very different settings. There are historic greenhouses with tropical plants and succulents, a bamboo forest, a Japanese garden with a pond, and a garden of aromatic and medicinal plants. There are monumental trees too, some very old. As you climb, the garden offers glimpses of the city through the leaves.",
+"look": "Stop in front of the Japanese garden and notice how each element, water, stones and plants, is carefully placed. Then look at the biggest trees and try to take in their trunks. In the aromatic garden, lean in and smell.",
+"tips": "Morning is the best time. Check opening times and tickets before you go. Combine it with Villa Farnesina and Trastevere, which are very close. The path climbs in places, so wear comfortable shoes.",
+"end": "Before you leave, go back to the staircase of eleven fountains and listen to the water. In a city made of stone, this garden reminds you that Rome needs to breathe too."
+}
+}
+}
+}

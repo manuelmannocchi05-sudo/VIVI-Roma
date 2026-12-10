@@ -1,0 +1,120 @@
+{
+"popolo": {
+"src": [
+"https://www.turismoroma.it/it/luoghi/piazza-del-popolo"
+],
+"it": {
+"hook": "Siamo in Piazza del Popolo. Ti racconto perché le due chiese gemelle non sono davvero gemelle?",
+"quick": "Sei in Piazza del Popolo. Per secoli chi arrivava a Roma da nord entrava da qui, attraverso la Porta del Popolo, sulla via Flaminia. All'inizio dell'Ottocento l'architetto Giuseppe Valadier ridisegnò la piazza, con le due grandi esedre ai lati, e la collegò al Pincio. Al centro c'è l'obelisco Flaminio, portato dall'Egitto a Roma da Augusto e trasferito qui nel 1589. Dal lato opposto alla porta partono le tre strade del Tridente, tra due chiese che sembrano gemelle.",
+"cur": "Guarda bene le due chiese all'imbocco di via del Corso: sembrano identiche, ma non lo sono. Santa Maria dei Miracoli ha una cupola rotonda, mentre Santa Maria in Montesanto ha una cupola ovale. Anche lo spazio a disposizione era diverso. Gli architetti del Seicento usarono queste differenze per creare un'illusione: viste dalla piazza, le due chiese appaiono simmetriche. È uno dei tanti giochi di prospettiva della Roma barocca.",
+"full": {
+"intro": "Fermati al centro, vicino all'obelisco. Intorno a te la piazza si apre ampia e luminosa, con fontane, statue e, sullo sfondo, il verde del Pincio. Da questa piazza, per secoli, si entrava a Roma.",
+"history": "La Porta del Popolo si apre nelle antiche mura e segna l'inizio della via Flaminia, la strada che portava verso nord. Per secoli pellegrini, viaggiatori e ambasciatori entravano in città da qui. Nel Seicento il lato interno della porta fu decorato da Gian Lorenzo Bernini per l'arrivo della regina Cristina di Svezia, che si era convertita al cattolicesimo. All'inizio dell'Ottocento la piazza fu completamente ridisegnata da Giuseppe Valadier, che le diede la forma ovale con due grandi esedre e la collegò con rampe e terrazze al Pincio. Fu uno dei grandi progetti urbanistici della Roma moderna.",
+"details": "Al centro c'è l'obelisco Flaminio, uno dei più antichi di Roma. Fu portato dall'Egitto per volere dell'imperatore Augusto e collocato nel Circo Massimo. Nel 1589 papa Sisto V lo fece spostare qui. Intorno all'obelisco ci sono fontane con leoni in stile egizio. Ai lati della piazza, le fontane delle esedre rappresentano Nettuno e la dea Roma. Accanto alla porta c'è la basilica di Santa Maria del Popolo, che custodisce opere di Caravaggio e Raffaello.",
+"look": "Guarda il lato della piazza opposto alla porta: tre strade partono a ventaglio, via di Ripetta, via del Corso e via del Babuino. È il cosiddetto Tridente. Tra le strade, le due chiese che sembrano gemelle. Poi alza lo sguardo verso il Pincio: la terrazza che vedi in alto fa parte dello stesso progetto di Valadier.",
+"tips": "La piazza è bella al mattino, quando è più tranquilla, o al tramonto, magari salendo al Pincio per vederla dall'alto. Puoi abbinarla a una passeggiata lungo via del Corso o nel parco di Villa Borghese.",
+"end": "Prima di andare, guarda la porta da cui arrivavano i viaggiatori. Per molti di loro, questo era il primo sguardo su Roma. E non era affatto male."
+}
+},
+"en": {
+"hook": "We're in Piazza del Popolo. Shall I tell you why the twin churches aren't really twins?",
+"quick": "You're in Piazza del Popolo. For centuries, anyone arriving in Rome from the north came in here, through the Porta del Popolo on the Via Flaminia. In the early nineteenth century the architect Giuseppe Valadier redesigned the square, with two great semicircular wings on either side, and linked it to the Pincio. In the middle stands the Flaminio obelisk, brought from Egypt to Rome by Augustus and moved here in 1589. Opposite the gate, the three streets of the Tridente fan out between two churches that look like twins.",
+"cur": "Look closely at the two churches at the start of Via del Corso: they look identical, but they're not. Santa Maria dei Miracoli has a round dome, while Santa Maria in Montesanto has an oval one. Even the plots of land were different. The seventeenth-century architects used these differences to create an illusion: seen from the square, the two churches appear symmetrical. It's one of the many perspective tricks of Baroque Rome.",
+"full": {
+"intro": "Stop in the middle, near the obelisk. Around you the square opens out wide and bright, with fountains, statues and, in the background, the green of the Pincio. For centuries, this is where you entered Rome.",
+"history": "The Porta del Popolo opens in the ancient walls and marks the start of the Via Flaminia, the road leading north. For centuries pilgrims, travellers and ambassadors entered the city here. In the seventeenth century the inner side of the gate was decorated by Gian Lorenzo Bernini for the arrival of Queen Christina of Sweden, who had converted to Catholicism. In the early nineteenth century the square was completely redesigned by Giuseppe Valadier, who gave it its oval shape with two great semicircular wings and linked it by ramps and terraces to the Pincio. It was one of the great urban projects of modern Rome.",
+"details": "In the middle stands the Flaminio obelisk, one of the oldest in Rome. It was brought from Egypt on the orders of the emperor Augustus and placed in the Circus Maximus. In 1589 Pope Sixtus V had it moved here. Around the obelisk are fountains with Egyptian-style lions. On either side of the square, the fountains in the wings represent Neptune and the goddess Roma. Next to the gate is the basilica of Santa Maria del Popolo, which holds works by Caravaggio and Raphael.",
+"look": "Look at the side of the square opposite the gate: three streets fan out, Via di Ripetta, Via del Corso and Via del Babuino. This is the so-called Tridente, the trident. Between the streets stand the two churches that look like twins. Then look up at the Pincio: the terrace you see above is part of the same design by Valadier.",
+"tips": "The square is lovely in the morning, when it's quieter, or at sunset, perhaps climbing up to the Pincio to see it from above. You can combine it with a stroll along Via del Corso or in the Villa Borghese park.",
+"end": "Before you leave, look at the gate through which travellers arrived. For many of them, this was their first glimpse of Rome. And not a bad one at all."
+}
+}
+},
+"margutta": {
+"src": [],
+"it": {
+"hook": "Siamo in Via Margutta. Ti racconto perché questa è la strada degli artisti?",
+"quick": "Sei in Via Margutta, da circa due secoli la strada degli artisti di Roma. Dietro facciate tranquille si nascondono cortili, laboratori e studi di pittori e scultori, a due passi da Piazza di Spagna. Qui hanno lavorato e vissuto tanti artisti, e anche il cinema l'ha resa famosa: al numero 51 fu ambientata la casa di Gregory Peck nel film Vacanze romane, mentre al 110 vissero Federico Fellini e Giulietta Masina. A metà strada, cerca la Fontana degli Artisti.",
+"cur": "La Fontana degli Artisti, del 1927, è un piccolo omaggio a chi ha abitato questa via. Guardala da vicino: è decorata con pennelli, compassi, cavalletti e maschere teatrali, gli attrezzi di pittori, scultori, architetti e attori. È opera dello scultore Pietro Lombardi, lo stesso di altre piccole fontane dei rioni di Roma.",
+"full": {
+"intro": "Senti come cambia l'aria? A pochi passi dal traffico e dalla folla, Via Margutta è silenziosa, con l'edera sui muri, piante sui davanzali e porte che si aprono su cortili nascosti. È una strada che invita ad abbassare la voce.",
+"history": "Via Margutta corre parallela a via del Babuino, alle spalle di Piazza di Spagna. Per secoli fu una strada secondaria, con botteghe di artigiani e scuderie. Dall'Ottocento cominciò ad attirare artisti italiani e stranieri, che trovavano qui laboratori e studi luminosi a prezzi accessibili, in una zona piena di viaggiatori e collezionisti. Nacquero così cortili e palazzi con atelier per pittori e scultori. La strada diventò un punto d'incontro per la vita artistica della città, e lo è rimasta per tutto il Novecento.",
+"details": "Il cinema ha reso Via Margutta famosa in tutto il mondo. Al numero 51 fu ambientata la casa del giornalista interpretato da Gregory Peck nel film Vacanze romane, del 1953, con Audrey Hepburn. Al numero 110 vissero il regista Federico Fellini e l'attrice Giulietta Masina, sua moglie. A metà strada c'è la Fontana degli Artisti, decorata con gli strumenti di chi lavorava qui. Ancora oggi lungo la via ci sono gallerie d'arte, botteghe di antiquari e laboratori.",
+"look": "Prova a sbirciare oltre i portoni aperti: spesso si vedono cortili verdi, scale esterne, vecchie targhe di studi. Guarda anche le insegne delle gallerie e le finestre ampie, pensate per far entrare la luce negli atelier.",
+"tips": "Via Margutta è piacevole in qualsiasi momento della giornata. Rispetta le aree private e i cortili delle abitazioni. Se cerchi mostre o eventi, controlla il programma delle gallerie prima di andare.",
+"end": "Prima di andare, fermati un momento accanto alla fontana. In questa strada piccola e tranquilla, Roma ha custodito per due secoli la sua anima di artista."
+}
+},
+"en": {
+"hook": "We're in Via Margutta. Shall I tell you why this is the street of artists?",
+"quick": "You're in Via Margutta, Rome's artists' street for around two centuries. Behind its quiet façades hide courtyards, workshops and studios of painters and sculptors, just a few steps from Piazza di Spagna. Many artists lived and worked here, and cinema made it famous too: number 51 was used as Gregory Peck's home in the film Roman Holiday, while Federico Fellini and Giulietta Masina lived at number 110. Halfway along, look for the Fountain of the Artists.",
+"cur": "The Fountain of the Artists, from 1927, is a small tribute to the people who lived on this street. Look closely: it's decorated with brushes, compasses, easels and theatre masks, the tools of painters, sculptors, architects and actors. It's the work of the sculptor Pietro Lombardi, who also made other small fountains in Rome's districts.",
+"full": {
+"intro": "Can you feel the change in the air? Just a few steps from the traffic and the crowds, Via Margutta is quiet, with ivy on the walls, plants on the windowsills and doorways opening onto hidden courtyards. It's a street that makes you lower your voice.",
+"history": "Via Margutta runs parallel to Via del Babuino, behind Piazza di Spagna. For centuries it was a back street, with craftsmen's workshops and stables. From the nineteenth century it began to attract Italian and foreign artists, who found bright workshops and studios here at affordable prices, in an area full of travellers and collectors. Courtyards and buildings with studios for painters and sculptors grew up. The street became a meeting point for the city's artistic life, and remained so throughout the twentieth century.",
+"details": "Cinema made Via Margutta famous around the world. Number 51 was used as the home of the journalist played by Gregory Peck in the 1953 film Roman Holiday, with Audrey Hepburn. At number 110 lived the director Federico Fellini and the actress Giulietta Masina, his wife. Halfway along is the Fountain of the Artists, decorated with the tools of the people who worked here. The street still has art galleries, antique shops and workshops today.",
+"look": "Try peeking through open doorways: you'll often see green courtyards, outdoor staircases, old studio nameplates. Look also at the gallery signs and the large windows, designed to let light into the studios.",
+"tips": "Via Margutta is pleasant at any time of day. Respect private areas and residents' courtyards. If you're looking for exhibitions or events, check the galleries' programmes before you go. Allow around half an hour to enjoy it calmly.",
+"end": "Before you leave, pause for a moment by the fountain. In this small, quiet street, Rome has kept its artist's soul for two centuries."
+}
+}
+},
+"garbatella": {
+"src": [],
+"it": {
+"hook": "Siamo alla Garbatella. Ti racconto da dove viene questo nome così gentile?",
+"quick": "Sei alla Garbatella, uno dei quartieri più amati dai romani. Nacque nel 1920 come città giardino per le famiglie dei lavoratori della vicina zona industriale di Ostiense: lotti di case basse con cortili, orti e scale comuni. Lo stile, chiamato barocchetto romano, mescola archi, logge, tetti a falde e decorazioni popolari. Il nome ha un'origine incerta: una leggenda lo attribuisce a un'ostessa gentile, la garbata ostella, mentre altri lo collegano a un modo di coltivare la vite.",
+"cur": "Sul nome Garbatella circolano due spiegazioni. La più popolare racconta di un'ostessa che, in una locanda della zona, accoglieva i viandanti con modi gentili, cioè garbati: la garbata ostella. Un'altra ipotesi collega il nome a una tecnica di coltivazione della vite detta a garbata, usata nei campi che c'erano qui prima del quartiere. Nessuna delle due è certa, ma i romani preferiscono di gran lunga la prima.",
+"full": {
+"intro": "Guarda le case intorno a te: basse, colorate, con archi, scale esterne e cortili pieni di piante. Non sembra la Roma dei monumenti. Sembra piuttosto un paese, con le sue piazzette e i suoi ritmi. Ed è proprio così che è stato pensato.",
+"history": "La Garbatella nacque nel 1920. In quegli anni la vicina zona di Ostiense stava diventando il polo industriale della città, e servivano case per le famiglie dei lavoratori. L'idea era quella della città giardino: abitazioni basse, con cortili, orti e spazi comuni, dove si potesse vivere in modo sano e in comunità. Gli architetti progettarono i lotti, gruppi di case intorno a un cortile condiviso. Negli anni successivi si aggiunsero edifici più grandi, scuole, bagni pubblici e un teatro. Il quartiere crebbe così, con un'identità forte e un grande senso di appartenenza.",
+"details": "Lo stile della Garbatella è chiamato barocchetto romano: un'architettura che riprende in modo semplice e popolare elementi del barocco e dell'architettura rurale, come archi, logge, tetti a falde, fontanelle e decorazioni. Ogni lotto è diverso dagli altri. Il quartiere è diventato famoso anche grazie alla televisione, perché qui è stata girata una serie molto popolare in Italia.",
+"look": "Entra con rispetto in uno dei cortili aperti e guarda come sono organizzati: scale comuni, panni stesi, orti, panchine. Erano pensati per far incontrare le famiglie. Guarda anche i dettagli delle facciate: cornici, stemmi, piccole decorazioni.",
+"tips": "La Garbatella è un luogo vissuto: esplorala con rispetto e senza fretta. Il momento migliore è al mattino o nel tardo pomeriggio. Puoi abbinarla alla vicina zona di Ostiense e alla Centrale Montemartini. Porta scarpe comode: alcune strade sono in salita.",
+"end": "Prima di andare, siediti un momento in una delle piazzette. Qui Roma ha provato a costruire non solo case, ma una comunità. E ci è riuscita."
+}
+},
+"en": {
+"hook": "We're in Garbatella. Shall I tell you where this charming name comes from?",
+"quick": "You're in Garbatella, one of the districts Romans love most. It was founded in 1920 as a garden city for the families of workers in the nearby industrial area of Ostiense: clusters of low houses with courtyards, vegetable plots and shared stairways. Its style, known as barocchetto romano, mixes arches, loggias, pitched roofs and popular decoration. The origin of the name is uncertain: one legend credits a kindly innkeeper, the garbata ostella, while others link it to a way of growing vines.",
+"cur": "There are two explanations for the name Garbatella. The most popular tells of an innkeeper who welcomed travellers in a local tavern with kind, garbati, manners: the garbata ostella. Another theory links the name to a vine-growing technique called a garbata, used in the fields that were here before the district. Neither is certain, but Romans much prefer the first.",
+"full": {
+"intro": "Look at the houses around you: low, colourful, with arches, outdoor stairs and courtyards full of plants. It doesn't look like the Rome of monuments. It feels more like a village, with its little squares and its own rhythm. And that's exactly how it was designed.",
+"history": "Garbatella was founded in 1920. At that time the nearby area of Ostiense was becoming the city's industrial hub, and homes were needed for workers' families. The idea was a garden city: low-rise housing with courtyards, vegetable plots and shared spaces, where people could live healthily and as a community. The architects designed lotti, groups of houses around a shared courtyard. In the following years larger buildings, schools, public baths and a theatre were added. The district grew this way, with a strong identity and a deep sense of belonging.",
+"details": "Garbatella's style is called barocchetto romano, little Roman Baroque: architecture that borrows, in a simple and popular way, elements of the Baroque and of rural building, such as arches, loggias, pitched roofs, small fountains and decorations. Each lotto is different from the others. The district has also become famous thanks to television, as a very popular Italian series was filmed here.",
+"look": "Respectfully step into one of the open courtyards and see how it's laid out: shared stairs, washing hung out, vegetable gardens, benches. They were designed to bring families together. Notice also the details on the façades: frames, coats of arms, small decorations.",
+"tips": "Garbatella is a lived-in place: explore it respectfully and without hurrying. The best time is the morning or late afternoon. You can combine it with nearby Ostiense and the Centrale Montemartini museum.",
+"end": "Before you leave, sit for a moment in one of the little squares. Here Rome tried to build not just houses, but a community. And it succeeded."
+}
+}
+},
+"ostiense": {
+"src": [],
+"it": {
+"hook": "Siamo a Ostiense. Ti racconto come un quartiere di fabbriche è diventato una galleria a cielo aperto?",
+"quick": "Sei a Ostiense, il quartiere che tra la fine dell'Ottocento e il Novecento fu la zona industriale di Roma. Qui c'erano il Gazometro, la centrale elettrica Montemartini, i Mercati Generali e il porto fluviale. Quando le fabbriche hanno chiuso, il quartiere è diventato un laboratorio urbano, con l'università, locali e grandi murales dipinti da artisti italiani e stranieri sulle facciate dei palazzi. Oggi passeggiare qui significa scoprire una Roma diversa, fatta di ferro, mattoni e colori.",
+"cur": null,
+"full": {
+"intro": "Alza lo sguardo e cerca la sagoma del Gazometro, la grande struttura di ferro che domina il quartiere. Intorno, capannoni, ciminiere e facciate coperte di colori. Questa è una Roma che non trovi sulle cartoline, ma che racconta molto della città moderna.",
+"history": "Tra la fine dell'Ottocento e i primi decenni del Novecento, Roma capitale aveva bisogno di energia, gas, merci e cibo per una popolazione in crescita. La zona lungo la via Ostiense, vicina al Tevere e alla ferrovia, fu scelta per ospitare le industrie. Nacquero il Gazometro, che produceva e conservava il gas per la città, la centrale elettrica Montemartini, i Mercati Generali per la frutta e la verdura, e un porto fluviale. Nella seconda metà del Novecento molte di queste attività chiusero o si spostarono. Il quartiere rischiava l'abbandono, ma a poco a poco è rinato.",
+"details": "Oggi molti edifici industriali hanno una nuova vita. La Centrale Montemartini è diventata un museo, dove statue antiche dei Musei Capitolini sono esposte accanto ai vecchi macchinari. Diversi capannoni ospitano l'università Roma Tre. E sulle facciate dei palazzi sono comparsi grandi murales, firmati da artisti italiani e internazionali. Uno dei più famosi copre interamente una ex caserma in via del Porto Fluviale.",
+"look": "Guarda anche le pareti laterali e le strade secondarie: le opere sono distribuite in tutto il quartiere, spesso dove meno te lo aspetti. Osserva il contrasto tra la struttura di ferro del Gazometro, i mattoni delle vecchie fabbriche e i colori dei murales.",
+"tips": "Visita Ostiense di giorno, con buona luce. Controlla il percorso sulla mappa prima di partire, perché i murales non sono tutti nello stesso punto. Se hai tempo, entra alla Centrale Montemartini: è uno dei musei più sorprendenti di Roma.",
+"end": "Prima di andare, guarda ancora il Gazometro all'orizzonte. Un tempo era il simbolo dell'industria. Oggi è il simbolo di un quartiere che ha saputo reinventarsi."
+}
+},
+"en": {
+"hook": "We're in Ostiense. Shall I tell you how a factory district became an open-air gallery?",
+"quick": "You're in Ostiense, the district that, from the late nineteenth century through the twentieth, was Rome's industrial zone. It was home to the Gasometer, the Montemartini power station, the wholesale markets and the river port. When the factories closed, the district became an urban laboratory, with the university, bars and huge murals painted by Italian and international artists on the sides of buildings. Today a walk here means discovering a different Rome, made of iron, brick and colour.",
+"cur": null,
+"full": {
+"intro": "Look up and find the outline of the Gasometer, the huge iron structure that dominates the district. Around it, warehouses, chimneys and façades covered in colour. This is a Rome you won't find on postcards, but it tells you a lot about the modern city.",
+"history": "Between the late nineteenth century and the early decades of the twentieth, Rome, now Italy's capital, needed energy, gas, goods and food for a growing population. The area along the Via Ostiense, close to the Tiber and the railway, was chosen to house its industries. The Gasometer was built to produce and store gas for the city, along with the Montemartini power station, the wholesale markets for fruit and vegetables, and a river port. In the second half of the twentieth century many of these activities closed or moved away. The district risked being abandoned, but little by little it came back to life.",
+"details": "Today many industrial buildings have a new life. The Centrale Montemartini has become a museum, where ancient statues from the Capitoline Museums are displayed beside the old machinery. Several warehouses house Roma Tre University. And huge murals have appeared on the sides of buildings, by Italian and international artists. One of the most famous completely covers a former barracks on Via del Porto Fluviale.",
+"look": "Look at the side walls and the back streets too: the works are spread all over the district, often where you least expect them. Notice the contrast between the iron frame of the Gasometer, the brick of the old factories and the colours of the murals.",
+"tips": "Visit Ostiense by day, with good light. Check your route on the map before setting off, because the murals aren't all in one place. If you have time, go into the Centrale Montemartini: it's one of Rome's most surprising museums.",
+"end": "Before you leave, look again at the Gasometer on the horizon. Once it was the symbol of industry. Today it's the symbol of a district that knew how to reinvent itself."
+}
+}
+}
+}

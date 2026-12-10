@@ -1,0 +1,126 @@
+{
+"bioparco": {
+"src": [
+"https://www.turismoroma.it/it/luoghi/bioparco"
+],
+"it": {
+"hook": "Siamo al Bioparco di Roma. Ti racconto come è cambiato il modo di mostrare gli animali in più di cent'anni?",
+"quick": "Sei al Bioparco di Roma, il giardino zoologico storico della città, dentro Villa Borghese. Aprì nel 1911, ed è uno dei giardini zoologici più antichi d'Europa. Il progetto si ispirava alle idee del tedesco Carl Hagenbeck: fossati e rocce artificiali al posto delle sbarre, per mostrare gli animali in ambienti più simili a quelli naturali. Dal 1998 si chiama Bioparco e si dedica soprattutto alla conservazione delle specie minacciate e all'educazione ambientale.",
+"cur": "Quando aprì, nel 1911, questo giardino zoologico era all'avanguardia. Invece di gabbie con sbarre, gli animali erano separati dal pubblico da fossati nascosti e rocce artificiali, secondo un'idea di Carl Hagenbeck, un commerciante di animali tedesco che aveva rivoluzionato gli zoo. Guarda le grandi rocce finte che ancora si vedono in alcune aree: sono una traccia di quel progetto di più di un secolo fa.",
+"full": {
+"intro": "Ascolta i versi intorno a te: uccelli, scimmie, forse un ruggito in lontananza. Il Bioparco è un piccolo mondo dentro il grande parco di Villa Borghese. Un luogo per scoprire animali da tutto il pianeta, e per capire perché è importante proteggerli.",
+"history": "All'inizio del Novecento molte città europee aprivano giardini zoologici. Roma inaugurò il suo nel 1911, dentro Villa Borghese. Il progetto si ispirava alle idee di Carl Hagenbeck, che proponeva di mostrare gli animali senza sbarre, separati dal pubblico da fossati e rocce artificiali, in ambienti più naturali. Nel corso del Novecento lo zoo si ampliò. Alla fine del secolo cambiò filosofia e, dal 1998, prese il nome di Bioparco: oggi l'attenzione è rivolta soprattutto alla conservazione delle specie minacciate, al benessere animale e all'educazione ambientale.",
+"details": "Il Bioparco ospita mammiferi, uccelli e rettili provenienti da diversi continenti. Molti fanno parte di programmi internazionali di conservazione, che aiutano a proteggere specie a rischio di estinzione. Lungo il percorso ci sono pannelli che spiegano le caratteristiche degli animali e le minacce che affrontano in natura. Accanto al Bioparco c'è anche il Museo Civico di Zoologia.",
+"look": "Osserva gli spazi degli animali: cerca i fossati e le rocce artificiali che sostituiscono le sbarre. Guarda il comportamento degli animali, con calma, senza fretta: spesso i momenti più belli arrivano quando meno te lo aspetti. Leggi i pannelli insieme ai bambini.",
+"tips": "Il momento migliore è al mattino, quando gli animali sono più attivi e fa meno caldo. Calcola almeno due ore. Verifica orari e biglietti prima di andare. Dopo la visita, i bambini possono continuare a giocare nel parco di Villa Borghese.",
+"end": "Prima di uscire, fermati un momento davanti al tuo animale preferito. Proteggere la natura comincia proprio così: imparando a conoscerla e ad amarla."
+}
+},
+"en": {
+"hook": "We're at the Bioparco di Roma. Shall I tell you how the way animals are shown has changed over more than a century?",
+"quick": "You're at the Bioparco di Roma, the city's historic zoo, inside Villa Borghese. It opened in 1911 and is one of the oldest zoological gardens in Europe. The design was inspired by the ideas of the German Carl Hagenbeck: moats and artificial rocks instead of bars, to show animals in settings closer to the wild. Since 1998 it has been called the Bioparco and is devoted above all to conserving endangered species and to environmental education.",
+"cur": "When it opened in 1911, this zoo was cutting-edge. Instead of barred cages, the animals were separated from visitors by hidden moats and artificial rocks, following an idea by Carl Hagenbeck, a German animal dealer who had revolutionised zoos. Look at the large fake rocks still visible in some areas: they're a trace of that project from more than a century ago.",
+"full": {
+"intro": "Listen to the calls around you: birds, monkeys, perhaps a roar in the distance. The Bioparco is a small world inside the great park of Villa Borghese. A place to discover animals from all over the planet, and to understand why protecting them matters.",
+"history": "In the early twentieth century many European cities were opening zoos. Rome opened its own in 1911, inside Villa Borghese. The design was inspired by Carl Hagenbeck, who proposed showing animals without bars, separated from the public by moats and artificial rocks, in more natural settings. During the twentieth century the zoo grew. At the end of the century it changed its philosophy and, since 1998, has been called the Bioparco: today the focus is above all on conserving endangered species, animal welfare and environmental education.",
+"details": "The Bioparco is home to mammals, birds and reptiles from different continents. Many take part in international conservation programmes that help protect species at risk of extinction. Along the route, panels explain the animals' features and the threats they face in the wild. Next to the Bioparco is the Civic Museum of Zoology.",
+"look": "Look at the animals' enclosures: find the moats and artificial rocks that replace bars. Watch the animals' behaviour calmly, without hurrying: often the best moments come when you least expect them. Read the panels together with the children.",
+"tips": "The best time is the morning, when animals are more active and it's cooler. Allow at least two hours. Check opening times and tickets before you go. After your visit, the children can carry on playing in the Villa Borghese park.",
+"end": "Before you leave, stop for a moment in front of your favourite animal. Protecting nature starts just like this: by learning to know it and to love it."
+}
+}
+},
+"explora": {
+"src": [
+"https://www.turismoroma.it/it/luoghi/explora-il-museo-dei-bambini-di-roma"
+],
+"it": {
+"hook": "Siamo a Explora. Sai che qui è vietato non toccare?",
+"quick": "Sei a Explora, il museo dei bambini di Roma, aperto nel 2001 in un vecchio deposito dei tram vicino a Piazza del Popolo. È pensato per i bambini fino a undici anni, e la regola è semplice: qui è vietato non toccare. Si impara provando, giocando e sperimentando. Le visite si fanno a turni, per evitare la ressa. I bambini possono fare la spesa al mercatino, giocare con l'acqua, guidare un treno, scoprire come funziona una città e fare esperimenti di scienza.",
+"cur": "Explora si trova in un edificio che un tempo era un deposito dei tram della città. Dove una volta si riparavano i mezzi pubblici, oggi i bambini giocano a diventare adulti: fanno la spesa al mercatino, guidano un treno, scoprono come funziona una città. È un modo per scoprire la città e i suoi mestieri giocando, e per i genitori è bello vedere come i più piccoli si immedesimano nei ruoli.",
+"full": {
+"intro": "Ascolta: risate, voci di bambini, acqua che scorre, pulsanti che suonano. In questo museo nessuno ti chiederà di fare silenzio o di non toccare. Anzi, è proprio il contrario. Explora è un posto pensato per i più piccoli, dove la curiosità è la regola.",
+"history": "Explora è nato nel 2001, ispirandosi ai musei dei bambini nati in altri Paesi, dove si impara facendo. È stato aperto in un vecchio deposito dei tram, recuperato e trasformato in uno spazio colorato e luminoso, vicino a Piazza del Popolo e al quartiere Flaminio. Da allora è diventato un punto di riferimento per le famiglie romane e per le scuole, con attività, laboratori ed eventi pensati per bambini di età diverse.",
+"details": "All'interno ci sono aree a tema. In alcune i bambini possono giocare a fare la spesa in un piccolo mercato, con cassa e carrelli. In altre possono sperimentare con l'acqua, fare piccoli esperimenti di scienza o giocare a guidare un treno. Ci sono anche spazi dedicati ai più piccoli. Le visite si svolgono a turni di durata fissa, per garantire che ci sia spazio per tutti.",
+"look": "Osserva i bambini mentre giocano: come provano, sbagliano, riprovano. È il modo più naturale di imparare. Lasciali esplorare in libertà, e prova anche tu a giocare con loro: molte attività sono divertenti anche per gli adulti.",
+"tips": "Prenota il turno in anticipo, perché i posti sono limitati: verifica orari e giorni di chiusura. Il museo è vicino a Piazza del Popolo: perfetto per alternare la visita della città con una pausa per i più piccoli. Porta un cambio di vestiti se pensi che giocheranno con l'acqua.",
+"end": "Quando uscite, chiedi ai bambini cosa li ha divertiti di più. Spesso la risposta ti sorprenderà. E per un'ora, anche Roma sarà stata a misura di bambino."
+}
+},
+"en": {
+"hook": "We're at Explora. Did you know that here it's forbidden not to touch?",
+"quick": "You're at Explora, Rome's children's museum, opened in 2001 in an old tram depot near Piazza del Popolo. It's designed for children up to eleven, and the rule is simple: here, not touching is forbidden. Kids learn by trying, playing and experimenting. Visits run in time slots to avoid crowding. Children can go shopping at the little market, play with water, drive a train, discover how a city works and try out science experiments.",
+"cur": "Explora is housed in a building that used to be one of the city's tram depots. Where public transport vehicles were once sheltered, children now play at being grown-ups: they go shopping at the little market, drive a train, find out how a city works. It's a way to discover the city and its jobs through play, and parents love watching how the little ones throw themselves into the roles.",
+"full": {
+"intro": "Listen: laughter, children's voices, running water, buttons beeping. In this museum nobody will ask you to be quiet or not to touch. Quite the opposite. Explora is a place designed for the youngest visitors, where curiosity is the rule. Here, playing is the whole point.",
+"history": "Explora opened in 2001, inspired by children's museums in other countries where kids learn by doing. It opened in an old tram depot, restored and turned into a colourful, bright space near Piazza del Popolo and the Flaminio district. Since then it has become a favourite for Roman families and schools, with activities, workshops and events for children of different ages.",
+"details": "Inside are themed areas. In some, children can play at shopping in a small market, with tills and trolleys. In others they can experiment with water, try simple science experiments or play at driving a train. There are also spaces for the very youngest. Visits run in fixed-length slots, so there's room for everyone.",
+"look": "Watch the children as they play: how they try, get it wrong, try again. It's the most natural way to learn. Let them explore freely, and have a go yourself: many activities are fun for adults too. Children often discover things adults overlook: follow their lead and see the museum through their eyes.",
+"tips": "Book your slot in advance, as places are limited: check opening times and closing days. The museum is near Piazza del Popolo, perfect for mixing sightseeing with a break for the little ones. Bring a change of clothes if you think they'll be playing with water. Comfortable clothes are a good idea.",
+"end": "When you leave, ask the children what they enjoyed most. The answer will often surprise you. And for an hour, Rome will have been made to their measure."
+}
+}
+},
+"smmaggiore": {
+"src": [
+"https://www.turismoroma.it/it/luoghi/basilica-di-santa-maria-maggiore"
+],
+"it": {
+"hook": "Siamo a Santa Maria Maggiore. Ti racconto la leggenda della neve caduta in pieno agosto?",
+"quick": "Sei a Santa Maria Maggiore, una delle quattro basiliche papali di Roma. La tradizione racconta che la Madonna indicò il luogo con una nevicata miracolosa in pieno agosto: ogni 5 agosto la scena viene ricordata con una pioggia di petali bianchi. I mosaici della navata e dell'arco trionfale risalgono al V secolo, al pontificato di Sisto III, e hanno più di millecinquecento anni. Il campanile romanico è il più alto di Roma. Nella basilica è sepolto papa Francesco, morto nel 2025.",
+"cur": "Alza lo sguardo al soffitto a cassettoni, ricoperto d'oro. Secondo la tradizione, è stato dorato con il primo oro arrivato dalle Americhe, donato al papa dai re di Spagna alla fine del Quattrocento. È una tradizione molto diffusa, che lega questa basilica antichissima a uno dei momenti che hanno cambiato la storia del mondo. Poi abbassa lo sguardo: nel pavimento, vicino all'altare, c'è la semplice lapide di Gian Lorenzo Bernini, sepolto qui.",
+"full": {
+"intro": "Entra e lascia che gli occhi si abituino alla luce dorata. Davanti a te, una lunga navata con colonne antiche, mosaici e un soffitto che brilla. Santa Maria Maggiore è una delle chiese più antiche di Roma, e una delle poche che conserva ancora la struttura delle prime grandi basiliche cristiane.",
+"history": "Secondo una leggenda medievale, nel IV secolo la Madonna apparve in sogno a un nobile romano e al papa, chiedendo di costruire una chiesa nel luogo dove sarebbe caduta la neve. La mattina del 5 agosto, sull'Esquilino, nevicò. È una leggenda, ricordata ancora oggi ogni anno con una pioggia di petali bianchi. La basilica che vedi fu costruita nel V secolo, sotto papa Sisto III, poco dopo il concilio di Efeso, che aveva proclamato Maria Madre di Dio. Nei secoli fu arricchita e trasformata, ma conserva ancora la sua struttura antica e i suoi mosaici originali.",
+"details": "Lungo la navata, sopra le colonne, ci sono riquadri di mosaico del V secolo con storie dell'Antico Testamento. Sull'arco trionfale, altri mosaici raccontano l'infanzia di Cristo. Nell'abside c'è un grande mosaico medievale con l'Incoronazione della Vergine. Ai lati ci sono due grandi cappelle, volute da due papi: la Cappella Sistina di Sisto V e la Cappella Paolina di Paolo V, che custodisce un'antica icona della Madonna molto venerata dai romani. Il campanile, del Medioevo, è il più alto di Roma.",
+"look": "Guarda i piccoli mosaici della navata: sono tra i più antichi di Roma, eppure i colori sono ancora vivi. Poi alza gli occhi al soffitto dorato. Vicino all'altare, cerca nel pavimento la lapide di Bernini, semplicissima per un artista così grande.",
+"tips": "Il momento migliore è al mattino. Abbinala a Santa Prassede, che è subito dietro. Ricorda che è un luogo di culto: abbigliamento adeguato e rispetto per le celebrazioni. Possono esserci controlli all'ingresso e una fila, soprattutto nei periodi di grande afflusso.",
+"end": "Prima di uscire, guarda ancora una volta la navata dall'ingresso. Da più di millecinquecento anni, i pellegrini entrano da questa porta. E la luce dorata li accoglie come allora."
+}
+},
+"en": {
+"hook": "We're at Santa Maria Maggiore. Shall I tell you the legend of the snow that fell in the middle of August?",
+"quick": "You're at Santa Maria Maggiore, one of Rome's four papal basilicas. Tradition says the Virgin Mary marked the spot with a miraculous snowfall in the middle of August: every 5 August the scene is remembered with a shower of white petals. The mosaics of the nave and triumphal arch date from the fifth century, under Pope Sixtus III, and are more than fifteen hundred years old. The Romanesque bell tower is the tallest in Rome. Pope Francis, who died in 2025, is buried in the basilica.",
+"cur": "Look up at the coffered ceiling, covered in gold. According to tradition, it was gilded with the first gold brought back from the Americas, given to the Pope by the monarchs of Spain at the end of the fifteenth century. It's a widespread tradition that links this ancient basilica with one of the moments that changed world history. Then look down: in the floor, near the altar, is the simple tombstone of Gian Lorenzo Bernini, who is buried here.",
+"full": {
+"intro": "Step inside and let your eyes adjust to the golden light. Before you lies a long nave with ancient columns, mosaics and a gleaming ceiling. Santa Maria Maggiore is one of Rome's oldest churches, and one of the few that still keeps the layout of the first great Christian basilicas.",
+"history": "According to a medieval legend, in the fourth century the Virgin Mary appeared in a dream to a Roman nobleman and to the Pope, asking them to build a church where snow would fall. On the morning of 5 August, snow fell on the Esquiline. It's a legend, still remembered every year with a shower of white petals. The basilica you see was built in the fifth century under Pope Sixtus III, shortly after the Council of Ephesus had proclaimed Mary the Mother of God. Over the centuries it was enriched and altered, but it still keeps its ancient structure and its original mosaics.",
+"details": "Along the nave, above the columns, are fifth-century mosaic panels with stories from the Old Testament. On the triumphal arch, more mosaics tell of Christ's childhood. In the apse is a great medieval mosaic of the Coronation of the Virgin. On either side are two large chapels built by two popes: the Sistine Chapel of Sixtus V and the Pauline Chapel of Paul V, which holds an ancient icon of the Virgin much venerated by Romans. The bell tower, from the Middle Ages, is the tallest in Rome.",
+"look": "Look at the small mosaics in the nave: they're among the oldest in Rome, yet their colours are still vivid. Then raise your eyes to the golden ceiling. Near the altar, look in the floor for Bernini's tombstone, very simple for such a great artist.",
+"tips": "Morning is the best time. Combine it with Santa Prassede, just behind. Remember it's a place of worship: dress appropriately and respect services. There may be checks at the entrance and a queue, especially at busy times.",
+"end": "Before you leave, look down the nave once more from the entrance. For more than fifteen hundred years, pilgrims have come in through this door. And the golden light welcomes them as it did then."
+}
+}
+},
+"smtrastevere": {
+"src": [
+"https://www.turismoroma.it/it/luoghi/basilica-di-santa-maria-trastevere"
+],
+"it": {
+"hook": "Siamo a Santa Maria in Trastevere. Ti racconto la leggenda della fonte d'olio sgorgata qui prima di Cristo?",
+"quick": "Sei a Santa Maria in Trastevere, una delle chiese più antiche di Roma dedicate a Maria, fondata tra il III e il IV secolo. L'edificio attuale fu ricostruito nel XII secolo da papa Innocenzo II, con colonne antiche di recupero lungo la navata. Nell'abside brillano i mosaici dorati del XII secolo, e sotto di essi Pietro Cavallini compose alla fine del Duecento le Storie della Vergine, con una vivacità che anticipa la pittura di Giotto. La sera la facciata a mosaico illumina tutta la piazza.",
+"cur": "Vicino all'altare cerca una piccola iscrizione che dice Fons Olei, fonte d'olio. Secondo una tradizione antica, in questo punto, qualche decennio prima della nascita di Cristo, sgorgò dalla terra una fonte di olio, che scorse fino al Tevere. Per i cristiani di Roma fu poi interpretata come un annuncio della venuta di Cristo, il cui nome significa l'unto. È una leggenda, ma spiega perché questo luogo sia stato considerato sacro così presto.",
+"full": {
+"intro": "Prima di entrare, fermati in piazza e guarda la facciata. In alto brilla un mosaico dorato con la Madonna e il Bambino, circondati da figure femminili con le lampade. La sera, illuminato, sembra accendere la piazza. Poi entra: dentro, l'oro continua.",
+"history": "Questa è una delle chiese più antiche di Roma dedicate alla Madonna. Le sue origini risalgono al III e al IV secolo, quando i cristiani di Trastevere si riunivano qui. Nel XII secolo papa Innocenzo II, che era originario proprio di Trastevere, fece ricostruire completamente l'edificio. Per le colonne della navata furono usati pezzi antichi recuperati da edifici romani: guarda bene, e noterai che non sono tutte uguali. Alla fine del Duecento il pittore e mosaicista Pietro Cavallini realizzò nell'abside le Storie della Vergine.",
+"details": "Il mosaico dell'abside, del XII secolo, mostra Cristo e la Madonna seduti insieme sullo stesso trono: un'immagine rara, che sottolinea l'importanza di Maria. Sotto, le Storie della Vergine di Pietro Cavallini raccontano la vita di Maria in sei scene, con figure solide, architetture e paesaggi. Molti studiosi vedono in queste opere un anticipo delle novità che Giotto porterà nella pittura. Il soffitto a cassettoni dorati è più recente, del Seicento.",
+"look": "Lungo la navata, osserva i capitelli delle colonne: alcuni sono diversi tra loro, segno del riutilizzo di materiali antichi. Nell'abside, guarda Cristo che abbraccia la Madonna sul trono. Nelle scene di Cavallini, cerca la Natività e i dettagli degli animali e delle case.",
+"tips": "Il momento migliore è il pomeriggio, quando la luce entra calda nella navata, o la sera per vedere la facciata illuminata. È nel cuore di Trastevere: inseriscila nella passeggiata del quartiere. Ricorda che è un luogo di culto: rispetta le celebrazioni.",
+"end": "Quando esci, guarda la piazza con la fontana e la facciata alle tue spalle. Da quasi diciassette secoli, questa chiesa è il cuore di Trastevere. E continua a illuminarlo."
+}
+},
+"en": {
+"hook": "We're at Santa Maria in Trastevere. Shall I tell you the legend of the spring of oil that gushed here before Christ?",
+"quick": "You're at Santa Maria in Trastevere, one of Rome's oldest churches dedicated to Mary, founded between the third and fourth centuries. The present building was rebuilt in the twelfth century by Pope Innocent II, with ancient columns reused along the nave. In the apse glow the golden twelfth-century mosaics, and beneath them Pietro Cavallini created the Stories of the Virgin at the end of the thirteenth century, with a liveliness that foreshadows Giotto. In the evening, the mosaic façade lights up the whole square.",
+"cur": "Near the altar, look for a small inscription that reads Fons Olei, spring of oil. According to an ancient tradition, on this very spot, a few decades before the birth of Christ, a spring of oil gushed from the ground and flowed all the way to the Tiber. Rome's Christians later saw it as a sign announcing Christ, whose name means the anointed one. It's a legend, but it explains why this place was considered sacred so early.",
+"full": {
+"intro": "Before going in, stop in the square and look at the façade. Up high glows a golden mosaic of the Virgin and Child, surrounded by women holding lamps. In the evening, lit up, it seems to set the square alight. Then step inside: the gold continues.",
+"history": "This is one of Rome's oldest churches dedicated to the Virgin Mary. Its origins go back to the third and fourth centuries, when the Christians of Trastevere gathered here. In the twelfth century Pope Innocent II, who came from Trastevere himself, had the building completely rebuilt. For the nave columns, ancient pieces taken from Roman buildings were reused: look closely and you'll notice they aren't all the same. At the end of the thirteenth century the painter and mosaicist Pietro Cavallini created the Stories of the Virgin in the apse.",
+"details": "The twelfth-century apse mosaic shows Christ and the Virgin seated together on the same throne: a rare image that stresses Mary's importance. Below it, Pietro Cavallini's Stories of the Virgin tell the life of Mary in six scenes, with solid figures, buildings and landscapes. Many scholars see in these works a foretaste of the innovations Giotto would bring to painting. The gilded coffered ceiling is more recent, from the seventeenth century.",
+"look": "Along the nave, look at the column capitals: some differ from one another, a sign that ancient materials were reused. In the apse, see Christ embracing the Virgin on the throne. In Cavallini's scenes, find the Nativity and the details of animals and houses.",
+"tips": "The best time is the afternoon, when warm light floods the nave, or the evening to see the façade lit up. It's in the heart of Trastevere, so include it in your walk around the district. Remember it's a place of worship: respect services.",
+"end": "As you leave, look at the square with its fountain and the façade behind you. For almost seventeen centuries this church has been the heart of Trastevere. And it still lights it up."
+}
+}
+}
+}

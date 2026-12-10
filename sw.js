@@ -12,7 +12,7 @@
    le copie vecchie. La pagina già aperta non viene ricaricata (un quiz in corso non si perde): la nuova
    versione si vede alla prossima apertura. */
 /* precache:start */
-const VERSION="c81424af61ec";
+const VERSION="ddfefe9a59b4";
 const TILES_VERSION="2026-11-19-dd5a2f8a";
 const PRECACHE=["./",
  "./crediti.html",
@@ -20,9 +20,9 @@ const PRECACHE=["./",
  "./icon.svg",
  "./css/style.css?v=b89d6f26b9",
  "./js/contact.js?v=c592acc8b5",
- "./js/data/audio-en.js?v=4349f00999",
- "./js/data/audio-it.js?v=4b70f881d4",
- "./js/data/audio-meta.js?v=d94b4f7fa8",
+ "./js/data/audio-en.js?v=2d2fdc7d51",
+ "./js/data/audio-it.js?v=16210cb6e1",
+ "./js/data/audio-meta.js?v=79e80471f4",
  "./js/data/photos.js?v=42bfb2f6cc",
  "./js/data/places-en.js?v=a97f135004",
  "./js/data/places.js?v=b32897a4f0",
@@ -46,8 +46,8 @@ const PRECACHE=["./",
  "./js/pwa.js?v=8fac90f78a",
  "./js/quiz-data.js?v=10e65f2bb2",
  "./js/trips.js?v=65493d660d",
- "./js/voice-ui.js?v=fca4511183",
- "./js/voice.js?v=7f1995f24b",
+ "./js/voice-ui.js?v=2530d0bd02",
+ "./js/voice.js?v=dee23e8eec",
  "./fonts/dm-sans-latin-wght-normal.woff2",
  "./fonts/playfair-display-latin-wght-italic.woff2",
  "./fonts/playfair-display-latin-wght-normal.woff2",

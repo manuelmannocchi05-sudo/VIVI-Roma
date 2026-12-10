@@ -218,7 +218,7 @@ function renderMini(){
   mini.hidden=false;
   put(mini,
     el("span",{class:"vm-bar",style:"--f:"+pct+"%","aria-hidden":"true"}),
-    el("button",{type:"button",class:"vm-open",onclick:showPlayer,"aria-label":t("voice.openPlayer",{name:p.name})},
+    el("button",{type:"button",class:"vm-open",onclick:showPlayer,title:t("voice.openPlayer",{name:p.name})},
       photo(p,120,"vm-ph"),
       el("span",{class:"vm-txt"},el("strong",{lang:"it",text:p.name}),el("span",{text:modeLabel(cur.mode)+(tr.chapters.length>1?" · "+t("voice.ch."+tr.chapters[ci].k):"")}))),
     player&&curVoice()?el("button",{type:"button",class:"vm-play","aria-label":t(s.playing?"voice.pause":"voice.play"),onclick:()=>{s.playing?player.pause():startIfAllowed();if(!s.playing&&curVoice()&&!curVoice().local&&!netOk())showPlayer();}},ic(s.playing?"pause":"play")):null,

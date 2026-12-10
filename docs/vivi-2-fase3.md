@@ -1,0 +1,62 @@
+# VIVI Roma 2.0 · Fase 3 · VIVI Voice
+
+Ramo: `vivi-travel-companion` · Punto di ripristino della fase 2 (VIVI Live): ramo `ripristino-fase2-vivi-live` (5b115c0).
+Produzione (`restyling-premium`) e versione stabile (`design-vivi-petrolio`) non toccate. Nessun merge. Analytics spente.
+
+## Cosa c'è
+
+- **Audioguide narrative per tutti i 77 luoghi, in italiano e in inglese** (`tools/content/audio/01–19.json`, compilate da
+  `tools/content/audio/build.mjs` in `js/data/audio-it.js`, `audio-en.js`, `audio-meta.js`).
+  Ogni luogo ha:
+  - una proposta («hook») che finisce con una domanda, usata da VIVI Live all'arrivo;
+  - l'ascolto rapido (65–170 parole, circa 30–70 secondi);
+  - l'audioguida completa in sei capitoli: introduzione, storia, curiosità e dettagli, cosa osservare, consigli, conclusione
+    (290–780 parole, circa 2–5 minuti alla velocità 1×, più lunga per i luoghi principali);
+  - la curiosità, quando c'è un dettaglio documentato (assente per Monti, Ostiense, Mercato Trionfale: non c'era materiale
+    abbastanza solido da non ripetere la guida).
+- **Fonti**: per ogni luogo, le fonti già verificate del catalogo, la voce Wikipedia e, dove trovate e controllate (risposta 200),
+  pagine ufficiali (turismoroma.it, colosseo.it, mercatiditraiano.it, museivaticani.va, pantheonroma.com, britannica.com).
+  Le leggende sono sempre presentate come tali («si racconta», «secondo la tradizione»); i fatti incerti sono stati tolti
+  invece che attenuati (es. le maschere della Fontana degli Artisti, la Galleria degli Specchi su via del Corso, l'ufficio
+  postale di Explora, il roseto dell'Orto Botanico).
+- **Lettore** (`js/voice.js` motore puro, `js/voice-ui.js` interfaccia, `js/i18n/voice.js` testi): foto grande, titolo,
+  tre modalità, riproduzione/pausa, ripresa dalla frase interrotta (anche dopo aver chiuso l'app), capitolo precedente e
+  successivo, avanzamento a segmenti per capitolo con «Capitolo n di N · frase x di y», velocità 0,8–1–1,2–1,5×, scelta della
+  voce fra quelle del dispositivo per la lingua, trascrizione completa con la frase in lettura evidenziata e salto con un
+  tocco, durata stimata, «Come funziona» con le fonti. **Mini player** che resta mentre si usa il resto dell'app.
+- **Ingressi**: Esplora (raccolta con ricerca), scheda del luogo (pulsante e sezione con le tre modalità), itinerario (su ogni
+  tappa), mappa (scheda della tappa), VIVI Live («Ascolta la storia» nella tappa corrente e proposta all'arrivo, mai avviata
+  da sola).
+
+## Scelte tecniche, dettate da quello che la sintesi vocale permette davvero
+
+- Web Speech API (`speechSynthesis`) con le voci del dispositivo: costo 0, nessun servizio esterno.
+- Si legge **una frase alla volta**: è l'unica unità di avanzamento misurabile e evita i tagli delle letture lunghe.
+  Non esiste quindi una barra a secondi: il lettore lo dichiara e mostra capitoli e frasi.
+- **Pausa = interruzione ricordata**: `speechSynthesis.pause()` non è affidabile su Android; «Riprendi» riparte
+  dall'inizio della frase.
+- **Voci locali prima**: le voci con `localService` sono indicate «sul dispositivo». Se per la lingua ci sono solo voci
+  online, il lettore lo spiega e non legge finché l'utente non le sceglie (consenso ricordato per lingua).
+- **Interruzioni**: se il sistema ferma la sintesi (schermo bloccato, app in secondo piano, chiamata), un controllo
+  periodico se ne accorge, segna «interrotta» e propone di riprendere. Non promettiamo l'ascolto a schermo bloccato.
+- **Senza sintesi vocale** il lettore mostra un avviso e la trascrizione completa, senza pulsanti che non funzionerebbero.
+- **iPhone**: il primo «Ascolta» pronuncia una frase vuota dentro il tocco, prima di scaricare i moduli, per sbloccare la sintesi.
+- **Caricamento**: nessun modulo né testo audio nella pagina iniziale; tutto si scarica al primo «Ascolta». Il service worker
+  li salva in background dopo l'installazione (circa 145 KB compressi) così le trascrizioni e le guide funzionano offline.
+
+## Dati e privacy
+
+Nuova chiave `vivi-roma:ascolto:v1` (velocità, voce, consenso alle voci online, posizione di ascolto delle ultime 40 guide),
+cancellata da «Cancella tutti i dati». Bozza dell'informativa aggiornata (IT/EN): con le voci online il browser invia il testo
+della guida al servizio vocale del suo produttore. Nessun tracciamento nuovo.
+
+## Test
+
+- Unitari: `tests/voice.test.js` (frasi, traccia, voci, lettore con sintesi simulata: niente autoplay, pausa e ripresa,
+  capitoli, velocità, interruzione, errore; completezza dei 77 luoghi in due lingue; frasi narrative non ripetute tra guide;
+  nessun indirizzo email; caricamento differito).
+- Browser (Chrome/Playwright, **sintesi vocale simulata**): `voiceTest.mjs` in 5 configurazioni (telefono, computer,
+  tablet EN con movimento ridotto, solo voci online, nessuna sintesi); `axeVoice.mjs` (WCAG 2.1 AA); tutte le suite di
+  regressione delle fasi precedenti.
+- **Nessuna prova su dispositivi fisici**: il comportamento reale delle voci su iPhone, Android, Edge e Safari va
+  confermato a mano (vedi elenco nel rapporto).

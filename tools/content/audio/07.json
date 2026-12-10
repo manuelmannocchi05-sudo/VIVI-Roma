@@ -1,0 +1,122 @@
+{
+"mercato": {
+"src": [],
+"it": {
+"hook": "Siamo al Mercato di Testaccio. Ti racconto cosa si nasconde sotto il pavimento?",
+"quick": "Benvenuto al Mercato di Testaccio. Nel 2012 si è trasferito in questo edificio moderno e luminoso, con banchi di frutta, verdura, carne, pesce e cibo di strada. È il mercato di un quartiere che ha fatto la storia della cucina romana, e si sente: qui i residenti fanno la spesa ogni giorno, e si mangia anche in piedi, al banco. Durante gli scavi per costruirlo sono riemersi resti di antichi magazzini romani, alcuni visibili sotto lastre di vetro.",
+"cur": "Guarda dove metti i piedi: in alcuni punti, sotto lastre di vetro, si vedono i resti di magazzini di epoca romana. Durante gli scavi per il nuovo mercato sono riemersi muri e anfore. Non è un caso: duemila anni fa, a pochi passi da qui, c'era il grande porto fluviale della città, e la zona era piena di depositi per le merci. Oggi, sopra gli antichi magazzini, si vendono ancora cibi e prodotti: la storia, in qualche modo, continua.",
+"full": {
+"intro": "Ascolta il mercato: le voci dei banchisti, il rumore dei coltelli sui taglieri, qualcuno che chiede un consiglio sul pesce del giorno. Annusa l'aria: pane, formaggi, frutta, fritti appena fatti. Qui non c'è nulla di finto. È la spesa quotidiana di un quartiere romano.",
+"history": "Testaccio ha sempre avuto un mercato nel cuore del quartiere. Per decenni si è tenuto nella piazza principale, con i banchi all'aperto. Nel 2012 si è trasferito in questo nuovo edificio, più ampio e moderno, con una copertura luminosa e spazi per i banchi tradizionali e per il cibo di strada. Quando si scavarono le fondamenta, vennero alla luce resti di magazzini romani: un ricordo di quando, in epoca imperiale, questa zona era il cuore del commercio di Roma, vicino al porto sul Tevere.",
+"details": "Il mercato è diviso in tanti box numerati. Ci sono banchi di frutta e verdura, macellerie, pescherie, forni, formaggi, ma anche banchi di cibo di strada, dove puoi assaggiare piatti della tradizione romana in versione veloce. Testaccio è il quartiere del quinto quarto, cioè delle parti meno pregiate della carne, trasformate in piatti famosi come la coda alla vaccinara: qui puoi trovarne interpretazioni anche moderne.",
+"look": "Osserva i banchi più tradizionali: la frutta di stagione esposta con cura, i cartelli scritti a mano, le chiacchiere tra banchisti e clienti abituali. Poi cerca le lastre di vetro sul pavimento, dove si intravedono i resti romani.",
+"tips": "Il momento migliore è al mattino, quando il mercato è più vivo e i banchi sono pieni. Verifica orari e giorni di apertura prima di organizzare la visita. Porta un po' di pazienza all'ora di pranzo: i banchi di cibo di strada sono molto frequentati.",
+"end": "Prima di andare, assaggia qualcosa al banco, come fanno i romani. Un mercato si capisce davvero solo così: con le mani e con il palato."
+}
+},
+"en": {
+"hook": "We're at Testaccio Market. Shall I tell you what's hidden beneath the floor?",
+"quick": "Welcome to Testaccio Market. In 2012 it moved into this bright, modern building, with stalls for fruit, vegetables, meat, fish and street food. It's the market of a district that shaped the history of Roman cooking, and you can tell: locals do their daily shopping here, and people eat standing up at the counter too. During the digging for the new building, remains of ancient Roman warehouses came to light, some visible under glass panels.",
+"cur": "Watch where you step: in some places, beneath glass panels, you can see the remains of Roman-era warehouses. Walls and amphorae emerged during the excavations for the new market. It's no coincidence: two thousand years ago, just steps from here, the city's great river port stood, and the area was full of storehouses for goods. Today, above those ancient warehouses, food is still being sold: in a way, the story goes on.",
+"full": {
+"intro": "Listen to the market: stallholders' voices, knives on chopping boards, someone asking for advice on the fish of the day. Breathe in: bread, cheese, fruit, freshly fried food. Nothing here is put on for show. This is a Roman neighbourhood doing its daily shopping.",
+"history": "Testaccio has always had a market at its heart. For decades it was held in the main square, with open-air stalls. In 2012 it moved to this new, larger and more modern building, with a bright roof and space for traditional stalls and street food. When the foundations were dug, remains of Roman warehouses came to light: a reminder of when, in imperial times, this area was the heart of Rome's trade, close to the port on the Tiber.",
+"details": "The market is divided into many numbered stalls. There's fruit and veg, butchers, fishmongers, bakers and cheese stalls, but also street food counters where you can taste traditional Roman dishes in quick versions. Testaccio is the home of the 'fifth quarter', the cheapest parts of the animal, turned into famous dishes such as oxtail stew: here you'll find modern takes on them too.",
+"look": "Watch the most traditional stalls: seasonal fruit laid out with care, hand-written signs, banter between stallholders and regulars. Then look for the glass panels in the floor, where you can glimpse the Roman remains.",
+"tips": "The best time is the morning, when the market is liveliest and the stalls are full. Check opening days and times before planning your visit. Be patient at lunchtime: the street food counters get very busy. Bring a bag if you plan to buy fresh produce.",
+"end": "Before you leave, taste something at the counter, as Romans do. You only really understand a market this way: with your hands and your palate."
+}
+}
+},
+"isola": {
+"src": [
+"https://www.turismoroma.it/it/luoghi/isola-tiberina"
+],
+"it": {
+"hook": "Siamo sull'Isola Tiberina. Ti racconto perché quest'isola cura le persone da più di duemila anni?",
+"quick": "Sei sull'Isola Tiberina, la piccola isola nel mezzo del Tevere. È legata alla medicina da più di duemila anni: all'inizio del III secolo avanti Cristo, dopo una pestilenza, vi fu fondato il tempio di Esculapio, dio della guarigione. Ancora oggi sull'isola c'è un ospedale, il Fatebenefratelli. La collegano alle due rive Ponte Fabricio, del 62 avanti Cristo, il più antico ponte di Roma ancora in uso con la struttura originale, e Ponte Cestio, verso Trastevere.",
+"cur": "Scendi sulla banchina dalla punta sud dell'isola. I Romani rivestirono quella parte di travertino dandole la forma della prua di una nave, come se l'isola navigasse sul fiume. Guarda con attenzione: un frammento della decorazione si vede ancora, con il bastone con il serpente attorcigliato, simbolo di Esculapio. È lo stesso simbolo che ancora oggi rappresenta la medicina in tutto il mondo.",
+"full": {
+"intro": "Fermati sul ponte e guarda l'acqua che scorre intorno all'isola. Senti il rumore del fiume, più forte qui che altrove. L'Isola Tiberina sembra una piccola nave ancorata in mezzo a Roma, e i Romani la immaginavano proprio così.",
+"history": "La storia dell'isola è legata alla medicina da più di duemila anni. Secondo gli storici antichi, all'inizio del III secolo avanti Cristo una grave pestilenza colpì Roma. I Romani consultarono i libri sacri e mandarono una nave in Grecia, a Epidauro, per portare in città il culto di Esculapio, dio della guarigione. La tradizione racconta che un serpente, simbolo del dio, scese dalla nave proprio su quest'isola: un racconto leggendario, ma che spiega perché qui fu costruito il tempio di Esculapio. Da allora l'isola è sempre stata un luogo di cura. Nel Cinquecento vi si stabilirono i frati che fondarono l'ospedale Fatebenefratelli, ancora attivo.",
+"details": "Sull'isola c'è anche la chiesa di San Bartolomeo, costruita intorno all'anno Mille, nel luogo dove sorgeva l'antico tempio. L'isola è collegata alle rive da due ponti antichi. Ponte Fabricio, verso il Ghetto, fu costruito nel 62 avanti Cristo ed è il più antico ponte di Roma ancora in uso con la sua struttura originale. Ponte Cestio collega l'isola a Trastevere. Poco più a valle, in mezzo al fiume, vedi un arco isolato: è quello che resta di Ponte Rotto, un antico ponte crollato più volte.",
+"look": "Su Ponte Fabricio, guarda le erme in pietra con quattro volti: per questo i romani lo chiamano anche ponte dei Quattro Capi. Poi scendi sulla banchina per vedere l'isola dal basso, con le sue mura di pietra e la forma allungata come una nave.",
+"tips": "Il momento migliore è al tramonto o la sera, quando le luci si riflettono sul fiume. Puoi inserirla tra una visita al Ghetto e una passeggiata verso Trastevere. D'estate, sulle banchine, ci sono spesso eventi e cinema all'aperto: verifica il programma.",
+"end": "Prima di andare, guarda ancora una volta l'acqua intorno a te. Da più di duemila anni, su questa piccola isola, qualcuno si prende cura degli altri."
+}
+},
+"en": {
+"hook": "We're on Tiber Island. Shall I tell you why this island has been healing people for more than two thousand years?",
+"quick": "You're on Tiber Island, the little island in the middle of the river. It has been linked to medicine for more than two thousand years: in the early third century BC, after a plague, a temple to Aesculapius, god of healing, was founded here. There's still a hospital on the island today, the Fatebenefratelli. It's joined to the two banks by Ponte Fabricio, from 62 BC, Rome's oldest bridge still in use with its original structure, and by Ponte Cestio, towards Trastevere.",
+"cur": "Go down to the riverbank at the southern tip of the island. The Romans faced that part with travertine, shaping it like the prow of a ship, as if the island were sailing down the river. Look carefully: a fragment of the decoration is still visible, with the staff and its coiled serpent, the symbol of Aesculapius. It's the same symbol that still represents medicine all over the world today.",
+"full": {
+"intro": "Stop on the bridge and watch the water flowing around the island. Listen to the river, louder here than elsewhere. Tiber Island looks like a small ship anchored in the middle of Rome, and that's exactly how the Romans imagined it.",
+"history": "The island's story has been linked to medicine for more than two thousand years. According to ancient historians, in the early third century BC a terrible plague struck Rome. The Romans consulted their sacred books and sent a ship to Epidaurus in Greece, to bring back the cult of Aesculapius, god of healing. Tradition says that a serpent, the god's symbol, slipped off the ship onto this very island: a legendary tale, but it explains why the temple of Aesculapius was built here. Ever since, the island has been a place of healing. In the sixteenth century friars settled here and founded the Fatebenefratelli hospital, which is still in operation.",
+"details": "The island also has the church of San Bartolomeo, built around the year 1000 on the site of the ancient temple. Two ancient bridges join it to the banks. Ponte Fabricio, towards the Ghetto, was built in 62 BC and is Rome's oldest bridge still in use with its original structure. Ponte Cestio links the island with Trastevere. A little downstream, in the middle of the river, you'll see a lone arch: it's what remains of Ponte Rotto, the Broken Bridge, an ancient bridge that collapsed several times.",
+"look": "On Ponte Fabricio, look at the stone pillars carved with four faces: that's why Romans also call it the bridge of the Four Heads. Then go down to the riverbank to see the island from below, with its stone walls and long, ship-like shape.",
+"tips": "The best time is sunset or evening, when the lights reflect on the river. You can fit it in between a visit to the Ghetto and a walk towards Trastevere. In summer there are often events and open-air cinema on the riverbanks: check the programme.",
+"end": "Before you leave, look once more at the water around you. For more than two thousand years, on this little island, someone has been taking care of others."
+}
+}
+},
+"ghetto": {
+"src": [],
+"it": {
+"hook": "Siamo nel Ghetto ebraico. Ti racconto la storia della comunità ebraica più antica d'Europa?",
+"quick": "Sei nel Ghetto ebraico di Roma. La comunità ebraica romana è la più antica d'Europa: è presente in città da più di duemila anni. Nel 1555 papa Paolo IV la costrinse a vivere in un recinto chiuso lungo il Tevere, e il ghetto rimase fino al 1870. Il 16 ottobre 1943 più di mille ebrei romani furono rastrellati e deportati dai nazisti. Oggi il quartiere, con il Portico d'Ottavia e la Grande Sinagoga, è un luogo di memoria, ma anche di vita e di cucina giudaico-romanesca.",
+"cur": "Guarda a terra davanti ad alcuni portoni: vedrai piccole targhe di ottone incastonate tra i sampietrini. Sono le pietre d'inciampo. Ognuna riporta il nome, l'anno di nascita, la data di deportazione e il destino di una persona che abitava in quella casa. Sono un progetto dell'artista tedesco Gunter Demnig, diffuso in tutta Europa. Fermati a leggerne una: è un modo semplice per ricordare.",
+"full": {
+"intro": "Cammina piano. Intorno a te ci sono ristoranti, forni, botteghe, voci di bambini che escono da scuola. Ma ogni pietra di questo quartiere racconta una storia lunga, fatta di resistenza, di dolore e di vita che continua.",
+"history": "Gli ebrei vivono a Roma da più di duemila anni: la loro comunità è la più antica d'Europa. Per secoli abitarono in diverse zone della città, tra cui Trastevere. Nel 1555 papa Paolo IV ordinò che vivessero tutti in un recinto chiuso, lungo il Tevere: nacque così il ghetto. Era un'area piccola, sovraffollata, spesso allagata dal fiume, con porte chiuse di notte. Il ghetto fu abolito solo nel 1870, quando Roma entrò a far parte del Regno d'Italia. Poi arrivò la tragedia: il 16 ottobre 1943 i nazisti rastrellarono più di mille ebrei romani e li deportarono ad Auschwitz. Solo sedici tornarono.",
+"details": "Il cuore del quartiere è il Portico d'Ottavia, un grande portico costruito in epoca romana e dedicato dall'imperatore Augusto alla sorella Ottavia. Nel Medioevo, tra le sue colonne, si teneva il mercato del pesce. Lungo il Tevere si alza la Grande Sinagoga, inaugurata nel 1904, con la sua cupola quadrata ben visibile in tutta la città. Al suo interno c'è il Museo Ebraico di Roma. Nel 1986 papa Giovanni Paolo II la visitò: fu la prima volta di un papa in una sinagoga.",
+"look": "Guarda a terra le pietre d'inciampo, con i nomi dei deportati. Poi alza lo sguardo verso la cupola della sinagoga. Lungo la via principale, osserva i forni e i ristoranti: la cucina giudaico-romanesca, con i carciofi alla giudia, è una delle tradizioni più vive del quartiere.",
+"tips": "Il momento migliore è al mattino o all'ora di pranzo. Per musei e luoghi di culto, controlla in anticipo orari e modalità di visita, tenendo conto del sabato e delle festività ebraiche, quando molte attività sono chiuse. Rispetta i luoghi di memoria.",
+"end": "Prima di andare, fermati un momento davanti a una pietra d'inciampo. Leggi il nome ad alta voce, anche solo nella tua mente. È così che la memoria resta viva."
+}
+},
+"en": {
+"hook": "We're in the Jewish Ghetto. Shall I tell you the story of Europe's oldest Jewish community?",
+"quick": "You're in Rome's Jewish Ghetto. Rome's Jewish community is the oldest in Europe: it has been in the city for more than two thousand years. In 1555 Pope Paul IV forced it to live in a walled enclosure along the Tiber, and the ghetto lasted until 1870. On 16 October 1943 more than a thousand Roman Jews were rounded up and deported by the Nazis. Today the district, with the Portico of Octavia and the Great Synagogue, is a place of remembrance, but also of life and of Roman Jewish cooking.",
+"cur": "Look at the ground in front of some doorways: you'll see small brass plaques set among the cobblestones. These are the Stolpersteine, the stumbling stones. Each bears the name, year of birth, date of deportation and fate of a person who lived in that house. They're a project by the German artist Gunter Demnig, found all over Europe. Stop to read one: it's a simple way to remember.",
+"full": {
+"intro": "Walk slowly. Around you are restaurants, bakeries, shops, children's voices as school lets out. But every stone in this district tells a long story, of resilience, of grief and of life that goes on.",
+"history": "Jews have lived in Rome for more than two thousand years: theirs is the oldest community in Europe. For centuries they lived in different parts of the city, including Trastevere. In 1555 Pope Paul IV ordered them all to live in a walled enclosure along the Tiber: that's how the ghetto was born. It was small, overcrowded, often flooded by the river, with gates locked at night. The ghetto was only abolished in 1870, when Rome became part of the Kingdom of Italy. Then came tragedy: on 16 October 1943 the Nazis rounded up more than a thousand Roman Jews and deported them to Auschwitz. Only sixteen came back.",
+"details": "The heart of the district is the Portico of Octavia, a great colonnade built in Roman times and dedicated by the emperor Augustus to his sister Octavia. In the Middle Ages the fish market was held among its columns. Along the Tiber rises the Great Synagogue, inaugurated in 1904, with its square dome visible across the city. Inside is the Jewish Museum of Rome. In 1986 Pope John Paul II visited it: the first time a pope had entered a synagogue.",
+"look": "Look down at the stumbling stones with the names of those deported. Then look up at the synagogue's dome. Along the main street, notice the bakeries and restaurants: Roman Jewish cooking, with its fried artichokes, carciofi alla giudia, is one of the district's liveliest traditions.",
+"tips": "The best time is the morning or lunchtime. For museums and places of worship, check opening times and visiting arrangements in advance, bearing in mind the Sabbath and Jewish holidays, when many places are closed. Be respectful at places of remembrance.",
+"end": "Before you leave, stop for a moment in front of a stumbling stone. Read the name aloud, even if only in your head. That's how memory stays alive."
+}
+}
+},
+"bocca": {
+"src": [
+"https://www.turismoroma.it/it/luoghi/bocca-della-verita"
+],
+"it": {
+"hook": "Siamo davanti alla Bocca della Verità. Ti racconto cosa succede, secondo la leggenda, a chi mente?",
+"quick": "Davanti a te c'è la Bocca della Verità, un grande disco di marmo antico con un volto barbuto, forse una divinità fluviale. In epoca romana era probabilmente un tombino o parte di una fontana. Dal 1632 si trova nel portico della chiesa di Santa Maria in Cosmedin. Una leggenda medievale racconta che morda la mano di chi mente. Il film Vacanze romane, del 1953, con Gregory Peck e Audrey Hepburn, l'ha resa famosa in tutto il mondo.",
+"cur": "Dopo la foto con la mano nella Bocca, entra nella chiesa di Santa Maria in Cosmedin. In un reliquiario è custodito un cranio attribuito a san Valentino, patrono degli innamorati. L'attribuzione è della tradizione, ma molti visitatori passano di qui proprio per questo. Guarda anche il pavimento della chiesa, decorato a intarsi di marmi colorati, e il campanile romanico, uno dei più belli di Roma.",
+"full": {
+"intro": "Guarda questo volto di pietra: gli occhi vuoti, la bocca spalancata, la barba scolpita. Da secoli la gente mette la mano in quella bocca, con un piccolo brivido. E la domanda è sempre la stessa: e se fosse vero?",
+"history": "La Bocca della Verità è un grande disco di marmo di epoca romana. Rappresenta probabilmente una divinità legata all'acqua, forse un dio fluviale o l'Oceano. In origine era forse un tombino o parte di una fontana. Nel Medioevo nacque la leggenda: chi metteva la mano nella bocca e diceva una bugia, l'avrebbe persa. Dal 1632 il disco si trova nel portico della chiesa di Santa Maria in Cosmedin. La chiesa è molto antica: nell'VIII secolo fu affidata alla comunità greca di Roma, e il nome Cosmedin viene dal greco e significa ornamento.",
+"details": "Nel 1953 la Bocca della Verità diventò famosa in tutto il mondo grazie al film Vacanze romane. In una scena, Gregory Peck finge di perdere la mano nella bocca, e Audrey Hepburn si spaventa. Da allora, la fila per la foto non si è più fermata. La chiesa di Santa Maria in Cosmedin ha un campanile romanico del XII secolo, con finestre ad arco, e un interno raccolto con un bel pavimento di marmi colorati.",
+"look": "Osserva i dettagli del volto: le ciocche della barba, i fori degli occhi e delle narici. Poi guardati intorno: proprio davanti alla chiesa ci sono due templi romani tra i meglio conservati della città, uno rotondo e uno rettangolare. Qui, nell'antichità, c'era il Foro Boario, il mercato del bestiame.",
+"tips": "Considera possibili code, soprattutto nelle ore centrali. Arriva al mattino presto per una foto più tranquilla. Controlla l'accesso del giorno, perché l'orario del portico può variare. Dopo, attraversa la strada per vedere i templi da vicino.",
+"end": "Prima di andare, metti la mano nella Bocca, se non l'hai ancora fatto. Ricorda solo una cosa: secondo la leggenda, la verità conviene sempre."
+}
+},
+"en": {
+"hook": "Here we are at the Mouth of Truth. Shall I tell you what, according to legend, happens to liars?",
+"quick": "In front of you is the Mouth of Truth, a large disc of ancient marble with a bearded face, perhaps a river god. In Roman times it was probably a drain cover or part of a fountain. Since 1632 it has stood in the portico of the church of Santa Maria in Cosmedin. A medieval legend says it bites off the hand of anyone who lies. The 1953 film Roman Holiday, with Gregory Peck and Audrey Hepburn, made it famous around the world.",
+"cur": "After your photo with your hand in the Mouth, step inside the church of Santa Maria in Cosmedin. A reliquary holds a skull attributed to Saint Valentine, patron saint of lovers. The attribution comes from tradition, but many visitors come here just for that. Look also at the church floor, inlaid with coloured marble, and at the Romanesque bell tower, one of the most beautiful in Rome.",
+"full": {
+"intro": "Look at this stone face: empty eyes, gaping mouth, carved beard. For centuries people have put their hand in that mouth with a little shiver. And the question is always the same: what if it's true?",
+"history": "The Mouth of Truth is a large marble disc from Roman times. It probably depicts a water deity, perhaps a river god or Oceanus. Originally it may have been a drain cover or part of a fountain. In the Middle Ages the legend took shape: anyone who put their hand in the mouth and told a lie would lose it. Since 1632 the disc has stood in the portico of the church of Santa Maria in Cosmedin. The church is very old: in the eighth century it was given to Rome's Greek community, and the name Cosmedin comes from the Greek for ornament.",
+"details": "In 1953 the Mouth of Truth became world-famous thanks to the film Roman Holiday. In one scene, Gregory Peck pretends to lose his hand in the mouth, and Audrey Hepburn gets a fright. Since then the queue for photos has never stopped. The church of Santa Maria in Cosmedin has a twelfth-century Romanesque bell tower with arched windows, and an intimate interior with a beautiful floor of coloured marble.",
+"look": "Notice the details of the face: the locks of the beard, the holes for the eyes and nostrils. Then look around: right in front of the church stand two of the city's best-preserved Roman temples, one round and one rectangular. In ancient times this was the Forum Boarium, the cattle market.",
+"tips": "Expect queues, especially in the middle of the day. Arrive early in the morning for a calmer photo. Check access on the day, as the portico's hours can vary. Afterwards, cross the road to see the temples up close.",
+"end": "Before you leave, put your hand in the Mouth if you haven't yet. Just remember one thing: according to legend, the truth always pays."
+}
+}
+}
+}
