@@ -14,7 +14,7 @@
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=(), browsing-topics=()
 # csp:start
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-4XTnpW5zJ84JYwWviPXvTIlLr09U3iy7hxQboS6w9S8=' 'sha256-H41usmWWjDe4mwH4EdG3aV8ZzNQkH6hjmL9gLedNl9M=' 'sha256-OiDT5lTD68xuMZJnCA2WmRxcoH1TWWIRjqTa1VF8yQs=' 'sha256-lxEs6OlhgsbcpelXzeqx+fXXS+30vFGRW+qrydAUmSo=' 'sha256-s3M3rEkSOiSXBwKowlpkAIkQjWfU9H+QByoBR3KYzSw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-HwnB7Jliu4zsJf3VKIitBsQ/84zOcyQ1pt/0Ec3X0BA=' 'sha256-NEBdplmLfh1VhJMrhsa+pLERJMhz7OOaX/DN2mRrayI=' 'sha256-OiDT5lTD68xuMZJnCA2WmRxcoH1TWWIRjqTa1VF8yQs=' 'sha256-W7rNlqZX+Ne3J1hQ59p4J5jzwiyy+hbu2nd5k4Qoaes=' 'sha256-s3M3rEkSOiSXBwKowlpkAIkQjWfU9H+QByoBR3KYzSw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 # csp:end
 
 /sw.js
@@ -35,6 +35,10 @@
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
 /tiles/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+# Audio registrato delle audioguide: il nome contiene l'impronta del testo (nuovo testo = nuovo file).
+/audio/*
+  Cache-Control: public, max-age=31536000, immutable
 
 /offline.json
   Cache-Control: no-cache

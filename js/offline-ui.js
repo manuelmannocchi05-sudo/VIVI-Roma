@@ -1,6 +1,6 @@
 /* VIVI Roma — pannello «Scarica viaggio per l'uso offline» (nella pagina del viaggio). Caricato solo se serve. */
 import {buildList,manifest,download,verify,remove,usage,record,markStarted,swReady,sum} from "./offline.js";
-import {t,locale} from "./i18n.js";
+import {t,locale,getLang} from "./i18n.js";
 
 let C=null,busy=null,lastCheck=null;
 export function init(ctx){C=ctx;}
@@ -12,7 +12,7 @@ function stopsOf(plan){return plan.days.flatMap(d=>d.stops).map(s=>({id:s.id,lat
 async function listFor(plan){
   const man=await manifest();
   const P=C.photos();
-  return buildList(man,stopsOf(plan),P,{screenW:Math.min(innerWidth,innerHeight>innerWidth?innerWidth:1100),dpr:window.devicePixelRatio||1});
+  return buildList(man,stopsOf(plan),P,{screenW:Math.min(innerWidth,innerHeight>innerWidth?innerWidth:1100),dpr:window.devicePixelRatio||1,lang:getLang()});
 }
 
 /* Stato del viaggio attuale: controlla davvero la cache e disegna il pannello */

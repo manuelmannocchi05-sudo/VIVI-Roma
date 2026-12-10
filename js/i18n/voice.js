@@ -1,5 +1,17 @@
 /* VIVI Voice — testi del lettore delle audioguide (italiano e inglese). Scaricati con js/voice-ui.js. */
 export const IT={
+  "voice.recVoice":p=>"Voce registrata VIVI · "+p.name,
+  "voice.deviceVoice":p=>"Voce del dispositivo · "+p.name,
+  "voice.back15":"Indietro di 15 secondi",
+  "voice.fwd15":"Avanti di 15 secondi",
+  "voice.seek":"Posizione nell'audioguida",
+  "voice.seekText":p=>p.now+" di "+p.total,
+  "voice.recLoading":"Caricamento dell'audio…",
+  "voice.recFallback":"Audio registrato non disponibile: uso la voce del dispositivo. Per ascoltarlo senza connessione, scarica il viaggio.",
+  "voice.recFallbackNone":"Audio registrato non disponibile senza connessione. Scarica il viaggio per ascoltarlo offline; intanto c'è la trascrizione.",
+  "voice.recBadge":"Audio registrato",
+  "voice.recAbout":"Questa audioguida è registrata in anticipo con una voce sintetica: suona uguale su ogni telefono, ha una posizione al secondo e, dove il telefono lo consente, continua a schermo bloccato o con l'app in secondo piano, con i comandi della schermata di blocco. Si scarica solo quando premi Ascolta; per averla senza connessione scarica il viaggio.",
+  "voice.recCredit":p=>"Voce «"+p.name+"» generata con "+p.engine+" ("+p.license+").",
   "voice.awake":"Tieni lo schermo acceso durante l'ascolto",
   "voice.awakeHint":"Su molti telefoni, se lo schermo si spegne, la voce si ferma: così l'ascolto continua mentre guardi il monumento.",
   "voice.switchedLocal":p=>"Senza connessione: uso la voce del dispositivo «"+p.name+"».",
@@ -38,9 +50,21 @@ export const IT={
   "voice.libSub":p=>p.n+" luoghi raccontati, in italiano e in inglese",
   "voice.libSearch":"Cerca un luogo o una zona",
   "voice.libDur":p=>"Rapido "+p.q+" · Completa "+p.f,
-  "voice.libFine":"Le audioguide usano la voce del tuo dispositivo: nessun audio da scaricare."
+  "voice.libFine":"Le audioguide usano la voce del tuo dispositivo. Quelle con l'etichetta «Audio registrato» hanno una voce preregistrata, scaricata solo quando premi Ascolta."
 };
 export const EN={
+  "voice.recVoice":p=>"VIVI recorded voice · "+p.name,
+  "voice.deviceVoice":p=>"Device voice · "+p.name,
+  "voice.back15":"Back 15 seconds",
+  "voice.fwd15":"Forward 15 seconds",
+  "voice.seek":"Position in the audio guide",
+  "voice.seekText":p=>p.now+" of "+p.total,
+  "voice.recLoading":"Loading audio…",
+  "voice.recFallback":"Recorded audio unavailable: using the device voice. To listen offline, download your trip.",
+  "voice.recFallbackNone":"Recorded audio isn't available without a connection. Download your trip to listen offline; the transcript is here meanwhile.",
+  "voice.recBadge":"Recorded audio",
+  "voice.recAbout":"This audio guide is pre-recorded with a synthetic voice: it sounds the same on every phone, has a real position in seconds and, where your phone allows it, keeps playing with the screen locked or the app in the background, with lock-screen controls. It downloads only when you tap Listen; to have it offline, download your trip.",
+  "voice.recCredit":p=>"Voice “"+p.name+"” generated with "+p.engine+" ("+p.license+").",
   "voice.awake":"Keep the screen on while listening",
   "voice.awakeHint":"On many phones the voice stops when the screen turns off: this keeps the guide going while you look at the monument.",
   "voice.switchedLocal":p=>"No connection: using the device voice “"+p.name+"”.",
@@ -79,5 +103,5 @@ export const EN={
   "voice.libSub":p=>p.n+" places told, in Italian and English",
   "voice.libSearch":"Search for a place or area",
   "voice.libDur":p=>"Quick "+p.q+" · Full "+p.f,
-  "voice.libFine":"The audio guides use your device's voice: no audio to download."
+  "voice.libFine":"The audio guides use your device's voice. Those labelled “Recorded audio” have a pre-recorded voice, downloaded only when you tap Listen."
 };

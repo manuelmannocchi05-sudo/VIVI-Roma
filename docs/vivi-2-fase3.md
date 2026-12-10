@@ -76,3 +76,19 @@ della guida al servizio vocale del suo produttore. Nessun tracciamento nuovo.
   scaricato.
 - Alternative valutate: file audio pregenerati con Kokoro-82M (Apache 2.0) e Piper (voci con dataset CC0 / CC BY 4.0):
   campioni prodotti, nessun cambio di tecnologia senza approvazione.
+
+## Progetto pilota: audio registrato ibrido (10 dicembre 2026)
+
+- Cinque luoghi (Colosseo, Pantheon, Fontana di Trevi, Fori Imperiali, San Pietro), tre modalità, italiano e inglese:
+  30 file MP3 in `audio/<lingua>/<luogo>-<modalità>.<impronta>.mp3`. Tutti gli altri luoghi restano con la sintesi vocale.
+- Voci: Kokoro-82M (Apache 2.0), «if_sara» per l'italiano e «af_heart» per l'inglese. Generazione locale e gratuita:
+  `node tools/audio-rec/export.mjs <luoghi> > frasi.json`, `python3 tools/audio-rec/gen.py frasi.json OUT`,
+  `python3 tools/audio-rec/publish.py --it OUT --en OUT`, poi `node tools/stamp.mjs`.
+- Ogni frase ha il suo istante d'inizio: trascrizione sincronizzata e posizione salvata (frase + secondi).
+  L'impronta nel nome del file deriva dal testo letto: se il testo cambia, il test `voice-rec.test.js` fallisce finché
+  l'audio non viene rigenerato.
+- Lettore (`js/voice-rec.js`): `<audio>` con `preload="none"` (nessun download prima di «Ascolta»), barra in secondi,
+  ±15 s, capitoli, velocità, Media Session (schermata di blocco, cuffie) dove supportata. La voce del dispositivo resta
+  selezionabile e subentra in automatico se il file non è raggiungibile.
+- Offline: «Scarica viaggio» aggiunge l'audio registrato delle tappe nella lingua dell'app (cache del viaggio).
+  Il service worker non salva mai l'audio da solo e risponde alle richieste parziali (Range) con 206.

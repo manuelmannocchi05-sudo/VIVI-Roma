@@ -16,13 +16,13 @@
    precedente dell'involucro, così una pagina rimasta aperta trova ancora i moduli che sta usando. Le copie dei viaggi
    scaricati (cache vivi-roma-offline-*) non vengono mai cancellate dal service worker. */
 /* precache:start */
-const VERSION="a6776596b8e8";
+const VERSION="aa8d5dd38756";
 const TILES_VERSION="2026-11-19-dd5a2f8a";
 const PRECACHE=["./",
  "./crediti.html",
  "./manifest.webmanifest",
  "./icon.svg",
- "./css/style.css?v=cb6613b4c6",
+ "./css/style.css?v=47376ad221",
  "./js/contact.js?v=c592acc8b5",
  "./js/data/audio-meta.js?v=6bd82c2bdd",
  "./js/data/photos.js?v=42bfb2f6cc",
@@ -34,9 +34,9 @@ const PRECACHE=["./",
  "./js/editor.js?v=b8391a3280",
  "./js/i18n.js?v=fb411fb8df",
  "./js/i18n/companion.js?v=d7d782f7a0",
- "./js/i18n/en.js?v=243f03794f",
- "./js/i18n/it.js?v=b09c635dd3",
- "./js/i18n/voice.js?v=de6607f3ce",
+ "./js/i18n/en.js?v=58a5e8a283",
+ "./js/i18n/it.js?v=a1f1169ad3",
+ "./js/i18n/voice.js?v=2cdc054bc1",
  "./js/live-ui.js?v=e950d7d602",
  "./js/live.js?v=674d7fb3b3",
  "./js/main.js?v=d149abd05b",
@@ -44,14 +44,15 @@ const PRECACHE=["./",
  "./js/metrics-config.js?v=53ebc59861",
  "./js/metrics-schema.js?v=d4d92e7968",
  "./js/metrics.js?v=261ed07f76",
- "./js/offline-ui.js?v=75a5e08710",
- "./js/offline.js?v=6fcf03bca2",
+ "./js/offline-ui.js?v=b92da3177d",
+ "./js/offline.js?v=c5bb5fa873",
  "./js/planner.js?v=6a1e73a8a9",
  "./js/pwa.js?v=8fac90f78a",
  "./js/quiz-data.js?v=10e65f2bb2",
  "./js/trips.js?v=65493d660d",
- "./js/voice-ui.js?v=ec0e1adfe3",
- "./js/voice.js?v=be7e85acc8",
+ "./js/voice-rec.js?v=4edf97cede",
+ "./js/voice-ui.js?v=903cd83780",
+ "./js/voice.js?v=39693d3f55",
  "./fonts/dm-sans-latin-wght-normal.woff2",
  "./fonts/playfair-display-latin-wght-italic.woff2",
  "./fonts/playfair-display-latin-wght-normal.woff2",
@@ -190,6 +191,25 @@ self.addEventListener("message",event=>{
   if(d.type==="vivi:shell")port.postMessage({version:VERSION,shell:SHELL,files:PRECACHE});
 });
 
+/* Audio registrato: mai salvato in automatico (solo «Scarica viaggio» lo mette in cache).
+   Se è in cache, risponde anche alle richieste parziali (Range) con 206: Safari e iPhone le usano sempre per l'audio
+   e non riproducono un file servito per intero a una richiesta parziale. */
+async function media(request){
+  const hit=await caches.match(request.url,{ignoreVary:true});
+  if(!hit)return fetch(request);
+  const range=request.headers.get("range");
+  if(!range)return hit;
+  const buf=await hit.arrayBuffer(),size=buf.byteLength;
+  const m=/bytes=(\d*)-(\d*)/.exec(range);
+  let start=m&&m[1]!==""?+m[1]:0,end=m&&m[2]!==""?+m[2]:size-1;
+  if(m&&m[1]===""&&m[2]!==""){start=Math.max(0,size-+m[2]);end=size-1;}
+  if(start>=size||start>end)return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+size}});
+  end=Math.min(end,size-1);
+  return new Response(buf.slice(start,end+1),{status:206,statusText:"Partial Content",headers:{
+    "Content-Type":hit.headers.get("Content-Type")||"audio/mpeg","Content-Length":String(end-start+1),
+    "Content-Range":"bytes "+start+"-"+end+"/"+size,"Accept-Ranges":"bytes"}});
+}
+
 self.addEventListener("fetch",event=>{
   const request=event.request;
   if(request.method!=="GET")return;
@@ -198,6 +218,7 @@ self.addEventListener("fetch",event=>{
   if(request.mode==="navigate"){event.respondWith(navigate(event));return;}
   if(url.pathname===scopePath+"sw.js")return;
   if(url.pathname.startsWith(scopePath+"tiles/")){event.respondWith(tile(request));return;}
+  if(url.pathname.startsWith(scopePath+"audio/")){event.respondWith(media(request));return;}
   if(url.pathname.startsWith(scopePath+"img/")&&!url.pathname.startsWith(scopePath+"img/icons/")){event.respondWith(image(event));return;}
   event.respondWith((async()=>{
     const hit=await fromShell(request)||await caches.match(request);

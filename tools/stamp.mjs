@@ -42,7 +42,7 @@ export function stampHtml(html,{imports,css,main}){
    Pagine, CSS e moduli con impronta, font, icone, manifest, Leaflet. Le foto no: le salva sw.js mentre si naviga. */
 /* Testi delle audioguide: pesanti e utili solo a chi ascolta: niente salvataggio all'avvio. Si salvano quando si usano
    o con «Scarica viaggio» (js/offline.js), insieme a foto e tasselli del viaggio. */
-export const LAZY_ONLY=/\/js\/data\/audio-(it|en)\.js/;
+export const LAZY_ONLY=/\/js\/data\/audio-(it|en|rec)\.js/;
 export function precacheList({imports,css}){
   const files=fs.readdirSync(path.join(ROOT,"fonts")).filter(f=>f.endsWith(".woff2")).map(f=>"./fonts/"+f).sort();
   const icons=fs.readdirSync(path.join(ROOT,"img/icons")).filter(f=>f.endsWith(".png")).map(f=>"./img/icons/"+f).sort();
@@ -96,7 +96,11 @@ export function offlineManifest(d,core){
   for(const f of fs.readdirSync(path.join(ROOT,"img/places")).sort()){const m=f.match(/^(.*)-(\d+)\.webp$/);if(!m)continue;(photos[m[1]]||(photos[m[1]]={}))[m[2]]=size("img/places/"+f);}
   const tiles={};const tdir=path.join(ROOT,"tiles");
   if(fs.existsSync(tdir))for(const z of fs.readdirSync(tdir).filter(x=>/^\d+$/.test(x)))for(const x of fs.readdirSync(path.join(tdir,z)))for(const y of fs.readdirSync(path.join(tdir,z,x)))tiles[z+"/"+x+"/"+y.replace(/\.mvt\.gz$/,"")]=size(path.join("tiles",z,x,y));
-  return {core:core.map(u=>[u,size((u.replace(/^\.\//,"").replace(/\?.*$/,""))||"index.html")]),audio,photos,tiles};
+  /* audio registrato (pilota): audio/<lingua>/<luogo>-<modalità>.<hash>.mp3 */
+  const rec={};const adir=path.join(ROOT,"audio");
+  if(fs.existsSync(adir))for(const l of fs.readdirSync(adir).filter(x=>/^(it|en)$/.test(x)))for(const f of fs.readdirSync(path.join(adir,l)).sort()){
+    const m=f.match(/^([a-z0-9]+)-(quick|full|cur)\.[0-9a-f]{8}\.mp3$/);if(m)((rec[l]||(rec[l]={}))[m[1]]||(rec[l][m[1]]=[])).push(["./audio/"+l+"/"+f,size("audio/"+l+"/"+f)]);}
+  return {core:core.map(u=>[u,size((u.replace(/^\.\//,"").replace(/\?.*$/,""))||"index.html")]),audio,photos,tiles,rec};
 }
 if(process.argv[1]&&process.argv[1].endsWith("stamp.mjs")){
   const d=stampData();

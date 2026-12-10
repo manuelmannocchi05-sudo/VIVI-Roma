@@ -35,13 +35,15 @@ const RN="(XXIII|XXII|XXI|XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII
 /* Nomi stranieri o latini che le voci tendono a sbagliare: grafia «fonetica» solo per la voce */
 const SAY_IT=[[/\bVelázquez\b/g,"Velàsquez"],[/\bJohn Keats\b/g,"Gion Chits"],[/\bKeats\b/g,"Chits"],[/\bShelley\b/g,"Scelli"],[/\bPercy Bysshe\b/g,"Persi Bisc"],[/\bMullooly\b/g,"Mulùli"],[/\bHagenbeck\b/g,"Àghenbek"],[/\bGueffier\b/g,"Ghefié"],[/\bRichard Meier\b/g,"Rìciard Màier"],[/\bMark Twain\b/g,"Mark Tuein"],[/\bGregory Peck\b/g,"Grègori Pek"],[/\bAudrey Hepburn\b/g,"Òdri Èpburn"],[/\bGregory Corso\b/g,"Grègori Corso"],[/\bWilliam Wetmore Story\b/g,"Uìlliam Uètmor Stòri"],[/\bByron\b/g,"Bàiron"]];
 const SAY_EN=[[/\bCaecus\b/g,"Seekus"],[/\bCaecilia\b/g,"Sesilia"],[/\bTrastevere\b/g,"Trass-TAY-veh-reh"],[/\bTestaccio\b/g,"Tess-TAH-cho"],[/\bGianicolo\b/g,"Jah-NEE-ko-lo"],[/\bPiazza\b/g,"Pee-AHT-sa"],[/\bVia\b/g,"Vee-a"]];
-export function speechText(text,lang="it"){
+/* rec: testo per l'audio registrato (Kokoro/Piper): niente grafie con trattini e maiuscole, pensate per le voci del browser */
+const SAY_EN_REC=SAY_EN.filter(([re])=>/Caec/.test(re.source));
+export function speechText(text,lang="it",{rec=false}={}){
   let s=String(text||"");
   s=s.replace(/[«»“”"]/g,"").replace(/…/g,"...");
   if(lang==="en"){
     s=s.replace(new RegExp("\\b([A-Z][a-zà-ÿ]+) "+RN+"\\b(?![a-z])","g"),(m,name,r)=>ROMAN[r]?name+" the "+ORD_EN[ROMAN[r]]:m);
     s=s.replace(/\bSt /g,"Saint ");
-    for(const [re,v] of SAY_EN)s=s.replace(re,v);
+    for(const [re,v] of rec?SAY_EN_REC:SAY_EN)s=s.replace(re,v);
   }else{
     s=s.replace(/\ba\.C\./g,"avanti Cristo").replace(/\bd\.C\./g,"dopo Cristo");
     /* «XII secolo», «III e il II secolo»: ordinale */

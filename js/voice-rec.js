@@ -1,0 +1,88 @@
+/* VIVI Roma 2.0 — VIVI Voice, audio registrato (progetto pilota).
+   Lettore basato su un normale elemento <audio>: posizione al secondo, avanzare e tornare indietro, velocità,
+   riproduzione in secondo piano e controlli multimediali del telefono dove il sistema li offre.
+   Stessa interfaccia del lettore a sintesi vocale (voice.js createPlayer), più: time, duration, seekTime(), skip().
+   Ogni frase della trascrizione ha il suo istante d'inizio (t), così la frase in ascolto resta evidenziata.
+   Il file audio si scarica solo quando l'utente preme «Ascolta» (preload="none" fino al primo play). */
+import {chapterOf} from "./voice.js";
+
+export function createRecPlayer({onChange=()=>{},Audio:A=typeof window!=="undefined"?window.Audio:null}={}){
+  let track=null,times=[],idx=0,rate=1,status="idle",ended=false,src="",audio=null,pendingTime=null,lastEmit=0,dur=0;
+  const emit=()=>{lastEmit=Date.now();onChange(api.state());};
+  const idxAt=t=>{let lo=0,hi=times.length-1,r=0;while(lo<=hi){const m=(lo+hi)>>1;if(times[m]<=t+0.05){r=m;lo=m+1;}else hi=m-1;}return r;};
+  function el(){
+    if(audio)return audio;
+    audio=new A();audio.preload="none";
+    audio.addEventListener("timeupdate",()=>{const i=idxAt(audio.currentTime);
+      if(i!==idx){idx=i;emit();}else if(Date.now()-lastEmit>900)emit();});
+    audio.addEventListener("playing",()=>{status="speaking";emit();});
+    audio.addEventListener("waiting",()=>{if(!audio.paused){status="buffering";emit();}});
+    audio.addEventListener("pause",()=>{if(!ended&&status!=="error:net"){status="paused";emit();}});
+    audio.addEventListener("ended",()=>{ended=true;status="done";idx=times.length-1;emit();});
+    audio.addEventListener("loadedmetadata",()=>{if(isFinite(audio.duration))dur=audio.duration;
+      if(pendingTime!=null){try{audio.currentTime=pendingTime;}catch(e){}pendingTime=null;}emit();});
+    audio.addEventListener("error",()=>{status="error:net";emit();});
+    audio.addEventListener("ratechange",()=>emit());
+    return audio;
+  }
+  const curTime=()=>audio&&audio.readyState>0?audio.currentTime:(pendingTime??times[idx]??0);
+  function setTime(t){
+    t=Math.max(0,Math.min(t,(dur||Infinity)-0.25));
+    idx=idxAt(t);ended=false;
+    if(audio&&audio.readyState>0){try{audio.currentTime=t;}catch(e){pendingTime=t;}}else pendingTime=t;
+    emit();
+  }
+  const api={
+    kind:"rec",
+    load(t,{at=0,time=null,src:s,times:ts,duration=0}={}){
+      api.stop();track=t;times=ts||[];src=s;dur=duration;ended=false;status="ready";
+      idx=Math.max(0,Math.min(at,times.length-1));pendingTime=time!=null?time:(times[idx]||0);
+      const a=el();if(a.getAttribute("src")!==src){a.preload="none";a.src=src;}
+      try{a.playbackRate=rate;a.defaultPlaybackRate=rate;}catch(e){}
+      emit();
+    },
+    play(){if(!track)return;const a=el();if(ended){ended=false;setTime(0);}
+      a.preload="auto";status="starting";emit();
+      try{a.playbackRate=rate;}catch(e){}
+      const p=a.play();if(p&&p.catch)p.catch(e=>{status=e&&e.name==="NotAllowedError"?"paused":"error:net";emit();});},
+    pause(){if(audio&&!audio.paused)audio.pause();else{status="paused";emit();}},
+    toggle(){api.state().playing?api.pause():api.play();},
+    stop(){if(audio){pendingTime=audio.readyState>0?audio.currentTime:pendingTime;if(!audio.paused)audio.pause();}status=track?"paused":"idle";},
+    /* lascia andare il file (chiusura del lettore): niente download in corso */
+    unload(){if(audio){audio.pause();audio.removeAttribute("src");try{audio.load();}catch(e){}}track=null;status="idle";},
+    seek(i){if(!track)return;i=Math.max(0,Math.min(i,times.length-1));setTime(times[i]||0);idx=i;emit();},
+    seekTime:setTime,
+    skip(sec){setTime(curTime()+sec);},
+    chapter(delta){
+      if(!track)return;
+      const c=chapterOf(track,idx),cur=track.chapters[c];
+      /* «indietro» oltre 3 secondi dall'inizio del capitolo torna al suo inizio */
+      const back=delta<0&&curTime()-(times[cur.start]||0)>3;
+      const target=back?c:Math.max(0,Math.min(track.chapters.length-1,c+delta));
+      api.seek(track.chapters[target].start);
+    },
+    setRate(r){rate=r;if(audio){try{audio.playbackRate=r;audio.defaultPlaybackRate=r;}catch(e){}}emit();},
+    setVoice(){},
+    state(){const playing=!!(audio&&!audio.paused&&!ended);
+      return {idx,playing,rate,voice:"rec",status,ended,total:times.length,chapter:track&&track.flat.length?chapterOf(track,idx):0,
+        time:curTime(),duration:dur||(audio&&isFinite(audio.duration)?audio.duration:0)};},
+    get track(){return track;},
+    get audio(){return audio;}
+  };
+  return api;
+}
+
+/* Controlli multimediali del telefono (schermata di blocco, cuffie, centro di controllo), dove il browser li offre */
+export function mediaSession({title,artist,album,artwork,handlers}){
+  const ms=typeof navigator!=="undefined"&&navigator.mediaSession;
+  if(!ms)return {update(){},clear(){}};
+  try{if(typeof MediaMetadata!=="undefined")ms.metadata=new MediaMetadata({title,artist,album,artwork});}catch(e){}
+  for(const [k,f] of Object.entries(handlers)){try{ms.setActionHandler(k,f);}catch(e){}}
+  return {
+    update(s){try{ms.playbackState=s.playing?"playing":"paused";
+      if(s.duration>0&&ms.setPositionState)ms.setPositionState({duration:s.duration,playbackRate:s.rate||1,position:Math.min(s.time,s.duration)});}catch(e){}},
+    clear(){try{ms.metadata=null;ms.playbackState="none";}catch(e){}
+      for(const k of Object.keys(handlers)){try{ms.setActionHandler(k,null);}catch(e){}}}
+  };
+}
+export const fmtTime=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};

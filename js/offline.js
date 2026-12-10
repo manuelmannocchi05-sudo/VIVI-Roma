@@ -33,7 +33,8 @@ export function photoWidth(avail,screenW=390,dpr=2){
 }
 
 /* Elenco dei file per un viaggio. stops: [{id,lat,lng}], photos: PHOTOS (base dei file per luogo) */
-export function buildList(man,stops,photos,{screenW=390,dpr=2}={}){
+/* lang: lingua dell'app; l'audio registrato (dove c'è) si scarica solo in quella lingua */
+export function buildList(man,stops,photos,{screenW=390,dpr=2,lang="it"}={}){
   const app=[],trip=[],skipped=[];
   for(const [u,b] of man.core)app.push({url:u,bytes:b,kind:"core"});
   for(const [u,b] of man.audio)app.push({url:u,bytes:b,kind:"audio"});
@@ -46,6 +47,8 @@ export function buildList(man,stops,photos,{screenW=390,dpr=2}={}){
     const w=photoWidth(Object.keys(sizes),screenW,dpr);const url="./img/places/"+base+"-"+w+".webp";
     if(!seen.has(url)){seen.add(url);trip.push({url,bytes:sizes[w],kind:"photo"});}
   }
+  const rec=man.rec&&man.rec[lang]||{};
+  for(const id of new Set(stops.map(s=>s.id)))for(const [u,b] of rec[id]||[])trip.push({url:u,bytes:b,kind:"rec"});
   const pts=stops.filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lng));
   if(pts.length){
     const bbox=[Math.min(...pts.map(s=>s.lng))-TILE_PAD,Math.min(...pts.map(s=>s.lat))-TILE_PAD,Math.max(...pts.map(s=>s.lng))+TILE_PAD,Math.max(...pts.map(s=>s.lat))+TILE_PAD];

@@ -18,7 +18,7 @@ test("ogni file dell'elenco esiste e le versioni ?v= sono quelle della import ma
   const map=JSON.parse(R("index.html").match(/<script type="importmap">(.*?)<\/script>/)[1]).imports;
   for(const u of list){const f=u.replace(/^\.\//,"").replace(/\?.*$/,"")||"index.html";assert.ok(fs.existsSync(path.join(ROOT,f)),u);}
   const off=JSON.parse(R("offline.json"));
-  for(const v of Object.values(map))assert.ok(list.includes(v)||(/\/js\/data\/audio-(it|en)\.js/.test(v)&&off.audio.some(a=>a[0]===v)),v);
+  for(const v of Object.values(map))assert.ok(list.includes(v)||(/\/js\/data\/audio-(it|en|rec)\.js/.test(v)&&off.audio.some(a=>a[0]===v)),v);
   assert.ok(list.some(u=>u.startsWith("./css/style.css?v=")));
   assert.ok(!list.some(u=>u.startsWith("./img/places/")),"le foto dei luoghi non vanno salvate in anticipo");
 });
@@ -54,7 +54,9 @@ test("Cloudflare Pages: 404.html autonoma, _headers con sw.js sempre ricontrolla
   assert.match(hd,/\/sw\.js\n\s+Cache-Control: no-cache/);
   /* «immutable» solo dove ogni indirizzo ha l'impronta ?v= (o è una libreria in js/vendor che non cambia) */
   const imm=[...hd.matchAll(/^(\/\S+)\n\s+Cache-Control:[^\n]*immutable/gm)].map(m=>m[1]);
-  assert.deepEqual(imm.sort(),["/css/*","/js/*"],"immutable solo per js e css");
+  assert.deepEqual(imm.sort(),["/audio/*","/css/*","/js/*"],"immutable solo per js, css e audio con impronta");
+  if(fs.existsSync(path.join(ROOT,"audio")))for(const l of fs.readdirSync(path.join(ROOT,"audio")))for(const f of fs.readdirSync(path.join(ROOT,"audio",l)))
+    assert.match(f,/^[a-z0-9]+-(quick|full|cur)\.[0-9a-f]{8}\.mp3$/,"audio senza impronta: "+f);
   for(const f of ["index.html","crediti.html"]){
     const h=R(f);
     for(const m of h.matchAll(/(?:href|src)="\.?\/?((?:js|css)\/[^"]+)"/g))assert.ok(/\?v=/.test(m[1])||m[1].startsWith("js/vendor/"),f+": "+m[1]+" senza impronta");
