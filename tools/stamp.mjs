@@ -40,11 +40,14 @@ export function stampHtml(html,{imports,css,main}){
 }
 /* Service worker: elenco dei file da salvare in anticipo e VERSION (impronta del loro contenuto).
    Pagine, CSS e moduli con impronta, font, icone, manifest, Leaflet. Le foto no: le salva sw.js mentre si naviga. */
+/* Testi delle audioguide: pesanti e utili solo a chi ascolta: niente salvataggio all'avvio. Si salvano quando si usano
+   o con «Scarica viaggio» (js/offline.js), insieme a foto e tasselli del viaggio. */
+export const LAZY_ONLY=/\/js\/data\/audio-(it|en)\.js/;
 export function precacheList({imports,css}){
   const files=fs.readdirSync(path.join(ROOT,"fonts")).filter(f=>f.endsWith(".woff2")).map(f=>"./fonts/"+f).sort();
   const icons=fs.readdirSync(path.join(ROOT,"img/icons")).filter(f=>f.endsWith(".png")).map(f=>"./img/icons/"+f).sort();
   return ["./","./crediti.html","./manifest.webmanifest","./icon.svg","./css/style.css?v="+css,
-    ...Object.values(imports).sort(),...files,...icons,"./js/vendor/leaflet/leaflet.css","./js/vendor/leaflet/leaflet.js",
+    ...Object.values(imports).filter(u=>!LAZY_ONLY.test(u)).sort(),...files,...icons,"./js/vendor/leaflet/leaflet.css","./js/vendor/leaflet/leaflet.js",
     ...(fs.existsSync(path.join(ROOT,"js/vendor/protomaps-leaflet/protomaps-leaflet.js"))?["./js/vendor/protomaps-leaflet/protomaps-leaflet.js"]:[])];
 }
 export function stampSW(sw,list){
@@ -84,6 +87,17 @@ export function stampHeaders(headers,htmls){
   if(!/# csp:start[\s\S]*?# csp:end/.test(headers))throw new Error("_headers: manca il segnaposto csp");
   return headers.replace(/# csp:start[\s\S]*?# csp:end/,"# csp:start\n"+line+"\n# csp:end");
 }
+/* Elenco per «Scarica viaggio» (offline.json, letto solo quando si apre il pannello): involucro, testi delle audioguide,
+   foto di ogni luogo con il peso di ogni misura, tasselli con il loro peso. Serve per stimare il download e verificarlo. */
+export function offlineManifest(d,core){
+  const size=f=>fs.statSync(path.join(ROOT,f)).size;
+  const audio=Object.values(d.imports).filter(u=>LAZY_ONLY.test(u)||/\/js\/data\/audio-meta\.js/.test(u)).sort().map(u=>[u,size(u.replace(/^\.\//,"").replace(/\?.*$/,""))]);
+  const photos={};
+  for(const f of fs.readdirSync(path.join(ROOT,"img/places")).sort()){const m=f.match(/^(.*)-(\d+)\.webp$/);if(!m)continue;(photos[m[1]]||(photos[m[1]]={}))[m[2]]=size("img/places/"+f);}
+  const tiles={};const tdir=path.join(ROOT,"tiles");
+  if(fs.existsSync(tdir))for(const z of fs.readdirSync(tdir).filter(x=>/^\d+$/.test(x)))for(const x of fs.readdirSync(path.join(tdir,z)))for(const y of fs.readdirSync(path.join(tdir,z,x)))tiles[z+"/"+x+"/"+y.replace(/\.mvt\.gz$/,"")]=size(path.join("tiles",z,x,y));
+  return {core:core.map(u=>[u,size((u.replace(/^\.\//,"").replace(/\?.*$/,""))||"index.html")]),audio,photos,tiles};
+}
 if(process.argv[1]&&process.argv[1].endsWith("stamp.mjs")){
   const d=stampData();
   for(const f of ["index.html","crediti.html"]){
@@ -93,6 +107,8 @@ if(process.argv[1]&&process.argv[1].endsWith("stamp.mjs")){
   }
   const swp=path.join(ROOT,"sw.js"),swb=fs.readFileSync(swp,"utf8"),swa=stampSW(swb,precacheList(d));
   fs.writeFileSync(swp,swa);console.log("sw.js",swb===swa?"invariato":"aggiornato");
+  const op=path.join(ROOT,"offline.json"),ob=fs.existsSync(op)?fs.readFileSync(op,"utf8"):"",oa=JSON.stringify(offlineManifest(d,precacheList(d)));
+  fs.writeFileSync(op,oa);console.log("offline.json",ob===oa?"invariato":"aggiornato");
   const hp=path.join(ROOT,"_headers"),hb=fs.readFileSync(hp,"utf8"),ha=stampHeaders(hb,HTML_PAGES.map(f=>fs.readFileSync(path.join(ROOT,f),"utf8")));
   fs.writeFileSync(hp,ha);console.log("_headers",hb===ha?"invariato":"aggiornato");
 }

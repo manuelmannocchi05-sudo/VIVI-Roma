@@ -1,27 +1,29 @@
 /* VIVI Roma — service worker.
    Cosa fa:
-   - Salva in anticipo l'«involucro» del sito (pagine, CSS, moduli JS con impronta ?v=, font, icone, Leaflet):
-     così il sito si apre anche senza rete, i viaggi salvati si riaprono e il quiz funziona.
-   - Pagine: prima la rete (con un limite di attesa), altrimenti la copia salvata.
-   - File con impronta: dalla copia salvata (non cambiano mai: un nuovo contenuto ha una nuova impronta).
-   - Foto (img/): copia salvata subito, aggiornata in background; al massimo IMG_MAX foto.
-   - Richieste ad altri siti (tasselli OpenStreetMap, link esterni): NON intercettate. La politica OSM
-     vieta l'uso offline dei suoi tasselli, quindi la mappa resta solo online.
-   Aggiornamenti: l'elenco qui sotto e VERSION sono scritti da `node tools/stamp.mjs`. Quando un file cambia,
-   cambia VERSION: il nuovo service worker scarica la nuova versione, prende il posto del vecchio e cancella
-   le copie vecchie. La pagina già aperta non viene ricaricata (un quiz in corso non si perde): la nuova
-   versione si vede alla prossima apertura. */
+   - Salva in anticipo solo l'«involucro» dell'app (pagine, CSS, moduli JS con impronta ?v=, font, icone, Leaflet):
+     l'app si apre anche senza rete, i viaggi salvati si riaprono e il quiz funziona. Foto, tasselli della mappa e
+     testi delle audioguide NON si scaricano all'avvio: si salvano mentre si usano oppure con «Scarica viaggio».
+   - Pagine: dalla copia salvata, subito (apertura immediata anche con rete lenta o instabile). La copia si aggiorna
+     solo con una nuova versione del service worker, insieme ai file che usa: pagina e moduli restano sempre coerenti.
+   - File con impronta, font, icone: dalla copia salvata; se manca, dalla rete.
+   - Foto (img/): dalla copia salvata (anche quelle scaricate con il viaggio), altrimenti dalla rete e si salvano;
+     senza rete e senza la misura richiesta, un'altra misura della stessa foto già salvata.
+   - Tasselli (tiles/): dalla copia salvata, altrimenti dalla rete (e si salvano).
+   - Richieste ad altri siti: NON intercettate.
+   Installazione robusta: ogni file si riprova fino a 3 volte; se l'involucro non si completa, resta in uso la versione
+   precedente (nessuna copia a metà) e si riprova alla prossima apertura.
+   Aggiornamenti: l'elenco qui sotto e VERSION sono scritti da `node tools/stamp.mjs`. Si conserva anche la versione
+   precedente dell'involucro, così una pagina rimasta aperta trova ancora i moduli che sta usando. Le copie dei viaggi
+   scaricati (cache vivi-roma-offline-*) non vengono mai cancellate dal service worker. */
 /* precache:start */
-const VERSION="ddfefe9a59b4";
+const VERSION="00c6a7f0a860";
 const TILES_VERSION="2026-11-19-dd5a2f8a";
 const PRECACHE=["./",
  "./crediti.html",
  "./manifest.webmanifest",
  "./icon.svg",
- "./css/style.css?v=b89d6f26b9",
+ "./css/style.css?v=0f84afb2c5",
  "./js/contact.js?v=c592acc8b5",
- "./js/data/audio-en.js?v=2d2fdc7d51",
- "./js/data/audio-it.js?v=16210cb6e1",
  "./js/data/audio-meta.js?v=79e80471f4",
  "./js/data/photos.js?v=42bfb2f6cc",
  "./js/data/places-en.js?v=a97f135004",
@@ -32,16 +34,18 @@ const PRECACHE=["./",
  "./js/editor.js?v=b8391a3280",
  "./js/i18n.js?v=fb411fb8df",
  "./js/i18n/companion.js?v=d7d782f7a0",
- "./js/i18n/en.js?v=100f5d2013",
- "./js/i18n/it.js?v=2b9a8cffea",
+ "./js/i18n/en.js?v=243f03794f",
+ "./js/i18n/it.js?v=b09c635dd3",
  "./js/i18n/voice.js?v=87f928dc43",
  "./js/live-ui.js?v=e950d7d602",
  "./js/live.js?v=674d7fb3b3",
- "./js/main.js?v=4a2f158763",
+ "./js/main.js?v=d149abd05b",
  "./js/map-style.js?v=bf3dc62ad2",
  "./js/metrics-config.js?v=53ebc59861",
  "./js/metrics-schema.js?v=d4d92e7968",
  "./js/metrics.js?v=261ed07f76",
+ "./js/offline-ui.js?v=75a5e08710",
+ "./js/offline.js?v=6fcf03bca2",
  "./js/planner.js?v=6a1e73a8a9",
  "./js/pwa.js?v=8fac90f78a",
  "./js/quiz-data.js?v=10e65f2bb2",
@@ -61,30 +65,35 @@ const PRECACHE=["./",
 /* precache:end */
 const SHELL="vivi-roma-shell-"+VERSION;
 const IMAGES="vivi-roma-img-v1";
-/* Immagini della Home (copertina nella misura usata da questo dispositivo, illustrazione e mappa del riquadro):
-   le salva la pagina appena il service worker la controlla, così sono disponibili offline già dopo il primo
-   accesso completo. Cache separata, non soggetta al limite IMG_MAX: la copertina non viene mai scartata. */
-const HOME="vivi-roma-home-v1";
+const HOME="vivi-roma-home-v1";            /* immagini della Home: le salva la pagina (non soggette al limite IMG_MAX) */
 const IMG_MAX=160;
-/* prototipo Protomaps: tasselli vettoriali (tiles/). Salvati mentre si guarda la mappa e poi disponibili offline.
-   Il nome della cache cambia quando cambiano i dati (TILES_VERSION, data di estrazione scritta da stamp). */
 const TILES="vivi-roma-tiles-"+(typeof TILES_VERSION==="string"?TILES_VERSION:"0");
-const NAV_TIMEOUT=4000;
+const OFFLINE_PREFIX="vivi-roma-offline-";  /* viaggi scaricati: li gestisce solo la pagina */
+const KEEP_KEY="./__vivi-prev-shell";       /* nome della versione precedente da conservare */
+
+async function fetchRetry(u,opts,tries=3){
+  let err;
+  for(let i=0;i<tries;i++){
+    try{const res=await fetch(new Request(u,opts));if(res.ok)return res;err=new Error(u+": "+res.status);if(res.status<500)break;}
+    catch(e){err=e;}
+    await new Promise(r=>setTimeout(r,400*(i+1)));
+  }
+  throw err;
+}
 
 self.addEventListener("install",event=>{
   event.waitUntil((async()=>{
-    const existed=await caches.has(SHELL);   /* stessa versione già in uso (cambia solo sw.js): non va mai cancellata */
+    const existed=await caches.has(SHELL);
     const cache=await caches.open(SHELL);
     try{
-    /* file con impronta ?v=: vanno bene anche dalla cache HTTP (già scaricati con la pagina);
-       gli altri vengono riconvalidati col server (risposta 304 se invariati).
-       Se un file manca o risponde con un errore, l'installazione si interrompe e resta in uso la versione precedente. */
-    await Promise.all(PRECACHE.map(async u=>{
-      const res=await fetch(new Request(u,{cache:u.includes("?v=")?"default":"no-cache"}));
-      if(!res.ok)throw new Error("precache "+u+": "+res.status);
-      await cache.put(u,await clean(res));
-    }));
-    }catch(e){if(!existed)await caches.delete(SHELL);throw e;}   /* niente copie a metà: resta attiva la versione precedente */
+      /* poche richieste alla volta: su rete lenta non si satura la connessione della pagina */
+      const queue=PRECACHE.slice();
+      const worker=async()=>{while(queue.length){const u=queue.shift();
+        if(await cache.match(u))continue;   /* già salvato da un tentativo precedente */
+        const res=await fetchRetry(u,{cache:u.includes("?v=")?"default":"no-cache"});
+        await cache.put(u,await clean(res));}};
+      await Promise.all([worker(),worker(),worker(),worker()]);
+    }catch(e){if(!existed){/* si tiene quanto scaricato: il prossimo tentativo riparte da lì */}throw e;}
     await self.skipWaiting();
   })());
 });
@@ -92,7 +101,16 @@ self.addEventListener("install",event=>{
 self.addEventListener("activate",event=>{
   event.waitUntil((async()=>{
     const keys=await caches.keys();
-    await Promise.all(keys.filter(k=>(k.startsWith("vivi-roma-shell-")&&k!==SHELL)||(k.startsWith("vivi-roma-tiles-")&&k!==TILES)).map(k=>caches.delete(k)));
+    /* si conserva la versione precedente in uso (una pagina aperta può ancora chiederne i moduli), le altre si cancellano */
+    const shells=keys.filter(k=>k.startsWith("vivi-roma-shell-")&&k!==SHELL);
+    let prev=null;
+    try{const c=await caches.open(SHELL);const r=await c.match(KEEP_KEY);if(r)prev=await r.text();}catch(e){}
+    if(!prev){
+      /* la versione precedente è quella che controllava le pagine fino a ora: la più recente fra quelle complete */
+      for(const k of shells.reverse()){const c=await caches.open(k);if(await c.match("./")){prev=k;break;}}
+      try{const c=await caches.open(SHELL);await c.put(KEEP_KEY,new Response(prev||""));}catch(e){}
+    }
+    await Promise.all(keys.filter(k=>(k.startsWith("vivi-roma-shell-")&&k!==SHELL&&k!==prev)||(k.startsWith("vivi-roma-tiles-")&&k!==TILES)).map(k=>caches.delete(k)));
     await self.clients.claim();
   })());
 });
@@ -104,7 +122,6 @@ async function clean(res){
   if(!res.redirected)return res;
   return new Response(await res.blob(),{status:res.status,statusText:res.statusText,headers:res.headers});
 }
-/* le due pagine del sito, con o senza .html (GitHub Pages / Cloudflare Pages) */
 const pageKey=url=>/\/crediti(\.html)?$/.test(url.pathname)?"./crediti.html":"./";
 const scopePath=new URL(self.registration.scope).pathname;
 
@@ -113,81 +130,79 @@ async function fromShell(request,opts){
   return cache.match(request,opts);
 }
 
-/* Pagine: rete con limite di attesa; se la rete manca o è troppo lenta, la copia salvata. */
+/* Pagine: copia salvata subito; senza copia (primo accesso), la rete. */
 async function navigate(event){
   const request=event.request,url=new URL(request.url);
   const page=pageKey(url);
-  const network=fetch(request).then(async res=>{
-    if(res&&res.ok&&res.type==="basic"&&!res.redirected){
-      const cache=await caches.open(SHELL);
-      await cache.put(page,res.clone());
+  const hit=await fromShell(page);
+  if(hit)return hit;
+  try{return await fetch(request);}
+  catch(e){const any=await caches.match(page,{ignoreSearch:true})||await caches.match("./",{ignoreSearch:true});if(any)return any;throw e;}
+}
+
+/* Foto: copia salvata (qualsiasi cache) subito; altrimenti rete e si salva; senza rete, un'altra misura della stessa foto. */
+const isImg=res=>res&&res.ok&&/^image\//.test(res.headers.get("content-type")||"");
+async function otherSize(url){
+  const m=url.pathname.match(/^(.*-)(\d+)(\.(?:webp|avif))$/);if(!m)return null;
+  for(const name of await caches.keys()){
+    if(!(name.startsWith(OFFLINE_PREFIX)||name===IMAGES||name===HOME))continue;
+    const c=await caches.open(name);
+    for(const req of await c.keys()){const p=new URL(req.url).pathname;if(p.startsWith(m[1])&&p.endsWith(m[3])&&/^\d+$/.test(p.slice(m[1].length,-m[3].length)))return c.match(req);}
+  }
+  return null;
+}
+async function image(event){
+  const request=event.request,url=new URL(request.url);
+  const hit=await caches.match(request,{ignoreVary:true});
+  if(hit)return hit;
+  try{
+    const res=await fetch(request);
+    if(isImg(res)){
+      event.waitUntil((async()=>{
+        const cache=await caches.open(IMAGES);
+        await cache.put(request,res.clone());
+        const keys=await cache.keys();
+        for(let i=0;i<keys.length-IMG_MAX;i++)await cache.delete(keys[i]);
+      })().catch(()=>{}));
     }
     return res;
-  });
-  event.waitUntil(network.catch(()=>{}));
-  const cached=async()=>(await fromShell(page))||(await fromShell("./"));
-  const timeout=new Promise(resolve=>setTimeout(()=>resolve(null),NAV_TIMEOUT));
-  try{
-    const first=await Promise.race([network,timeout]);
-    if(first)return first;
-    return (await cached())||await network;
   }catch(e){
-    const c=await cached();
-    if(c)return c;
+    const alt=await otherSize(url);
+    if(alt)return alt;
     throw e;
   }
 }
 
-/* Foto: copia salvata subito, aggiornamento in background; elenco limitato alle ultime IMG_MAX. */
-async function image(event){
-  const request=event.request;
-  const home=await caches.open(HOME);
-  const kept=await home.match(request);
-  if(kept){   /* immagine della Home: dalla copia salvata, aggiornata in background */
-    event.waitUntil(fetch(request).then(res=>{if(res&&res.ok&&/^image\//.test(res.headers.get("content-type")||""))return home.put(request,res);}).catch(()=>{}));
-    return kept;
-  }
-  const cache=await caches.open(IMAGES);
-  const cached=await cache.match(request);
-  const update=fetch(request).then(async res=>{
-    if(res&&res.ok&&/^image\//.test(res.headers.get("content-type")||"")){   /* mai una pagina HTML al posto di una foto */
-      await cache.put(request,res.clone());
-      const keys=await cache.keys();
-      for(let i=0;i<keys.length-IMG_MAX;i++)await cache.delete(keys[i]);
-    }
-    return res;
-  });
-  if(cached){event.waitUntil(update.catch(()=>{}));return cached;}
-  return update;
-}
-
-/* Tasselli: dalla copia salvata, altrimenti dalla rete (e si salvano). Mai una pagina HTML al posto di un tassello. */
+/* Tasselli: dalla copia salvata (anche del viaggio scaricato), altrimenti dalla rete (e si salvano). */
 async function tile(request){
-  const cache=await caches.open(TILES);
-  const hit=await cache.match(request);
+  const hit=await caches.match(request);
   if(hit)return hit;
   const res=await fetch(request);
-  if(res.ok&&!/text\/html/.test(res.headers.get("content-type")||""))await cache.put(request,res.clone());
+  if(res.ok&&!/text\/html/.test(res.headers.get("content-type")||"")){const cache=await caches.open(TILES);await cache.put(request,res.clone());}
   return res;
 }
 
-/* La pagina chiede la versione installata (riga «Versione» delle impostazioni). */
+/* La pagina chiede la versione installata (riga «Versione» delle impostazioni) e l'elenco dell'involucro. */
 self.addEventListener("message",event=>{
-  if(event.data&&event.data.type==="vivi:version"&&event.ports&&event.ports[0])event.ports[0].postMessage({version:VERSION});
+  const d=event.data,port=event.ports&&event.ports[0];
+  if(!d||!port)return;
+  if(d.type==="vivi:version")port.postMessage({version:VERSION});
+  if(d.type==="vivi:shell")port.postMessage({version:VERSION,shell:SHELL,files:PRECACHE});
 });
 
 self.addEventListener("fetch",event=>{
   const request=event.request;
   if(request.method!=="GET")return;
   const url=new URL(request.url);
-  if(!sameOrigin(url))return;                      /* tasselli OSM e siti esterni: solo rete */
+  if(!sameOrigin(url))return;
   if(request.mode==="navigate"){event.respondWith(navigate(event));return;}
+  if(url.pathname===scopePath+"sw.js")return;
   if(url.pathname.startsWith(scopePath+"tiles/")){event.respondWith(tile(request));return;}
   if(url.pathname.startsWith(scopePath+"img/")&&!url.pathname.startsWith(scopePath+"img/icons/")){event.respondWith(image(event));return;}
   event.respondWith((async()=>{
-    const hit=await fromShell(request);
+    const hit=await fromShell(request)||await caches.match(request);
     if(hit)return hit;
     try{return await fetch(request);}
-    catch(e){const loose=await fromShell(request,{ignoreSearch:true});if(loose)return loose;throw e;}
+    catch(e){const loose=await caches.match(request,{ignoreSearch:true});if(loose)return loose;throw e;}
   })());
 });

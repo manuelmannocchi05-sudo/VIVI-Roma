@@ -43,7 +43,7 @@ test("copertina: nuova foto del Colosseo con autore e licenza",async()=>{
 test("offline: copertina della Home salvata in una cache propria e richiesta per «Pronto»",()=>{
   const sw=R("sw.js"),js=R("js/main.js");
   assert.match(sw,/const HOME="vivi-roma-home-v1"/);
-  assert.match(sw,/const home=await caches\.open\(HOME\);\s*const kept=await home\.match\(request\)/);
+  assert.match(sw,/async function image\(event\)\{[\s\S]*?const hit=await caches\.match\(request/);   /* cerca in tutte le cache, Home compresa */
   /* l'attivazione non cancella la cache della Home */
   assert.doesNotMatch(sw.slice(sw.indexOf('addEventListener("activate"'),sw.indexOf("const sameOrigin")),/HOME/);
   assert.match(js,/HOME_CACHE="vivi-roma-home-v1"/);

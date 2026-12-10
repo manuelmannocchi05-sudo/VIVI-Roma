@@ -43,6 +43,7 @@ const ICON_PATHS={
   ext:'<path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/>',
   book:'<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H20"/>',
   check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  download:'<path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/>',
   up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
   down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
@@ -395,7 +396,14 @@ function photoImg(ph,alt,width,{eager}={}){
   if(eager)img.setAttribute("fetchpriority","high");
   const show=()=>requestAnimationFrame(()=>img.classList.add("in"));
   img.addEventListener("load",show);
-  img.addEventListener("error",()=>{img.remove();});   /* file mancante: resta il segnaposto */
+  /* errore: con rete instabile si riprova una volta (subito dopo, o quando torna la connessione); poi resta il segnaposto */
+  let retried=false;
+  img.addEventListener("error",()=>{
+    if(retried){img.remove();return;}
+    retried=true;
+    const again=()=>{const s=img.srcset;img.removeAttribute("srcset");img.srcset=s;};
+    if(navigator.onLine)setTimeout(again,1500);else window.addEventListener("online",again,{once:true});
+  });
   if(img.complete&&img.naturalWidth)show();
   return img;
 }
@@ -476,6 +484,7 @@ function applyEdit(days,extra,{status="status.edited"}={}){
   if(state.savedId&&st.get(state.savedId))r=st.update(state.savedId,{days,extra,orig:state.orig});
   else{r=st.save(tripFromPlan(state.answers,plan,undefined,{orig:state.orig}));if(r.ok){state.savedId=r.trip.id;setLast(r.trip.id);if(!r.existing)track("trip_save");}}
   if(r.ok)setTripStatus([[state.savedId&&status==="status.edited"?"status.edited":status]]);
+  if(r.ok&&offMod)offMod.then(m=>m&&m.refresh());   /* tappe cambiate: il download va ricontrollato */
   else setTripStatus([["err."+(["quota","full"].includes(r.error)?r.error:"unavailable"),{max:MAX_TRIPS}]]);
   rerenderResults();
   saveSession();renderTrips();
@@ -577,6 +586,7 @@ function renderResults(){
   const feat=(ic,x)=>el("li",null,icon(ic),el("span",{text:x}));
   $("#resFeats").replaceChildren(feat("clock",paceLabel(a.pace)),feat("walk",answerLabel("walking",a.walking)),feat("coin",answerLabel("budget",a.budget)));
   renderCover(plan,a);
+  renderOfflineCard();
   const free=all.filter(s=>s.fee==="free").length;
   const toCheck=all.length-free;
   const walk=plan.days.reduce((s,d)=>s+d.walkKm,0);
@@ -1698,6 +1708,24 @@ function syncSaveBtn(){
   b.classList.toggle("is-saved",saved);
   b.disabled=saved;
 }
+/* «Scarica viaggio per l'uso offline»: pannello nella pagina del viaggio. Il modulo (offline-ui.js) si scarica
+   solo quando il pannello diventa visibile o si preme il pulsante; prima c'è soltanto il riquadro con il pulsante. */
+let offMod=null;
+function loadOffline(){
+  if(!offMod)offMod=import("./offline-ui.js").then(m=>{m.init({el,icon,toast,card:()=>$("#offCard"),plan:()=>state.plan,tripId:()=>state.savedId,
+    save:()=>{saveCurrent();return state.savedId;},photos:()=>PHOTOS});return m;},()=>{offMod=null;return null;});
+  return offMod;
+}
+function renderOfflineCard(){
+  const card=$("#offCard");if(!card||!state.plan)return;
+  if(card.dataset.state&&card.dataset.state!=="none"&&offMod){offMod.then(m=>m&&m.refresh());return;}
+  card.hidden=false;card.dataset.state="none";
+  card.replaceChildren(el("div",{class:"off-head"},el("span",{class:"off-ico"},icon("download")),
+      el("div",{class:"off-txt"},el("h3",{text:t("off.title")}),el("p",{text:t("off.intro")}))),
+    el("div",{class:"off-act"},el("button",{type:"button",class:"btn btn-red btn-sm",onclick:()=>loadOffline().then(m=>m&&m.start())},t("off.downloadShort")),
+      state.savedId?null:el("span",{class:"off-note",text:t("off.willSave")})));
+  lazyLoad(card,()=>loadOffline().then(m=>m&&m.refresh()));
+}
 function saveCurrent(){
   if(!state.plan)return;
   const r=getStore().save(tripFromPlan(state.answers,state.plan,undefined,{orig:state.orig}));
@@ -1880,6 +1908,7 @@ async function deleteTrip(trip){
   if(state.savedId===trip.id){state.savedId=null;syncSaveBtn();setTripStatus(null);saveSession();}
   if(getLast()===trip.id)setLast(null);
   try{localStorage.removeItem(PROGRESS_KEY+trip.id);}catch(e){}
+  try{if(JSON.parse(localStorage.getItem("vivi-roma:offline:v1")||"{}")[trip.id])loadOffline().then(m=>m&&m.forget(trip.id));}catch(e){}   /* via anche i file scaricati */
   const li=$('#tripList [data-trip="'+trip.id+'"]');
   if(li&&!reduceMotion()){li.classList.add("tc-out");await new Promise(r=>setTimeout(r,260));}
   renderTrips();toast(t("toast.deleted"));
@@ -2353,7 +2382,7 @@ async function deleteAllData(){
   if(!await confirmDialog(t("settings.data.delAllConfirm"),{title:"settings.data.delAllTitle",ok:"settings.data.delAllOk"}))return;
   try{Object.keys(localStorage).filter(k=>k.startsWith("vivi-roma:")).forEach(k=>localStorage.removeItem(k));}catch(e){}
   try{Object.keys(sessionStorage).filter(k=>k.startsWith("vivi-roma:")).forEach(k=>sessionStorage.removeItem(k));}catch(e){}
-  try{if("caches" in window)for(const k of await caches.keys())if(k===IMG_CACHE||k.startsWith("vivi-roma-tiles-"))await caches.delete(k);}catch(e){}
+  try{if("caches" in window)for(const k of await caches.keys())if(k===IMG_CACHE||k.startsWith("vivi-roma-tiles-")||k.startsWith("vivi-roma-offline-"))await caches.delete(k);}catch(e){}
   /* si riparte da zero, senza ricaricare dalla rete: la guida resta utilizzabile anche offline */
   try{sessionStorage.setItem("vivi-roma:cancellato","1");}catch(e){}
   history.replaceState(null,"",location.pathname+location.search+"#impostazioni");

@@ -3713,3 +3713,27 @@ html.quiz-open .vmini{display:none}
 .vlib-item>.ico svg{width:18px;height:18px}
 @media (prefers-reduced-motion:reduce){.vp.vp-in,.vp-art.playing,.vmini,.vlib[open],.lv-arrive{animation:none}.voice-cta:hover{transform:none}}
 @media print{.vp,.vmini,.voice-cta,.st-listen{display:none!important}}
+
+/* ==========================================================================
+   Viaggio offline: «Scarica viaggio per l'uso offline» (pagina del viaggio)
+   ========================================================================== */
+.off-card{margin:14px 0 0;padding:16px 18px;border-radius:20px;background:#FFFFFF;border:1px solid var(--line-s);box-shadow:var(--shadow-s)}
+.off-card[hidden]{display:none}
+.off-head{display:flex;gap:14px;align-items:flex-start}
+.off-ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--mist);color:var(--petrol)}
+.off-ico svg{width:22px;height:22px}
+.off-head.is-ready .off-ico{background:var(--petrol);color:#FFFFFF}
+.off-head.is-warn .off-ico{background:#FFF4E2;color:#8A5A00}
+.off-txt h3{margin:2px 0 4px;font:600 1.15rem/1.2 var(--serif);color:var(--ink)}
+.off-txt p{margin:0;font-size:.9rem;line-height:1.5;color:var(--ink-2)}
+.off-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px}
+.off-act .btn .ico svg{width:17px;height:17px}
+.off-note,.off-space{margin:10px 0 0;font-size:.82rem;color:var(--grey-d)}
+.off-act .off-note{margin:0}
+.off-bar{height:8px;margin-top:12px;border-radius:99px;background:var(--mist);overflow:hidden}
+.off-bar span{display:block;height:100%;width:var(--p);background:var(--petrol);border-radius:inherit;transition:width .3s}
+.off-more{margin-top:10px;font-size:.84rem;color:var(--ink-2)}
+.off-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--petrol)}
+.off-more p{margin:0 0 8px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.off-bar span{transition:none}}
+@media print{.off-card{display:none!important}}
