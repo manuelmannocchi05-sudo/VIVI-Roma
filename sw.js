@@ -16,15 +16,15 @@
    precedente dell'involucro, così una pagina rimasta aperta trova ancora i moduli che sta usando. Le copie dei viaggi
    scaricati (cache vivi-roma-offline-*) non vengono mai cancellate dal service worker. */
 /* precache:start */
-const VERSION="00c6a7f0a860";
+const VERSION="a6776596b8e8";
 const TILES_VERSION="2026-11-19-dd5a2f8a";
 const PRECACHE=["./",
  "./crediti.html",
  "./manifest.webmanifest",
  "./icon.svg",
- "./css/style.css?v=0f84afb2c5",
+ "./css/style.css?v=cb6613b4c6",
  "./js/contact.js?v=c592acc8b5",
- "./js/data/audio-meta.js?v=79e80471f4",
+ "./js/data/audio-meta.js?v=6bd82c2bdd",
  "./js/data/photos.js?v=42bfb2f6cc",
  "./js/data/places-en.js?v=a97f135004",
  "./js/data/places.js?v=b32897a4f0",
@@ -36,7 +36,7 @@ const PRECACHE=["./",
  "./js/i18n/companion.js?v=d7d782f7a0",
  "./js/i18n/en.js?v=243f03794f",
  "./js/i18n/it.js?v=b09c635dd3",
- "./js/i18n/voice.js?v=87f928dc43",
+ "./js/i18n/voice.js?v=de6607f3ce",
  "./js/live-ui.js?v=e950d7d602",
  "./js/live.js?v=674d7fb3b3",
  "./js/main.js?v=d149abd05b",
@@ -50,8 +50,8 @@ const PRECACHE=["./",
  "./js/pwa.js?v=8fac90f78a",
  "./js/quiz-data.js?v=10e65f2bb2",
  "./js/trips.js?v=65493d660d",
- "./js/voice-ui.js?v=2530d0bd02",
- "./js/voice.js?v=dee23e8eec",
+ "./js/voice-ui.js?v=ec0e1adfe3",
+ "./js/voice.js?v=be7e85acc8",
  "./fonts/dm-sans-latin-wght-normal.woff2",
  "./fonts/playfair-display-latin-wght-italic.woff2",
  "./fonts/playfair-display-latin-wght-normal.woff2",

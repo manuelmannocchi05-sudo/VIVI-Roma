@@ -60,3 +60,19 @@ della guida al servizio vocale del suo produttore. Nessun tracciamento nuovo.
   regressione delle fasi precedenti.
 - **Nessuna prova su dispositivi fisici**: il comportamento reale delle voci su iPhone, Android, Edge e Safari va
   confermato a mano (vedi elenco nel rapporto).
+
+## Completamento (10 dicembre 2026)
+
+- Contenuti: 154 audioguide (77 luoghi × 2 lingue), tutte con ascolto rapido (78–150 parole, 36–54 s stimati),
+  audioguida completa in 6 capitoli (stima 2,5–3,9 min a 1×, pause comprese) e curiosità documentata (77 × 2).
+  Arricchite 76 guide con nuovi racconti; aggiunte le curiosità di Monti, Ostiense e Mercato Trionfale.
+  Il controllo di build ora rifiuta guide sotto 340 parole, ascolti rapidi fuori 78–150 parole e curiosità mancanti.
+- Voce: testo «da leggere» separato dalla trascrizione (`speechText`): numeri romani in ordinali (XII secolo →
+  dodicesimo secolo, Sisto IV → Sisto quarto, Julius II → Julius the Second), a.C./d.C. per esteso, virgolette tolte,
+  grafia fonetica per alcuni nomi stranieri. Pause di 0,32 s tra le frasi e 1,1 s tra i capitoli; ritmo 0,95 a «1×».
+  Le voci «Premium/Enhanced/Natural» sono proposte per prime, a parità di funzionamento offline.
+- Lettore: «Tieni lo schermo acceso durante l'ascolto» (Screen Wake Lock, solo dove supportato); senza rete una voce
+  online viene sostituita da una del dispositivo, o il lettore lo spiega; messaggio dedicato se il testo non è stato
+  scaricato.
+- Alternative valutate: file audio pregenerati con Kokoro-82M (Apache 2.0) e Piper (voci con dataset CC0 / CC BY 4.0):
+  campioni prodotti, nessun cambio di tecnologia senza approvazione.

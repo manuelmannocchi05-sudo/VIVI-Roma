@@ -1,7 +1,7 @@
 /* VIVI Roma 2.0 — VIVI Voice (fase 3): motore di lettura e completezza delle audioguide. */
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {sentences,buildTrack,chapterOf,voicesFor,loadVoices,createPlayer,words,estimateMin,RATES} from "../js/voice.js";
+import {sentences,buildTrack,chapterOf,voicesFor,loadVoices,createPlayer,words,estimateMin,RATES,speechText,quality,PAUSE_SENTENCE,PAUSE_CHAPTER,NARRATIVE_RATE} from "../js/voice.js";
 import {PLACES} from "../js/planner.js";
 import {GUIDES as IT} from "../js/data/audio-it.js";
 import {GUIDES as EN} from "../js/data/audio-en.js";
@@ -31,6 +31,7 @@ test("traccia: capitoli, frasi e capitolo di appartenenza",()=>{
   assert.equal(t.words,3);
   assert.equal(words("a b  c"),3);
   assert.ok(Math.abs(estimateMin(300,1)-2)<1e-9);
+  assert.ok(estimateMin(300,1,20,5)>2,"le pause allungano la stima");
   assert.ok(estimateMin(300,1.5)<estimateMin(300,1));
 });
 
@@ -68,8 +69,10 @@ test("lettore: niente parte da solo, poi legge fino in fondo",async()=>{
   p.load(buildTrack([["intro","Uno. Due."],["end","Tre."]]),{lang:"it-IT"});
   await W(30);
   assert.equal(synth.spoken.length,0,"nessuna lettura senza un comando");
-  p.play();await W(200);
+  const t0=Date.now();
+  p.play();await W(2*PAUSE_SENTENCE+PAUSE_CHAPTER+700);
   assert.deepEqual(synth.spoken,["Uno.","Due.","Tre."]);
+  assert.ok(Date.now()-t0>=PAUSE_SENTENCE+PAUSE_CHAPTER,"pause tra frasi e tra capitoli");
   const last=p.state();assert.equal(last.ended,true);assert.equal(last.playing,false);assert.equal(last.status,"done");
   p.play();await W(150);assert.equal(synth.spoken[3],"Uno.","dopo la fine ricomincia dall'inizio");
   p.stop();
@@ -178,4 +181,38 @@ test("caricamento: i moduli delle audioguide non sono nella pagina iniziale",()=
   const main=fs.readFileSync(new URL("../js/main.js",import.meta.url),"utf8");
   assert.ok(!/^import[^;]+(voice|audio-)/m.test(main),"main.js li importa solo quando servono");
   assert.ok(/import\(["']\.\/voice-ui\.js["']\)/.test(main));
+});
+
+test("pronuncia: numeri romani, abbreviazioni e nomi stranieri diventano parole",()=>{
+  assert.equal(speechText("Nel XII secolo papa Sisto IV, nel 312 a.C. e nel 70 d.C."),"Nel dodicesimo secolo papa Sisto quarto, nel 312 avanti Cristo e nel 70 dopo Cristo");
+  assert.equal(speechText("tra il III e il II secolo avanti Cristo"),"tra il terzo e il secondo secolo avanti Cristo");
+  assert.equal(speechText("Vittorio Emanuele II e il Rione I"),"Vittorio Emanuele secondo e il Rione primo");
+  assert.equal(speechText("«Ama Dio» disse"),"Ama Dio disse");
+  assert.match(speechText("il ritratto di Velázquez"),/Velàsquez/);
+  assert.equal(speechText("Pope Julius II and Sixtus IV",'en'),"Pope Julius the Second and Sixtus the Fourth");
+  assert.equal(speechText("I saw it",'en'),"I saw it","«I» inglese non è un numero");
+  assert.equal(speechText("In AD 123 the emperor",'en'),"In AD 123 the emperor");
+  /* nessuna sigla o numero romano non convertito nei testi letti delle audioguide */
+  for(const [L,G] of [["it",IT],["en",EN]])for(const [id,g] of Object.entries(G)){
+    const all=[g.quick,g.cur||"",...g.full.map(c=>c[1])].map(x=>speechText(x,L)).join(" ");
+    assert.ok(!/\b(?:a\.C\.|d\.C\.)/.test(all),id+"/"+L+": sigla");
+    assert.ok(!/\b(?:II|III|IV|VI|VII|VIII|IX|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)\b/.test(all),id+"/"+L+": numero romano rimasto: "+(all.match(/.{0,30}\b(?:II|III|IV|VI|VII|VIII|IX|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)\b.{0,20}/)||[""])[0]);
+  }
+});
+
+test("voci: le più naturali prima, a parità di funzionamento offline",()=>{
+  assert.equal(quality("Alice (Enhanced)"),2);assert.equal(quality("Microsoft Elsa Online (Natural)"),2);
+  assert.equal(quality("eSpeak Italian"),0);assert.equal(quality("Google italiano"),1);
+  const v=voicesFor([{name:"eSpeak it",lang:"it-IT",localService:true},{name:"Federica (Premium)",lang:"it-IT",localService:true},{name:"Microsoft Elsa Online (Natural)",lang:"it-IT",localService:false}],"it");
+  assert.deepEqual(v.map(x=>x.name),["Federica (Premium)","eSpeak it","Microsoft Elsa Online (Natural)"]);
+});
+
+test("lettore: ritmo da racconto e velocità applicata alla voce",async()=>{
+  const synth=fakeSynth({auto:false});const seen=[];
+  function U2(t){this.text=t;seen.push(this);}
+  const p=createPlayer({synth,Utterance:U2,tick:1000});
+  p.load(buildTrack([["intro","Sisto IV."]]),{lang:"it-IT"});p.setRate(1.2);p.play();await W(120);
+  assert.equal(seen.at(-1).text,"Sisto quarto.","la voce legge il testo per la pronuncia");
+  assert.ok(Math.abs(seen.at(-1).rate-1.2*NARRATIVE_RATE)<1e-9);
+  p.stop();
 });

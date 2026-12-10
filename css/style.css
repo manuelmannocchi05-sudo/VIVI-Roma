@@ -3737,3 +3737,9 @@ html.quiz-open .vmini{display:none}
 .off-more p{margin:0 0 8px;line-height:1.5}
 @media (prefers-reduced-motion:reduce){.off-bar span{transition:none}}
 @media print{.off-card{display:none!important}}
+/* VIVI Voice: schermo acceso durante l'ascolto */
+.vp-awake{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.07);cursor:pointer}
+.vp-awake input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:#FFFFFF}
+.vp-awake span{display:grid;gap:3px}
+.vp-awake strong{font-size:.9rem;font-weight:600;color:#FFFFFF}
+.vp-awake small{font-size:.8rem;line-height:1.4;color:rgba(255,255,255,.7)}

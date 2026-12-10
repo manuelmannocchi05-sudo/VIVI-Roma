@@ -10,13 +10,14 @@
    Uscita: js/data/audio-it.js, js/data/audio-en.js (testi, scaricati solo quando si ascolta),
            js/data/audio-meta.js (inviti, durate stimate e fonti: piccolo, per Live e per i pulsanti). */
 import fs from "node:fs";import path from "node:path";import {fileURLToPath} from "node:url";
+import {sentences,PAUSE_SENTENCE,PAUSE_CHAPTER} from "../../../js/voice.js";
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../../..");
 const DIR=path.join(ROOT,"tools/content/audio");
 const CHAPTERS=["intro","history","details","look","tips","end"];
 const W=s=>String(s||"").trim().split(/\s+/).filter(Boolean).length;
 const WPM=150;
 /* limiti: ascolto rapido 30–60 s, audioguida 2–5 min, curiosità breve (a 150 parole/min) */
-const LIM={quick:[65,170],full:[290,780],cur:[45,190]};
+const LIM={quick:[78,150],full:[340,780],cur:[45,190]};   /* 30–60 s; 2–5 min; curiosità breve (a 150 parole/min, pause escluse) */
 
 const {PLACES}=await import(path.join(ROOT,"js/data/places.js"));
 const {SOURCES}=await import(path.join(ROOT,"js/data/stories-it.js"));
@@ -47,7 +48,10 @@ for(const id of ids.filter(i=>all[i])){
     if(x.cur!=null){const c=W(x.cur);if(c<LIM.cur[0]||c>LIM.cur[1])errs.push(id+"/"+l+": curiosità di "+c+" parole");}
     if(/\b(TODO|XXX|lorem)\b/i.test(JSON.stringify(x)))errs.push(id+"/"+l+": testo provvisorio");
     out[l][id]={hook:x.hook,quick:x.quick,cur:x.cur||null,full:CHAPTERS.map(k=>[k,x.full[k]])};
-    m[l]={hook:x.hook,min:{quick:+(q/WPM).toFixed(1),full:+(fw/WPM).toFixed(1),cur:x.cur?+(W(x.cur)/WPM).toFixed(1):null}};
+    /* durata stimata a 1×: parole a 150/min + le pause che il lettore aggiunge tra frasi e capitoli */
+    const est=(txt,chap=0)=>+((W(txt)/WPM+(sentences(txt).length*PAUSE_SENTENCE+chap*PAUSE_CHAPTER)/60000)).toFixed(1);
+    m[l]={hook:x.hook,min:{quick:est(x.quick),full:+(Object.values(x.full).reduce((a,t)=>a+est(t),0)+(CHAPTERS.length-1)*PAUSE_CHAPTER/60000).toFixed(1),cur:x.cur?est(x.cur):null}};
+    if(x.cur==null)errs.push(id+"/"+l+": manca la curiosità");
   }
   if(g.it&&g.en&&(!!g.it.cur)!==(!!g.en.cur))errs.push(id+": curiosità presente in una sola lingua");
   /* stessi numeri nelle due lingue (anni, misure): un controllo grossolano contro errori di traduzione */

@@ -1,5 +1,10 @@
 /* VIVI Voice — testi del lettore delle audioguide (italiano e inglese). Scaricati con js/voice-ui.js. */
 export const IT={
+  "voice.awake":"Tieni lo schermo acceso durante l'ascolto",
+  "voice.awakeHint":"Su molti telefoni, se lo schermo si spegne, la voce si ferma: così l'ascolto continua mentre guardi il monumento.",
+  "voice.switchedLocal":p=>"Senza connessione: uso la voce del dispositivo «"+p.name+"».",
+  "voice.netOffline":"La voce scelta funziona solo online e ora non c'è connessione. Su questo dispositivo non ci sono voci per questa lingua utilizzabili offline: puoi leggere la trascrizione.",
+  "voice.loadErrOffline":"Il testo di questa audioguida non è sul dispositivo. Scarica il viaggio per l'uso offline, oppure riprova con la connessione.",
   "voice.loadErr":"Non riesco ad aprire l'audioguida: controlla la connessione e riprova.",
   "voice.modesAria":"Tipo di ascolto",
   "voice.ch.intro":"Introduzione","voice.ch.history":"La storia","voice.ch.details":"Curiosità e particolari","voice.ch.look":"Da osservare","voice.ch.tips":"Consigli","voice.ch.end":"Conclusione",
@@ -24,7 +29,7 @@ export const IT={
   "voice.netOk":"Usa questa voce","voice.readInstead":"Leggi la trascrizione",
   "voice.aboutTitle":"Come funziona l'audioguida",
   "voice.aboutProgress":"La voce è quella del tuo dispositivo. L'avanzamento è per capitoli e frasi, perché la sintesi vocale non indica una posizione al secondo; la durata è una stima.",
-  "voice.aboutDevice":"Su molti telefoni la lettura si ferma quando lo schermo si blocca o l'app va in secondo piano: VIVI ricorda la frase e riparte da lì quando premi Riprendi. Non ci sono controlli sulla schermata di blocco.",
+  "voice.aboutDevice":"Su molti telefoni la lettura si ferma quando lo schermo si blocca o l'app va in secondo piano: per questo, dove il browser lo permette, VIVI tiene lo schermo acceso mentre ascolti. Se la lettura si ferma, VIVI ricorda la frase e riparte da lì quando premi Riprendi. Non ci sono controlli sulla schermata di blocco.",
   "voice.aboutVoices":"Le voci «sul dispositivo» funzionano anche senza connessione. Le voci «online» usano un servizio del browser e ricevono il testo dell'audioguida.",
   "voice.sources":"Fonti",
   "voice.miniAria":"Audioguida in ascolto",
@@ -36,6 +41,11 @@ export const IT={
   "voice.libFine":"Le audioguide usano la voce del tuo dispositivo: nessun audio da scaricare."
 };
 export const EN={
+  "voice.awake":"Keep the screen on while listening",
+  "voice.awakeHint":"On many phones the voice stops when the screen turns off: this keeps the guide going while you look at the monument.",
+  "voice.switchedLocal":p=>"No connection: using the device voice “"+p.name+"”.",
+  "voice.netOffline":"The chosen voice only works online and there's no connection right now. This device has no offline voice for this language: you can read the transcript.",
+  "voice.loadErrOffline":"This audio guide's text isn't on your device. Download the trip for offline use, or try again with a connection.",
   "voice.loadErr":"I can't open the audio guide: check your connection and try again.",
   "voice.modesAria":"Listening mode",
   "voice.ch.intro":"Introduction","voice.ch.history":"The story","voice.ch.details":"Curiosities and details","voice.ch.look":"What to look for","voice.ch.tips":"Tips","voice.ch.end":"Conclusion",
@@ -60,7 +70,7 @@ export const EN={
   "voice.netOk":"Use this voice","voice.readInstead":"Read the transcript",
   "voice.aboutTitle":"How the audio guide works",
   "voice.aboutProgress":"The voice is your device's own. Progress is shown by chapters and sentences, because speech synthesis doesn't report a position in seconds; the duration is an estimate.",
-  "voice.aboutDevice":"On many phones playback stops when the screen locks or the app goes into the background: VIVI remembers the sentence and picks up from there when you tap Resume. There are no lock-screen controls.",
+  "voice.aboutDevice":"On many phones playback stops when the screen locks or the app goes into the background: that's why, where the browser allows it, VIVI keeps the screen on while you listen. If playback stops, VIVI remembers the sentence and picks up from there when you tap Resume. There are no lock-screen controls.",
   "voice.aboutVoices":"Voices “on this device” also work offline. “Online” voices use a browser service and receive the audio guide text.",
   "voice.sources":"Sources",
   "voice.miniAria":"Audio guide playing",

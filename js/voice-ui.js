@@ -41,7 +41,7 @@ const modeLabel=m=>t("voice.mode."+m);
 export function init(ctx){
   C=ctx;
   player=supported()?createPlayer({onChange:onState}):null;
-  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")savePos();});
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")savePos();else if(player)syncWake(player.state().playing);});
   window.addEventListener("pagehide",savePos);
 }
 export const isActive=()=>!!cur;
@@ -51,7 +51,7 @@ export async function hookFor(id){const m=await loadMeta();const l=getLang();ret
 export async function open(id,mode="full",{autostart=true}={}){
   const l=getLang();
   const [g]=await Promise.all([loadGuides(l),loadMeta()]);
-  if(!g||!g[id]){C.toast(t("voice.loadErr"));return;}
+  if(!g||!g[id]){C.toast(t(navigator.onLine===false?"voice.loadErrOffline":"voice.loadErr"));return;}
   const G=g[id];
   if(mode==="cur"&&!G.cur)mode="quick";
   const chapters=mode==="full"?G.full.map(([k,x])=>[k,x]):[[mode,mode==="quick"?G.quick:G.cur]];
@@ -78,17 +78,34 @@ function applyVoice(){
 }
 const curVoice=()=>voices.find(v=>v.id===(player&&player.state().voice))||null;
 const netOk=()=>!!((prefs().net||{})[cur.lang]);
+let offlineBlocked=false;
 function startIfAllowed(){
-  const v=curVoice();
+  let v=curVoice();offlineBlocked=false;
   if(!v){render();return;}                         /* nessuna voce per questa lingua: resta la trascrizione */
+  /* senza rete una voce online non può leggere: si passa a una voce del dispositivo, se c'è */
+  if(!v.local&&navigator.onLine===false){
+    const loc=voices.find(x=>x.local);
+    if(loc){player.setVoice(loc);v=loc;C.toast(t("voice.switchedLocal",{name:loc.name}));}
+    else{offlineBlocked=true;render();return;}
+  }
   if(!v.local&&!netOk()){render();return;}          /* voce online: prima il consenso (riquadro nel lettore) */
   player.play();
 }
 
 /* ---------- Stato del lettore ---------- */
 let lastIdx=-1,saveT=0;
+/* Schermo acceso durante l'ascolto (Screen Wake Lock), solo se il browser lo permette e l'utente non l'ha spento */
+let wake=null;
+const wakeOn=()=>prefs().awake!==false;
+function syncWake(playing){
+  if(!("wakeLock" in navigator))return;
+  if(playing&&wakeOn()&&document.visibilityState==="visible"){
+    if(!wake)navigator.wakeLock.request("screen").then(l=>{wake=l;l.addEventListener("release",()=>{wake=null;});if(!(player&&player.state().playing))l.release().catch(()=>{});}).catch(()=>{});
+  }else if(wake){const l=wake;wake=null;l.release().catch(()=>{});}
+}
 function onState(s){
   if(!cur)return;
+  syncWake(s.playing);
   if(s.idx!==lastIdx){lastIdx=s.idx;if(Date.now()-saveT>3000){saveT=Date.now();savePos();}}
   if(s.ended||s.status==="paused"||s.status==="interrupted")savePos();
   render();
@@ -129,6 +146,7 @@ function minimize(){
 }
 export function close(){
   if(player){savePos();player.stop();}
+  syncWake(false);
   cur=null;if(ui){ui.hidden=true;ui.replaceChildren();}document.documentElement.classList.remove("vp-open");
   renderMini();
 }
@@ -138,7 +156,7 @@ function renderPlayer(){
   const {el,icon}=C,p=place(cur.id),s=player?player.state():{idx:0,playing:false,rate:1,status:"none",total:cur.track.flat.length,chapter:0};
   const tr=cur.track,ci=tr.flat.length?chapterOf(tr,s.idx):0,ch=tr.chapters[ci];
   const m=meta&&meta[cur.id]?meta[cur.id][cur.lang].min:null;
-  const est=estimateMin(tr.words,s.rate||1);
+  const est=estimateMin(tr.words,s.rate||1,tr.flat.length,Math.max(0,tr.chapters.length-1));
   const has=k=>k!=="cur"||!!cur.G.cur;
   const sc=ui.querySelector(".vp-scroll"),y=sc?sc.scrollTop:0;
   const v=curVoice();
@@ -149,7 +167,7 @@ function renderPlayer(){
     const len=Math.max(1,c.end-c.start),done=k<ci?len:k===ci?Math.max(0,s.idx-c.start):0;
     return el("button",{type:"button",class:"vp-seg"+(k===ci?" on":""),style:"--f:"+Math.round(done/len*100)+"%","aria-label":t("voice.chapterAria",{n:k+1,title:t("voice.ch."+c.k)}),onclick:()=>player?player.seek(c.start):null},el("span"));
   });
-  const status=!player?t("voice.unsupported"):noVoice?t("voice.noVoice"):s.status==="interrupted"?t("voice.interrupted"):s.status&&s.status.startsWith("error")?t("voice.error"):s.ended?t("voice.ended"):null;
+  const status=!player?t("voice.unsupported"):noVoice?t("voice.noVoice"):offlineBlocked?t("voice.netOffline"):s.status==="interrupted"?t("voice.interrupted"):s.status&&s.status.startsWith("error")?t("voice.error"):s.ended?t("voice.ended"):null;
   put(ui,
     el("div",{class:"vp-bg","aria-hidden":"true"},photo(p,480,"vp-bg-ph")),
     el("div",{class:"vp-scroll"},
@@ -185,7 +203,10 @@ function renderPlayer(){
             RATES.map(r=>el("button",{type:"button",role:"radio","aria-checked":String(r===s.rate),class:"vp-rate",onclick:()=>{player.setRate(r);setPref("rate",r);}},String(r).replace(".",getLang()==="en"?".":",")+"×"))),
           voices.length?el("label",{class:"vp-voice"},el("span",{class:"vp-lbl",text:t("voice.voice")}),
             el("select",{onchange:e=>{const nv=voices.find(x=>x.id===e.target.value);const p0=prefs();p0.voice=p0.voice||{};p0.voice[cur.lang]=nv.id;savePrefs(p0);player.setVoice(nv);render();}},
-              voices.map(x=>el("option",{value:x.id,selected:x.id===(v&&v.id)?"":null,text:x.name+" · "+t(x.local?"voice.local":"voice.online")})))):null):null,
+              voices.map(x=>el("option",{value:x.id,selected:x.id===(v&&v.id)?"":null,text:x.name+" · "+t(x.local?"voice.local":"voice.online")})))):null,
+          "wakeLock" in navigator?el("label",{class:"vp-awake"},
+            el("input",{type:"checkbox",checked:wakeOn()?"":null,onchange:e=>{setPref("awake",e.target.checked);syncWake(player.state().playing);}}),
+            el("span",null,el("strong",{text:t("voice.awake")}),el("small",{text:t("voice.awakeHint")}))):null):null,
         el("button",{type:"button",class:"vp-textbtn","aria-expanded":String(showText||!player||noVoice),onclick:()=>{showText=!showText;render();}},ic("text"),t(showText||!player||noVoice?"voice.hideText":"voice.showText")),
         showText||!player||noVoice?transcript(s.idx):null,
         el("details",{class:"vp-about"},

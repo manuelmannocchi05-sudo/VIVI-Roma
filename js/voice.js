@@ -19,7 +19,39 @@ const ABBR=/\b(?:d\.C|a\.C|S|Ss|St|Mr|Mrs|Dr|ca|c|ecc|etc|vs|p|pp|n)\.$/i;
 
 export const supported=()=>typeof window!=="undefined"&&"speechSynthesis" in window&&typeof window.SpeechSynthesisUtterance!=="undefined";
 export const words=s=>String(s||"").trim().split(/\s+/).filter(Boolean).length;
-export const estimateMin=(n,rate=1)=>n/(WPM*rate);
+/* Pause della narrazione: tra una frase e l'altra e, più lunga, tra un capitolo e l'altro (a velocità 1×).
+   La sintesi vocale del browser non legge le pause SSML: le facciamo noi, aspettando prima della frase successiva. */
+export const PAUSE_SENTENCE=320,PAUSE_CHAPTER=1100;
+/* Ritmo da racconto: «1×» del lettore corrisponde a una lettura leggermente più lenta di quella predefinita del sistema */
+export const NARRATIVE_RATE=0.95;
+/* Durata stimata: parole + pause (stima, la velocità reale dipende dalla voce) */
+export const estimateMin=(n,rate=1,sent=0,chap=0)=>(n/WPM+(sent*PAUSE_SENTENCE+chap*PAUSE_CHAPTER)/60000)/rate;
+
+/* ---------- Pronuncia: testo da leggere (la trascrizione resta quella scritta) ---------- */
+const ROMAN={I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8,IX:9,X:10,XI:11,XII:12,XIII:13,XIV:14,XV:15,XVI:16,XVII:17,XVIII:18,XIX:19,XX:20,XXI:21,XXII:22,XXIII:23};
+const ORD_IT=["","primo","secondo","terzo","quarto","quinto","sesto","settimo","ottavo","nono","decimo","undicesimo","dodicesimo","tredicesimo","quattordicesimo","quindicesimo","sedicesimo","diciassettesimo","diciottesimo","diciannovesimo","ventesimo","ventunesimo","ventiduesimo","ventitreesimo"];
+const ORD_EN=["","First","Second","Third","Fourth","Fifth","Sixth","Seventh","Eighth","Ninth","Tenth","Eleventh","Twelfth","Thirteenth","Fourteenth","Fifteenth","Sixteenth","Seventeenth","Eighteenth","Nineteenth","Twentieth","Twenty-first","Twenty-second","Twenty-third"];
+const RN="(XXIII|XXII|XXI|XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)";
+/* Nomi stranieri o latini che le voci tendono a sbagliare: grafia «fonetica» solo per la voce */
+const SAY_IT=[[/\bVelázquez\b/g,"Velàsquez"],[/\bJohn Keats\b/g,"Gion Chits"],[/\bKeats\b/g,"Chits"],[/\bShelley\b/g,"Scelli"],[/\bPercy Bysshe\b/g,"Persi Bisc"],[/\bMullooly\b/g,"Mulùli"],[/\bHagenbeck\b/g,"Àghenbek"],[/\bGueffier\b/g,"Ghefié"],[/\bRichard Meier\b/g,"Rìciard Màier"],[/\bMark Twain\b/g,"Mark Tuein"],[/\bGregory Peck\b/g,"Grègori Pek"],[/\bAudrey Hepburn\b/g,"Òdri Èpburn"],[/\bGregory Corso\b/g,"Grègori Corso"],[/\bWilliam Wetmore Story\b/g,"Uìlliam Uètmor Stòri"],[/\bByron\b/g,"Bàiron"]];
+const SAY_EN=[[/\bCaecus\b/g,"Seekus"],[/\bCaecilia\b/g,"Sesilia"],[/\bTrastevere\b/g,"Trass-TAY-veh-reh"],[/\bTestaccio\b/g,"Tess-TAH-cho"],[/\bGianicolo\b/g,"Jah-NEE-ko-lo"],[/\bPiazza\b/g,"Pee-AHT-sa"],[/\bVia\b/g,"Vee-a"]];
+export function speechText(text,lang="it"){
+  let s=String(text||"");
+  s=s.replace(/[«»“”"]/g,"").replace(/…/g,"...");
+  if(lang==="en"){
+    s=s.replace(new RegExp("\\b([A-Z][a-zà-ÿ]+) "+RN+"\\b(?![a-z])","g"),(m,name,r)=>ROMAN[r]?name+" the "+ORD_EN[ROMAN[r]]:m);
+    s=s.replace(/\bSt /g,"Saint ");
+    for(const [re,v] of SAY_EN)s=s.replace(re,v);
+  }else{
+    s=s.replace(/\ba\.C\./g,"avanti Cristo").replace(/\bd\.C\./g,"dopo Cristo");
+    /* «XII secolo», «III e il II secolo»: ordinale */
+    s=s.replace(new RegExp("\\b"+RN+"(?= (?:secolo|secoli|e (?:il|al|nel|del|dal) "+RN+" secolo))","g"),r=>ORD_IT[ROMAN[r]]||r);
+    /* papi, re e imperatori: «Sisto IV» → «Sisto quarto», «Rione I» → «Rione primo» */
+    s=s.replace(new RegExp("\\b([A-Z][a-zà-ÿ]+) "+RN+"\\b(?![a-zà-ÿ'])","g"),(m,name,r)=>ROMAN[r]?name+" "+ORD_IT[ROMAN[r]]:m);
+    for(const [re,v] of SAY_IT)s=s.replace(re,v);
+  }
+  return s;
+}
 
 /* Frasi: si divide dopo . ! ? … seguiti da spazio e da una maiuscola (o virgolette), senza spezzare abbreviazioni come «d.C.» */
 export function sentences(text){
@@ -40,12 +72,15 @@ export function buildTrack(chapters){
 }
 export const chapterOf=(track,i)=>track.flat[Math.max(0,Math.min(i,track.flat.length-1))].c;
 
+/* Qualità presunta dal nome: le voci «Premium», «Enhanced», «Natural», «Neural» (Apple, Microsoft, Google) suonano molto
+   più naturali; quelle «Compact» o eSpeak sono le più robotiche. È solo un ordine di preferenza: la scelta resta all'utente. */
+export const quality=name=>/premium|enhanced|natural|neural|wavenet|siri/i.test(name||"")?2:/compact|espeak|e-speak/i.test(name||"")?0:1;
 /* Voci disponibili per una lingua: prima quelle del dispositivo (funzionano offline), poi le online */
 export function voicesFor(list,lang){
   const pre=lang==="en"?"en":"it";
   return (list||[]).filter(v=>String(v.lang||"").toLowerCase().replace("_","-").startsWith(pre))
     .map(v=>({id:v.voiceURI||v.name,name:v.name,lang:v.lang,local:v.localService!==false,raw:v}))
-    .sort((a,b)=>Number(b.local)-Number(a.local)||Number(/^(it-IT|en-GB|en-US)$/i.test(b.lang))-Number(/^(it-IT|en-GB|en-US)$/i.test(a.lang))||a.name.localeCompare(b.name));
+    .sort((a,b)=>Number(b.local)-Number(a.local)||quality(b.name)-quality(a.name)||Number(/^(it-IT|en-GB|en-US)$/i.test(b.lang))-Number(/^(it-IT|en-GB|en-US)$/i.test(a.lang))||a.name.localeCompare(b.name));
 }
 export function loadVoices(synth=typeof window!=="undefined"?window.speechSynthesis:null,timeout=1500){
   return new Promise(res=>{
@@ -59,9 +94,9 @@ export function loadVoices(synth=typeof window!=="undefined"?window.speechSynthe
 
 /* ---------- Il lettore ---------- */
 export function createPlayer({synth=typeof window!=="undefined"?window.speechSynthesis:null,Utterance=typeof window!=="undefined"?window.SpeechSynthesisUtterance:null,onChange=()=>{},tick=1200}={}){
-  let track=null,idx=0,playing=false,rate=1,voice=null,lang="it-IT",token=0,lastStart=0,timer=null,status="idle",ended=false;
+  let track=null,idx=0,playing=false,rate=1,voice=null,lang="it-IT",token=0,lastStart=0,timer=null,status="idle",ended=false,pauseT=null;
   const emit=()=>onChange(api.state());
-  function stopTimer(){if(timer){clearInterval(timer);timer=null;}}
+  function stopTimer(){if(timer){clearInterval(timer);timer=null;}if(pauseT){clearTimeout(pauseT);pauseT=null;}}
   function watch(){
     stopTimer();
     /* la lettura si è fermata da sola (schermo bloccato, app in secondo piano, chiamata, altra app audio) */
@@ -76,10 +111,13 @@ export function createPlayer({synth=typeof window!=="undefined"?window.speechSyn
     idx=i;ended=false;
     const s=track.flat[i];
     if(!s){playing=false;status="done";ended=true;stopTimer();emit();return;}
-    const u=new Utterance(s.text);
-    u.lang=lang;u.rate=rate;if(voice&&voice.raw)u.voice=voice.raw;
+    const u=new Utterance(speechText(s.text,lang.startsWith("en")?"en":"it"));
+    u.lang=lang;u.rate=rate*NARRATIVE_RATE;if(voice&&voice.raw)u.voice=voice.raw;
     u.onstart=()=>{if(my!==token)return;lastStart=Date.now();status="speaking";emit();};
-    u.onend=()=>{if(my!==token||!playing)return;speakAt(idx+1);};
+    u.onend=()=>{if(my!==token||!playing)return;
+      const next=track.flat[idx+1];const gap=(next&&next.c!==s.c?PAUSE_CHAPTER:PAUSE_SENTENCE)/rate;
+      lastStart=Date.now()+gap;   /* la pausa non è un'interruzione */
+      pauseT=setTimeout(()=>{if(my===token&&playing)speakAt(idx+1);},gap);};
     u.onerror=e=>{if(my!==token)return;const err=e&&e.error;if(err==="interrupted"||err==="canceled")return;playing=false;status="error:"+(err||"unknown");stopTimer();emit();};
     lastStart=Date.now();
     synth.speak(u);
