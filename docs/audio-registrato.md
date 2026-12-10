@@ -39,7 +39,7 @@ Cambiare una di queste impostazioni cambia l'impronta di **tutti** i file: il ca
 Requisiti (una tantum, gratuiti): Python 3, `pip install kokoro misaki espeakng-loader soundfile`, PyTorch per CPU,
 ffmpeg. Il modello si scarica da Hugging Face al primo uso (con un account gratuito si evitano i limiti degli
 scaricamenti anonimi). Nessun servizio a pagamento: tutto gira sul computer che genera.
-Tempo indicativo su 2 processori senza scheda grafica: circa 1 minuto di calcolo ogni 2 minuti di audio.
+Tempo misurato su 2 processori senza scheda grafica: 533 minuti di audio in 240 minuti di calcolo (circa 2,2 volte il tempo reale). Si può interrompere: la generazione riparte dalle guide mancanti.
 
 ## Controlli automatici (`check.py`)
 

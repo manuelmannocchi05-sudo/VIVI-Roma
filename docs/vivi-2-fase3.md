@@ -92,3 +92,14 @@ della guida al servizio vocale del suo produttore. Nessun tracciamento nuovo.
   selezionabile e subentra in automatico se il file non è raggiungibile.
 - Offline: «Scarica viaggio» aggiunge l'audio registrato delle tappe nella lingua dell'app (cache del viaggio).
   Il service worker non salva mai l'audio da solo e risponde alle richieste parziali (Range) con 206.
+
+## Versione definitiva: catalogo audio completo (10 dicembre 2026)
+
+- Voci ufficiali approvate: Kokoro «Sara» (italiano) e «Emma» (inglese), MP3 mono 64 kbps.
+- 462 audioguide registrate (77 luoghi × 3 modalità × 2 lingue): 533 minuti, 256 MB (MP3 + tempi delle frasi).
+  Tutti i file superano i controlli automatici (`tools/audio-rec/check.py`). Procedura: `docs/audio-registrato.md`.
+- Lettore: audio registrato come modalità principale, velocità 0,75–2×, nessun avvio automatico, pause non chieste
+  (chiamate, altre app) segnalate come interruzioni, voce del dispositivo come alternativa.
+- Offline: scelta A–D in «Scarica viaggio» con il peso di ogni opzione, audioguide per giornata, singola audioguida dal
+  lettore, eliminazione delle sole audioguide, controllo di integrità, cache unica condivisa.
+- Service worker: streaming dell'audio con risposte 206 alle richieste parziali, anche se Cloudflare Pages risponde 200.

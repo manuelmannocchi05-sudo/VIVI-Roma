@@ -2382,7 +2382,7 @@ async function deleteAllData(){
   if(!await confirmDialog(t("settings.data.delAllConfirm"),{title:"settings.data.delAllTitle",ok:"settings.data.delAllOk"}))return;
   try{Object.keys(localStorage).filter(k=>k.startsWith("vivi-roma:")).forEach(k=>localStorage.removeItem(k));}catch(e){}
   try{Object.keys(sessionStorage).filter(k=>k.startsWith("vivi-roma:")).forEach(k=>sessionStorage.removeItem(k));}catch(e){}
-  try{if("caches" in window)for(const k of await caches.keys())if(k===IMG_CACHE||k.startsWith("vivi-roma-tiles-")||k.startsWith("vivi-roma-offline-"))await caches.delete(k);}catch(e){}
+  try{if("caches" in window)for(const k of await caches.keys())if(k===IMG_CACHE||k.startsWith("vivi-roma-tiles-")||k.startsWith("vivi-roma-offline-")||k.startsWith("vivi-roma-audio-"))await caches.delete(k);}catch(e){}
   /* si riparte da zero, senza ricaricare dalla rete: la guida resta utilizzabile anche offline */
   try{sessionStorage.setItem("vivi-roma:cancellato","1");}catch(e){}
   history.replaceState(null,"",location.pathname+location.search+"#impostazioni");
