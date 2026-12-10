@@ -99,7 +99,7 @@ export function offlineManifest(d,core){
   /* audio registrato (pilota): audio/<lingua>/<luogo>-<modalità>.<hash>.mp3 */
   const rec={};const adir=path.join(ROOT,"audio");
   if(fs.existsSync(adir))for(const l of fs.readdirSync(adir).filter(x=>/^(it|en)$/.test(x)))for(const f of fs.readdirSync(path.join(adir,l)).sort()){
-    const m=f.match(/^([a-z0-9]+)-(quick|full|cur)\.[0-9a-f]{8}\.mp3$/);if(m)((rec[l]||(rec[l]={}))[m[1]]||(rec[l][m[1]]=[])).push(["./audio/"+l+"/"+f,size("audio/"+l+"/"+f)]);}
+    const m=f.match(/^([a-z0-9]+)-(quick|full|cur)\.[0-9a-f]{8}\.(mp3|json)$/);if(m)((rec[l]||(rec[l]={}))[m[1]]||(rec[l][m[1]]=[])).push(["./audio/"+l+"/"+f,size("audio/"+l+"/"+f)]);}
   return {core:core.map(u=>[u,size((u.replace(/^\.\//,"").replace(/\?.*$/,""))||"index.html")]),audio,photos,tiles,rec};
 }
 if(process.argv[1]&&process.argv[1].endsWith("stamp.mjs")){

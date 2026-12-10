@@ -13,6 +13,7 @@ import {t,getLang,placeText,areaText,addTexts} from "./i18n.js";
 import {IT as TXT_IT,EN as TXT_EN} from "./i18n/voice.js";
 import {supported,createPlayer,buildTrack,voicesFor,loadVoices,estimateMin,RATES,chapterOf,words} from "./voice.js";
 import {createRecPlayer,mediaSession,fmtTime} from "./voice-rec.js";
+import {state as dlState,download as dlAudio,markSingles,isSingle,prune,AUDIO_CACHE} from "./audio-dl.js";
 addTexts(TXT_IT,TXT_EN);
 
 const PREF_KEY="vivi-roma:ascolto:v1";
@@ -24,8 +25,59 @@ async function getVoices(){if(allVoices&&allVoices.length)return allVoices;allVo
 let C=null,player=null,tts=null,rec=null,cur=null,guides={},metaP=null,meta=null,voices=[],ui=null,mini=null,lib=null,returnFocus=null,showText=false;
 let recP=null,REC=null,ms=null;
 const loadRec=()=>recP||(recP=import("./data/audio-rec.js").then(m=>(REC=m.REC)).catch(()=>{recP=null;return null;}));
-/* audio registrato per questa guida, solo se corrisponde frase per frase al testo attuale */
-const recFor=(id,l,mode,track)=>{const r=REC&&REC.p[id]&&REC.p[id][l]&&REC.p[id][l][mode];return r&&r.t.length===track.flat.length?r:null;};
+/* audio registrato per questa guida (se esiste); i tempi delle frasi sono in un piccolo file accanto all'MP3 */
+const recFor=(id,l,mode)=>{const r=REC&&REC.p[id]&&REC.p[id][l]&&REC.p[id][l][mode];return r||null;};
+const timesCache=new Map();
+async function loadTimes(r,track){
+  const u=r.f.replace(/\.mp3$/,".json");
+  if(!timesCache.has(u))timesCache.set(u,fetch(u).then(x=>x.ok?x.json():null).catch(()=>null));
+  const j=await timesCache.get(u);if(!j)timesCache.delete(u);
+  /* solo se corrisponde frase per frase al testo attuale */
+  return j&&Array.isArray(j.t)&&j.t.length===track.flat.length?j.t:null;
+}
+export const RATES_REC=[0.75,1,1.25,1.5,1.75,2];
+/* ---------- Audioguida offline: tutti i file registrati di un luogo in una lingua ---------- */
+const recFiles=(id,l)=>Object.values((REC&&REC.p[id]&&REC.p[id][l])||{}).flatMap(r=>[{url:"./"+r.f,bytes:r.b},{url:"./"+r.f.replace(/\.mp3$/,".json"),bytes:r.jb}]);
+let dl=null;            /* download in corso: {key,pct,ctrl} */
+const offInfo={};       /* luogo|lingua → "all" | "partial" | "none" */
+async function refreshOff(id,l){
+  const f=recFiles(id,l);if(!f.length||typeof caches==="undefined")return null;
+  const st=await dlState(f);offInfo[id+"|"+l]={st:st.state,bytes:st.bytes,miss:st.bytesMissing};return offInfo[id+"|"+l];
+}
+async function getOffline(){
+  if(!cur||!cur.rec)return;
+  const key=cur.id+"|"+cur.lang,files=recFiles(cur.id,cur.lang),ctrl=new AbortController();
+  dl={key,pct:0,ctrl};render();
+  markSingles([cur.id],cur.lang,true);
+  const r=await dlAudio(files,{signal:ctrl.signal,onProgress:p=>{if(dl&&dl.key===key){dl.pct=p.bytesTotal?Math.round(p.bytesDone/p.bytesTotal*100):100;paintOff();}}});
+  dl=null;
+  const [id,l]=key.split("|");await refreshOff(id,l);
+  C.toast(r.ok?t("voice.offDone"):r.error?t("off.err."+r.error):t("off.dayFail"));
+  render();
+}
+async function delOffline(){
+  if(!cur)return;
+  markSingles([cur.id],cur.lang,false);
+  try{const man=await fetch("./offline.json").then(r=>r.json());const {audioKeep}=await import("./offline.js");await prune(man,audioKeep());}catch(e){}
+  await refreshOff(cur.id,cur.lang);C.toast(t("off.audioDeleted"));render();
+}
+function offRow(){
+  const {el}=C;if(!cur||!cur.rec||typeof caches==="undefined")return null;
+  const key=cur.id+"|"+cur.lang,o=offInfo[key];
+  if(dl&&dl.key===key)return el("div",{class:"vp-off is-busy"},
+    el("span",{class:"vp-off-t",role:"status",text:t("voice.offProg",{pct:dl.pct})}),
+    el("span",{class:"vp-off-bar","aria-hidden":"true",style:"--p:"+dl.pct+"%"}),
+    el("button",{type:"button",class:"vp-off-b",onclick:()=>dl.ctrl.abort()},t("off.cancel")));
+  if(!o)return null;
+  if(o.st==="all")return el("div",{class:"vp-off is-ok"},el("span",{class:"vp-off-t"},ic("check"),t("voice.offReady",{mb:mbTxt(o.bytes)})),
+    isSingle(cur.id,cur.lang)?el("button",{type:"button",class:"vp-off-b",onclick:delOffline},t("off.dayDelete")):null);
+  return el("div",{class:"vp-off"},el("span",{class:"vp-off-t",text:t("voice.offHint")}),
+    el("button",{type:"button",class:"vp-off-b is-get",onclick:getOffline,disabled:!!dl},ic("down"),t(o.st==="partial"?"voice.offResume":"voice.offGet",{mb:mbTxt(o.st==="partial"?o.miss:o.bytes)})));
+}
+function paintOff(){const r=ui&&!ui.hidden&&ui.querySelector(".vp-off");const n=offRow();if(r&&n)r.replaceWith(n);}
+const mbTxt=b=>{const v=Math.max(0.1,b/1048576);return v.toLocaleString(getLang()==="en"?"en-GB":"it-IT",{maximumFractionDigits:1})+" MB";};
+const ratesNow=()=>isRec()?RATES_REC:RATES;
+const nearest=(list,r)=>list.reduce((a,b)=>Math.abs(b-r)<Math.abs(a-r)?b:a,list[1]);
 const isRec=()=>!!(player&&player===rec);
 /* durata di una modalità: reale per l'audio registrato (se scelto), stimata per la sintesi */
 const recMin=(id,l,k)=>{const r=REC&&REC.p[id]&&REC.p[id][l]&&REC.p[id][l][k];return r&&rec&&engineFor(l)==="rec"?r.d/60:null;};
@@ -60,8 +112,8 @@ export function init(ctx){
 export const isActive=()=>!!cur;
 export async function hookFor(id){const m=await loadMeta();const l=getLang();return m&&m[id]?m[id][l].hook:null;}
 
-/* Apre il lettore. autostart: inizia subito (solo dopo un tocco dell'utente). */
-export async function open(id,mode="full",{autostart=true}={}){
+/* Apre il lettore. Un'audioguida non parte mai da sola: si ascolta premendo play (autostart solo per chi lo chiede esplicitamente). */
+export async function open(id,mode="full",{autostart=false}={}){
   const l=getLang();
   const [g]=await Promise.all([loadGuides(l),loadMeta(),loadRec()]);
   if(!g||!g[id]){C.toast(t(navigator.onLine===false?"voice.loadErrOffline":"voice.loadErr"));return;}
@@ -72,8 +124,16 @@ export async function open(id,mode="full",{autostart=true}={}){
   if(!same){
     if(player)player.stop();
     const track=buildTrack(chapters);
-    cur={id,mode,lang:l,track,G,rec:recFor(id,l,mode,track)};
-    loadEngine(cur.rec&&rec&&engineFor(l)==="rec"?rec:tts);
+    cur={id,mode,lang:l,track,G,rec:recFor(id,l,mode),recT:null};
+    const me=cur;
+    if(cur.rec)refreshOff(id,l).then(()=>{if(cur===me)render();});
+    if(cur.rec&&rec&&engineFor(l)==="rec"){
+      showPlayer();
+      me.recT=await loadTimes(me.rec,track);
+      if(cur!==me)return;
+      if(!me.recT&&tts)C.toast(t("voice.recFallback"));
+    }
+    loadEngine(cur.recT&&rec&&engineFor(l)==="rec"?rec:tts);
     if(tts&&!(allVoices&&allVoices.length)){voicesLoading=true;showPlayer();}  /* il lettore compare subito, le voci arrivano dopo */
     if(tts){voices=voicesFor(await getVoices(),l);voicesLoading=false;applyVoice();}
     if(!cur||cur.id!==id)return;
@@ -90,13 +150,14 @@ function loadEngine(eng,{idx=null}={}){
   if(!player)return;
   const sv=(prefs().pos||{})[posKey()];
   const at=idx!=null?idx:typeof sv==="number"?sv:sv&&sv.i||0;
-  if(isRec())player.load(cur.track,{at,time:idx==null&&sv&&typeof sv==="object"?sv.t:null,src:cur.rec.f,times:cur.rec.t,duration:cur.rec.d});
+  if(isRec())player.load(cur.track,{at,time:idx==null&&sv&&typeof sv==="object"?sv.t:null,src:cur.rec.f,times:cur.recT,duration:cur.rec.d});
   else player.load(cur.track,{at,lang:cur.lang==="en"?"en-GB":"it-IT"});
-  const r=prefs().rate;if(RATES.includes(r))player.setRate(r);
+  const r=prefs().rate;if(typeof r==="number")player.setRate(nearest(ratesNow(),r));
   if(!isRec())applyVoice();
 }
-function switchEngine(toRec,{play=false}={}){
+async function switchEngine(toRec,{play=false}={}){
   const idx=player?player.state().idx:0;
+  if(toRec&&!cur.recT){const me=cur;me.recT=await loadTimes(me.rec,me.track);if(cur!==me)return;if(!me.recT){C.toast(t("voice.recFallbackNone"));render();return;}}
   const p0=prefs();p0.engine=p0.engine||{};p0.engine[cur.lang]=toRec?"rec":"tts";savePrefs(p0);
   loadEngine(toRec?rec:tts,{idx});
   if(play)startIfAllowed();else render();
@@ -139,12 +200,13 @@ function startIfAllowed(){
 /* ---------- Stato del lettore ---------- */
 let lastIdx=-1,saveT=0,lastSig="";
 function updateTime(s){
+  if(!cur||!cur.recT)return;
   const D=s.duration||cur.rec.d,f=D?Math.min(100,s.time/D*100):0;
   if(Date.now()-saveT>5000){saveT=Date.now();savePos();}
   if(ui&&!ui.hidden){
     const r=ui.querySelector(".vp-range");if(r&&!dragging){r.value=String(Math.min(s.time,D));r.style.setProperty("--f",f.toFixed(2)+"%");r.setAttribute("aria-valuetext",t("voice.seekText",{now:fmtTime(s.time),total:fmtTime(D)}));}
     const a=ui.querySelector(".vp-tnow"),b=ui.querySelector(".vp-ttot");if(a&&!dragging)a.textContent=fmtTime(s.time);if(b)b.textContent="-"+fmtTime(Math.max(0,D-s.time));
-    const T=cur.rec.t,ci=s.chapter,c=cur.track.chapters[ci],seg=ui.querySelectorAll(".vp-seg")[ci];
+    const T=cur.recT,ci=s.chapter,c=cur.track.chapters[ci],seg=ui.querySelectorAll(".vp-seg")[ci];
     if(seg&&c){const len=Math.max(0.1,(T[c.end]??D)-T[c.start]);seg.style.setProperty("--f",Math.round(Math.max(0,s.time-T[c.start])/len*100)+"%");}
   }
   if(mini&&!mini.hidden){const m=mini.querySelector(".vm-bar");if(m)m.style.setProperty("--f",Math.round(f)+"%");}
@@ -170,7 +232,7 @@ function onState(s){
   syncWake(s.playing&&!isRec());
   /* audio registrato: ogni secondo cambia solo il tempo; si aggiornano barra e orari senza ridisegnare (il focus resta dov'è) */
   const sig=[isRec(),s.idx,s.playing,s.status,s.rate,s.ended].join("|");
-  if(isRec()&&sig===lastSig){updateTime(s);return;}
+  if(isRec()&&cur.recT&&sig===lastSig){updateTime(s);return;}
   lastSig=sig;
   if(s.idx!==lastIdx){lastIdx=s.idx;if(Date.now()-saveT>3000){saveT=Date.now();savePos();}}
   if(s.ended||s.status==="paused"||s.status==="interrupted")savePos();
@@ -190,7 +252,8 @@ const IC={
   text:'<path d="M5 6h14M5 10h14M5 14h10M5 18h7"/>',
   back:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.2h3.2"/><text x="12" y="15.3" text-anchor="middle" font-size="7.2" font-weight="700" fill="currentColor" stroke="none" font-family="inherit">15</text>',
   fwd:'<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v3.2h-3.2"/><text x="12" y="15.3" text-anchor="middle" font-size="7.2" font-weight="700" fill="currentColor" stroke="none" font-family="inherit">15</text>',
-  x:'<path d="M6 6l12 12M18 6 6 18"/>'
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>'
 };
 function ic(n){const s=C.el("span",{class:"ico","aria-hidden":"true"});s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+IC[n]+'</svg>';return s;}
 const minTxt=m=>m<1?t("voice.lessMin"):t("voice.aboutMin",{n:Math.max(1,Math.round(m))});
@@ -226,7 +289,7 @@ function renderPlayer(){
   const {el,icon}=C,p=place(cur.id),s=player?player.state():{idx:0,playing:false,rate:1,status:"none",total:cur.track.flat.length,chapter:0};
   const tr=cur.track,ci=tr.flat.length?chapterOf(tr,s.idx):0,ch=tr.chapters[ci];
   const m=meta&&meta[cur.id]?meta[cur.id][cur.lang].min:null;
-  const R=isRec(),T=R?cur.rec.t:null,D=R?(s.duration||cur.rec.d):0;
+  const R=isRec()&&!!cur.recT,T=R?cur.recT:null,D=R?(s.duration||cur.rec.d):0;
   const est=R?D/60/(s.rate||1):estimateMin(tr.words,s.rate||1,tr.flat.length,Math.max(0,tr.chapters.length-1));
   const has=k=>k!=="cur"||!!cur.G.cur;
   const sc=ui.querySelector(".vp-scroll"),y=sc?sc.scrollTop:0;
@@ -253,8 +316,9 @@ function renderPlayer(){
           el("p",{class:"vp-kicker",text:modeLabel(cur.mode)+" · "+areaText(p.area)}),
           el("h2",{id:"vpTitle",tabindex:"-1",lang:"it",text:p.name}),
           el("p",{class:"vp-sub",text:minTxt(est)+(tr.chapters.length>1?" · "+t("voice.chapters",{n:tr.chapters.length}):"")})),
-        el("div",{class:"vp-modes",role:"radiogroup","aria-label":t("voice.modesAria")},MODES.filter(has).map(k=>el("button",{type:"button",role:"radio","aria-checked":String(k===cur.mode),class:"vp-mode",onclick:()=>{if(k!==cur.mode){const go=player&&player.state().playing;savePos();open(cur.id,k,{autostart:go});}}},
+        el("div",{class:"vp-modes",role:"radiogroup","aria-label":t("voice.modesAria")},MODES.filter(has).map(k=>el("button",{type:"button",role:"radio","aria-checked":String(k===cur.mode),class:"vp-mode",onclick:()=>{if(k!==cur.mode){savePos();open(cur.id,k);}}},
           el("span",{text:modeLabel(k)}),recMin(cur.id,cur.lang,k)!=null?el("small",{text:minTxt(recMin(cur.id,cur.lang,k))}):m&&m[k]!=null?el("small",{text:minTxt(m[k])}):null))),
+        offRow(),
         el("div",{class:"vp-progress"},
           el("div",{class:"vp-segs"},segs),
           R?el("div",{class:"vp-time"},
@@ -281,7 +345,7 @@ function renderPlayer(){
           el("button",{type:"button",class:"vp-skip","aria-label":t("voice.next"),disabled:ci>=tr.chapters.length-1,onclick:()=>player.chapter(1)},ic("next"))):null,
         player&&!noVoice?el("div",{class:"vp-opts"},
           el("div",{class:"vp-rates",role:"radiogroup","aria-label":t("voice.rate")},el("span",{class:"vp-lbl",text:t("voice.rate")}),
-            RATES.map(r=>el("button",{type:"button",role:"radio","aria-checked":String(r===s.rate),class:"vp-rate",onclick:()=>{player.setRate(r);setPref("rate",r);}},String(r).replace(".",getLang()==="en"?".":",")+"×"))),
+            ratesNow().map(r=>el("button",{type:"button",role:"radio","aria-checked":String(r===s.rate),class:"vp-rate",onclick:()=>{player.setRate(r);setPref("rate",r);}},String(r).replace(".",getLang()==="en"?".":",")+"×"))),
           voices.length||cur.rec?el("label",{class:"vp-voice"},el("span",{class:"vp-lbl",text:t("voice.voice")}),
             el("select",{onchange:e=>{const val=e.target.value,go=player.state().playing;
                 if(val==="rec"){switchEngine(true,{play:go});return;}
@@ -349,10 +413,12 @@ export async function openLibrary(){
       photo(p,160,"vlib-ph"),
       el("span",{class:"vlib-t"},el("strong",{lang:"it",text:p.name}),el("span",{text:areaText(p.area)}),
         mm?el("small",{text:t("voice.libDur",{q:minTxt(recMin(p.id,l,"quick")??mm.quick),f:minTxt(recMin(p.id,l,"full")??mm.full)})}):null,
-        REC&&REC.p[p.id]&&REC.p[p.id][l]?el("small",{class:"vlib-rec",text:t("voice.recBadge")}):null),
+        REC&&REC.p[p.id]&&REC.p[p.id][l]?el("small",{class:"vlib-rec"+((offInfo[p.id+"|"+l]||{}).st==="all"?" is-off":""),"data-off":p.id,text:t("voice.recBadge")+((offInfo[p.id+"|"+l]||{}).st==="all"?" · "+t("voice.offBadge"):"")}):null),
       ic("play")));}));};
   const input=el("input",{type:"search",class:"ed-search",placeholder:t("voice.libSearch"),"aria-label":t("voice.libSearch"),oninput:e=>fill(e.target.value)});
   fill("");
+  /* audioguide disponibili offline in questa lingua: etichetta «Offline» */
+  if(typeof caches!=="undefined")for(const p of all)refreshOff(p.id,l).then(o=>{if(o&&o.st==="all"){const b=lib.querySelector('[data-off="'+p.id+'"]');if(b){b.classList.add("is-off");b.textContent=t("voice.recBadge")+" · "+t("voice.offBadge");}}});
   put(lib,
     el("div",{class:"ed-head"},el("div",null,el("h3",{id:"vlibT",text:t("voice.libTitle")}),el("p",{class:"ed-sub",text:t("voice.libSub",{n:all.length})})),
       el("button",{type:"button",class:"ed-close","aria-label":t("voice.close"),onclick:()=>lib.close()},"×")),

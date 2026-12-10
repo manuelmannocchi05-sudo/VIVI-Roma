@@ -16,13 +16,14 @@
    precedente dell'involucro, così una pagina rimasta aperta trova ancora i moduli che sta usando. Le copie dei viaggi
    scaricati (cache vivi-roma-offline-*) non vengono mai cancellate dal service worker. */
 /* precache:start */
-const VERSION="329799c1cc38";
+const VERSION="60c5cb1a542a";
 const TILES_VERSION="2026-11-19-dd5a2f8a";
 const PRECACHE=["./",
  "./crediti.html",
  "./manifest.webmanifest",
  "./icon.svg",
- "./css/style.css?v=47376ad221",
+ "./css/style.css?v=a43ec385aa",
+ "./js/audio-dl.js?v=66a74f5683",
  "./js/contact.js?v=c592acc8b5",
  "./js/data/audio-meta.js?v=6bd82c2bdd",
  "./js/data/photos.js?v=42bfb2f6cc",
@@ -34,9 +35,9 @@ const PRECACHE=["./",
  "./js/editor.js?v=b8391a3280",
  "./js/i18n.js?v=fb411fb8df",
  "./js/i18n/companion.js?v=d7d782f7a0",
- "./js/i18n/en.js?v=58a5e8a283",
- "./js/i18n/it.js?v=a1f1169ad3",
- "./js/i18n/voice.js?v=2cdc054bc1",
+ "./js/i18n/en.js?v=8cd33f02cc",
+ "./js/i18n/it.js?v=6d59b4b191",
+ "./js/i18n/voice.js?v=de40ea6c95",
  "./js/live-ui.js?v=e950d7d602",
  "./js/live.js?v=674d7fb3b3",
  "./js/main.js?v=d149abd05b",
@@ -44,14 +45,14 @@ const PRECACHE=["./",
  "./js/metrics-config.js?v=53ebc59861",
  "./js/metrics-schema.js?v=d4d92e7968",
  "./js/metrics.js?v=261ed07f76",
- "./js/offline-ui.js?v=b92da3177d",
- "./js/offline.js?v=c5bb5fa873",
+ "./js/offline-ui.js?v=ddf77104b3",
+ "./js/offline.js?v=bd868aef3c",
  "./js/planner.js?v=6a1e73a8a9",
  "./js/pwa.js?v=8fac90f78a",
  "./js/quiz-data.js?v=10e65f2bb2",
  "./js/trips.js?v=65493d660d",
- "./js/voice-rec.js?v=50713605d9",
- "./js/voice-ui.js?v=903cd83780",
+ "./js/voice-rec.js?v=ea8b1a0d1b",
+ "./js/voice-ui.js?v=67e8ef7b70",
  "./js/voice.js?v=39693d3f55",
  "./fonts/dm-sans-latin-wght-normal.woff2",
  "./fonts/playfair-display-latin-wght-italic.woff2",
@@ -191,40 +192,76 @@ self.addEventListener("message",event=>{
   if(d.type==="vivi:shell")port.postMessage({version:VERSION,shell:SHELL,files:PRECACHE});
 });
 
-/* Audio registrato. Si scarica solo quando l'utente preme Ascolta (mai all'avvio); «Scarica viaggio» lo mette nella cache
-   del viaggio. Il service worker risponde sempre alle richieste parziali (Range) con 206: Safari e iPhone le usano per
-   l'audio e non riproducono un file servito per intero, e Cloudflare Pages risponde 200 anche a una richiesta parziale.
-   Il file ascoltato resta in una piccola cache (ultimi AUDIO_MAX file): Safari chiede molti pezzi dello stesso file
-   e così lo si scarica una volta sola. */
+/* Audio registrato. Si scarica solo quando l'utente preme Ascolta (mai all'avvio); i download offline lo mettono nella
+   cache delle audioguide. Il service worker risponde sempre alle richieste parziali (Range) con 206: Safari e iPhone le
+   usano per l'audio e non riproducono un file servito per intero, e Cloudflare Pages risponde 200 anche a una richiesta
+   parziale. Online l'audio arriva in streaming: ogni richiesta parziale riceve i byte appena arrivano dalla rete
+   (un solo download per file, anche se il browser chiede molti pezzi); spostarsi più avanti aspetta solo quei byte.
+   Il file ascoltato resta in una piccola cache (ultimi AUDIO_MAX file). */
 const AUDIO="vivi-roma-audio-v1",AUDIO_MAX=6;
-const audioP=new Map();
-async function audioFile(url){
-  const hit=await caches.match(url,{ignoreVary:true});
-  if(hit)return hit;
-  if(!audioP.has(url))audioP.set(url,(async()=>{
-    try{
-      const res=await fetch(url,{credentials:"same-origin"});
-      if(!res.ok||res.status!==200)return res;
-      const c=await caches.open(AUDIO);await c.put(url,res.clone());
-      const keys=await c.keys();for(const k of keys.slice(0,Math.max(0,keys.length-AUDIO_MAX)))await c.delete(k);
-      return res;
-    }finally{setTimeout(()=>audioP.delete(url),1000);}
-  })());
-  return (await audioP.get(url)).clone();
+const loaders=new Map();
+function wake(L){const w=L.waiters;L.waiters=[];w.forEach(f=>f());}
+function loader(url){
+  let L=loaders.get(url);if(L)return L;
+  L={size:0,type:"audio/mpeg",chunks:[],got:0,done:false,err:null,waiters:[]};
+  L.ready=(async()=>{
+    const res=await fetch(url,{credentials:"same-origin"});
+    if(!res.ok||!res.body)throw new Error("http "+res.status);
+    L.type=res.headers.get("Content-Type")||"audio/mpeg";L.size=+res.headers.get("Content-Length")||0;
+    const reader=res.body.getReader();
+    (async()=>{
+      try{
+        for(;;){const {done,value}=await reader.read();if(done)break;L.chunks.push(value);L.got+=value.length;wake(L);}
+        if(L.size&&L.got!==L.size)throw new Error("incompleto");
+        L.size=L.got;L.done=true;wake(L);
+        const blob=new Blob(L.chunks,{type:L.type}),c=await caches.open(AUDIO);
+        await c.put(url,new Response(blob,{headers:{"Content-Type":L.type,"Content-Length":String(blob.size),"X-Vivi-Bytes":String(blob.size)}}));
+        const keys=await c.keys();for(const k of keys.slice(0,Math.max(0,keys.length-AUDIO_MAX)))await c.delete(k);
+      }catch(e){L.err=e;wake(L);loaders.delete(url);}
+      finally{setTimeout(()=>{if(loaders.get(url)===L)loaders.delete(url);},20000);}
+    })();
+    return L;
+  })();
+  L.ready.catch(()=>loaders.delete(url));
+  loaders.set(url,L);return L;
 }
+/* byte [start,end] del file, man mano che arrivano */
+function bytesFrom(L,start,end){
+  let pos=start;
+  return new ReadableStream({async pull(ctrl){
+    for(;;){
+      if(pos>end){ctrl.close();return;}
+      if(pos<L.got){let off=0;for(const c of L.chunks){if(pos<off+c.length){const e=Math.min(c.length,end-off+1);ctrl.enqueue(c.slice(pos-off,e));pos=off+e;return;}off+=c.length;}}
+      if(L.err){ctrl.error(L.err);return;}
+      if(L.done){ctrl.close();return;}
+      await new Promise(r=>L.waiters.push(r));
+    }
+  }});
+}
+function parseRange(range,size){
+  const m=/bytes=(\d*)-(\d*)/.exec(range||"");if(!m)return null;
+  let start=m[1]!==""?+m[1]:0,end=m[2]!==""?+m[2]:size-1;
+  if(m[1]===""&&m[2]!==""){start=Math.max(0,size-+m[2]);end=size-1;}
+  return {start,end:Math.min(end,size-1)};
+}
+const headers206=(type,start,end,size)=>({"Content-Type":type,"Content-Length":String(end-start+1),"Content-Range":"bytes "+start+"-"+end+"/"+size,"Accept-Ranges":"bytes"});
 async function media(request){
-  const res=await audioFile(request.url);
-  const range=request.headers.get("range");
-  if(!range||res.status!==200)return res;
-  const buf=await res.arrayBuffer(),size=buf.byteLength;
-  const m=/bytes=(\d*)-(\d*)/.exec(range);
-  let start=m&&m[1]!==""?+m[1]:0,end=m&&m[2]!==""?+m[2]:size-1;
-  if(m&&m[1]===""&&m[2]!==""){start=Math.max(0,size-+m[2]);end=size-1;}
-  if(start>=size||start>end)return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+size}});
-  end=Math.min(end,size-1);
-  return new Response(buf.slice(start,end+1),{status:206,statusText:"Partial Content",headers:{
-    "Content-Type":res.headers.get("Content-Type")||"audio/mpeg","Content-Length":String(end-start+1),
-    "Content-Range":"bytes "+start+"-"+end+"/"+size,"Accept-Ranges":"bytes"}});
+  const url=request.url,range=request.headers.get("range");
+  const hit=await caches.match(url,{ignoreVary:true});
+  if(hit){
+    if(!range)return hit;
+    const buf=await hit.arrayBuffer(),size=buf.byteLength,r=parseRange(range,size);
+    if(!r||r.start>=size||r.start>r.end)return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+size}});
+    return new Response(buf.slice(r.start,r.end+1),{status:206,statusText:"Partial Content",headers:headers206(hit.headers.get("Content-Type")||"audio/mpeg",r.start,r.end,size)});
+  }
+  if(!/\.mp3$/.test(new URL(url).pathname))return fetch(request);
+  const L=loader(url);await L.ready;
+  if(!L.size){await new Promise(res=>{const chk=()=>{if(L.done||L.err)res();else L.waiters.push(chk);};chk();});if(L.err)throw L.err;}
+  const size=L.size;
+  if(!range)return new Response(bytesFrom(L,0,size-1),{status:200,headers:{"Content-Type":L.type,"Content-Length":String(size),"Accept-Ranges":"bytes"}});
+  const r=parseRange(range,size);
+  if(!r||r.start>=size||r.start>r.end)return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+size}});
+  return new Response(bytesFrom(L,r.start,r.end),{status:206,statusText:"Partial Content",headers:headers206(L.type,r.start,r.end,size)});
 }
 
 self.addEventListener("fetch",event=>{

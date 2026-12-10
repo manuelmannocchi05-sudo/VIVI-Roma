@@ -1,5 +1,12 @@
 /* VIVI Voice — testi del lettore delle audioguide (italiano e inglese). Scaricati con js/voice-ui.js. */
 export const IT={
+  "voice.offHint":"Ascoltala anche senza connessione:",
+  "voice.offGet":({mb})=>"Scarica · "+mb,
+  "voice.offResume":({mb})=>"Completa · "+mb,
+  "voice.offProg":({pct})=>"Download per l'offline: "+pct+"%",
+  "voice.offReady":({mb})=>"Disponibile offline · "+mb,
+  "voice.offDone":"Audioguida disponibile offline, anche in modalità aereo.",
+  "voice.offBadge":"offline",
   "voice.recVoice":p=>"Voce registrata VIVI · "+p.name,
   "voice.deviceVoice":p=>"Voce del dispositivo · "+p.name,
   "voice.back15":"Indietro di 15 secondi",
@@ -53,6 +60,13 @@ export const IT={
   "voice.libFine":"Le audioguide usano la voce del tuo dispositivo. Quelle con l'etichetta «Audio registrato» hanno una voce preregistrata, scaricata solo quando premi Ascolta."
 };
 export const EN={
+  "voice.offHint":"Listen without a connection too:",
+  "voice.offGet":({mb})=>"Download · "+mb,
+  "voice.offResume":({mb})=>"Complete · "+mb,
+  "voice.offProg":({pct})=>"Downloading for offline: "+pct+"%",
+  "voice.offReady":({mb})=>"Available offline · "+mb,
+  "voice.offDone":"Audio guide available offline, even in airplane mode.",
+  "voice.offBadge":"offline",
   "voice.recVoice":p=>"VIVI recorded voice · "+p.name,
   "voice.deviceVoice":p=>"Device voice · "+p.name,
   "voice.back15":"Back 15 seconds",

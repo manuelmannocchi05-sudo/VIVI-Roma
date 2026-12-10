@@ -10,7 +10,7 @@ export function createRecPlayer({onChange=()=>{},Audio:A=typeof window!=="undefi
   let track=null,times=[],idx=0,rate=1,status="idle",ended=false,src="",audio=null,pendingTime=null,lastEmit=0,dur=0;
   /* Riserva per i server che ignorano le richieste parziali (Safari non riproduce un file servito per intero) quando
      il service worker non controlla ancora la pagina: si scarica il file e lo si riproduce da un indirizzo blob:. */
-  let blobUrl=null,blobTried=false,blobLoading=false,wantPlay=false,stallT=null;
+  let blobUrl=null,blobTried=false,blobLoading=false,wantPlay=false,stallT=null,userPause=false;
   const fetchFn=typeof fetch!=="undefined"?fetch:null;
   async function tryBlob(){
     if(blobTried||!fetchFn||typeof URL==="undefined"||!URL.createObjectURL)return false;
@@ -20,7 +20,7 @@ export function createRecPlayer({onChange=()=>{},Audio:A=typeof window!=="undefi
       if(my!==src)return false;
       if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(b);
       const t=pendingTime??(audio.readyState>0?audio.currentTime:times[idx]||0);pendingTime=t;blobLoading=false;
-      audio.src=blobUrl;if(wantPlay){const p=audio.play();if(p&&p.catch)p.catch(()=>{status="paused";emit();});}
+      userPause=true;audio.src=blobUrl;if(wantPlay){const p=audio.play();if(p&&p.catch)p.catch(()=>{status="paused";emit();});}
       return true;}catch(e){blobLoading=false;if(my!==src)return false;
       if(audio&&audio.readyState>0){pendingTime=null;return false;}   /* si continua con il file servito per intero */
       status="error:net";emit();return false;}
@@ -33,9 +33,10 @@ export function createRecPlayer({onChange=()=>{},Audio:A=typeof window!=="undefi
     audio=new A();audio.preload="none";
     audio.addEventListener("timeupdate",()=>{const i=idxAt(audio.currentTime);
       if(i!==idx){idx=i;emit();}else if(Date.now()-lastEmit>900)emit();});
-    audio.addEventListener("playing",()=>{status="speaking";emit();});
+    audio.addEventListener("playing",()=>{userPause=false;status="speaking";emit();});
     audio.addEventListener("waiting",()=>{if(!audio.paused){status="buffering";emit();}});
-    audio.addEventListener("pause",()=>{if(!ended&&status!=="error:net"){status="paused";emit();}});
+    /* pausa non chiesta dall'utente: chiamata, altra app audio, cuffie scollegate, sistema operativo */
+    audio.addEventListener("pause",()=>{if(!ended&&status!=="error:net"){status=userPause||blobLoading?"paused":"interrupted";emit();}});
     audio.addEventListener("ended",()=>{ended=true;status="done";idx=times.length-1;emit();});
     audio.addEventListener("loadedmetadata",()=>{clearStall();if(isFinite(audio.duration))dur=audio.duration;
       /* server senza richieste parziali e nessun service worker: il file non è «ricercabile», si passa alla copia blob */
@@ -67,16 +68,16 @@ export function createRecPlayer({onChange=()=>{},Audio:A=typeof window!=="undefi
       emit();
     },
     play(){if(!track)return;const a=el();if(ended){ended=false;setTime(0);}
-      a.preload="auto";status="starting";wantPlay=true;emit();
+      a.preload="auto";status="starting";wantPlay=true;userPause=false;emit();
       /* nessun dato dopo 12 s (server senza richieste parziali, Safari): si prova la riserva blob */
       if(a.readyState===0&&!blobTried){clearStall();stallT=setTimeout(()=>{if(a.readyState===0&&wantPlay)tryBlob();},12000);}
       try{a.playbackRate=rate;}catch(e){}
       const p=a.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==="AbortError")return;if(e&&e.name==="NotSupportedError"&&!blobTried){tryBlob();return;}status=e&&e.name==="NotAllowedError"?"paused":"error:net";emit();});},
-    pause(){wantPlay=false;clearStall();if(audio&&!audio.paused)audio.pause();else{status="paused";emit();}},
+    pause(){wantPlay=false;userPause=true;clearStall();if(audio&&!audio.paused)audio.pause();else{status="paused";emit();}},
     toggle(){api.state().playing?api.pause():api.play();},
-    stop(){wantPlay=false;clearStall();if(audio){pendingTime=audio.readyState>0?audio.currentTime:pendingTime;if(!audio.paused)audio.pause();}status=track?"paused":"idle";},
+    stop(){wantPlay=false;userPause=true;clearStall();if(audio){pendingTime=audio.readyState>0?audio.currentTime:pendingTime;if(!audio.paused)audio.pause();}status=track?"paused":"idle";},
     /* lascia andare il file (chiusura del lettore): niente download in corso */
-    unload(){wantPlay=false;clearStall();if(audio){audio.pause();audio.removeAttribute("src");try{audio.load();}catch(e){}}
+    unload(){wantPlay=false;userPause=true;clearStall();if(audio){audio.pause();audio.removeAttribute("src");try{audio.load();}catch(e){}}
       if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null;}track=null;status="idle";},
     seek(i){if(!track)return;i=Math.max(0,Math.min(i,times.length-1));setTime(times[i]||0);idx=i;emit();},
     seekTime:setTime,

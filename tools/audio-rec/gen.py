@@ -1,17 +1,19 @@
 """Genera l'audio registrato delle audioguide, frase per frase, con tempi di inizio di ogni frase.
-Uso: python3 gen.py frasi.json OUTDIR --engine kokoro|piper --voice it=if_sara,en=af_heart [--only id:lang:mode,...]
+Uso: python3 gen.py frasi.json OUTDIR [--only id:lang:mode,...]   (voce, pause e volume da config.json)
+     python3 gen.py frasi.json OUTDIR --engine piper --voice it=...,en=...   (solo per confronti)
 Per ogni guida scrive OUTDIR/<lang>/<id>-<mode>.wav e OUTDIR/<lang>/<id>-<mode>.json (tempi in secondi, hash del testo).
 Gli strumenti di generazione (Kokoro Apache-2.0, Piper GPL-3, espeak-ng GPL-3) servono solo qui, non nell'app."""
 import json, os, sys, argparse, time, wave
 import numpy as np
 
-SR_OUT = 24000
-PAUSE_SENT, PAUSE_CHAP, LEAD, TAIL = 0.38, 1.05, 0.25, 0.7
+CFG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")))
+SR_OUT = CFG["sample_rate"]
+PAUSE_SENT, PAUSE_CHAP, LEAD, TAIL = CFG["pause_sentence"], CFG["pause_chapter"], CFG["lead"], CFG["tail"]
 
 ap = argparse.ArgumentParser()
 ap.add_argument("src"); ap.add_argument("out")
-ap.add_argument("--engine", default="kokoro"); ap.add_argument("--voice", default="it=if_sara,en=af_heart")
-ap.add_argument("--only", default=""); ap.add_argument("--speed", type=float, default=1.0)
+ap.add_argument("--engine", default=CFG["engine"]); ap.add_argument("--voice", default=",".join(f"{k}={v}" for k, v in CFG["voices"].items()))
+ap.add_argument("--only", default=""); ap.add_argument("--speed", type=float, default=CFG["speed"])
 ap.add_argument("--piper-dir", default="/tmp/tts")
 a = ap.parse_args()
 voices = dict(x.split("=") for x in a.voice.split(","))
@@ -34,6 +36,7 @@ if a.engine == "kokoro":
     import espeakng_loader
     os.environ.setdefault("PHONEMIZER_ESPEAK_LIBRARY", espeakng_loader.get_library_path())
     os.environ.setdefault("ESPEAK_DATA_PATH", espeakng_loader.get_data_path())
+    import torch; torch.set_num_threads(os.cpu_count() or 2)
     from kokoro import KPipeline
     pipes = {}
     def say(lang, text):
@@ -60,20 +63,31 @@ for it in items:
     base = os.path.join(d, f"{it['id']}-{it['mode']}")
     if os.path.exists(base + ".json") and json.load(open(base + ".json")).get("hash") == it["hash"]:
         continue
-    buf = [np.zeros(int(LEAD * SR_OUT), np.float32)]; pos = LEAD; starts = []; prev = None
+    buf = [np.zeros(int(LEAD * SR_OUT), np.float32)]; pos = LEAD; starts = []; secs = []; prev = None
     for f in it["flat"]:
         if prev is not None:
             g = PAUSE_CHAP if f["c"] != prev else PAUSE_SENT
             buf.append(np.zeros(int(g * SR_OUT), np.float32)); pos += g
-        x, sr = say(it["lang"], f["say"]); x = trim(resample(x, sr))
-        starts.append(round(pos, 2)); buf.append(x); pos += len(x) / SR_OUT; prev = f["c"]
+        for attempt in range(3):
+            try:
+                x, sr = say(it["lang"], f["say"]); x = trim(resample(x, sr)); break
+            except Exception as e:
+                print("riprovo:", it["id"], e, flush=True)
+                if attempt == 2: raise
+        starts.append(round(pos, 2)); secs.append(round(len(x) / SR_OUT, 2)); buf.append(x); pos += len(x) / SR_OUT; prev = f["c"]
     buf.append(np.zeros(int(TAIL * SR_OUT), np.float32))
-    y = np.concatenate(buf); peak = float(np.max(np.abs(y))) or 1
-    y = (y / peak * 0.89 * 32767).astype(np.int16)        # normalizzazione di picco (~ -1 dBFS)
+    y = np.concatenate(buf)
+    # volume uniforme: RMS delle parti parlate a target_rms_dbfs, senza superare peak_dbfs
+    voiced = y[np.abs(y) > 0.01]
+    rms = float(np.sqrt(np.mean(voiced ** 2))) if len(voiced) else 1e-3
+    peak = float(np.max(np.abs(y))) or 1
+    g = min(10 ** (CFG["target_rms_dbfs"] / 20) / rms, 10 ** (CFG["peak_dbfs"] / 20) / peak)
+    y = np.clip(y * g * 32767, -32767, 32767).astype(np.int16)
     with wave.open(base + ".wav", "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR_OUT); w.writeframes(y.tobytes())
     dur = len(y) / SR_OUT; tot += dur
     json.dump({"id": it["id"], "lang": it["lang"], "mode": it["mode"], "hash": it["hash"], "engine": a.engine,
-               "voice": voices[it["lang"]], "d": round(dur, 2), "t": starts}, open(base + ".json", "w"))
+               "voice": voices[it["lang"]], "d": round(dur, 2), "t": starts, "s": secs,
+               "chars": [len(f["say"]) for f in it["flat"]], "gain_db": round(20 * np.log10(g), 2)}, open(base + ".json", "w"))
     print(f"{it['lang']} {it['id']} {it['mode']}: {dur:.1f}s ({time.time()-t0:.0f}s)", flush=True)
 print(f"FINE audio {tot/60:.1f} min in {(time.time()-t0)/60:.1f} min", flush=True)

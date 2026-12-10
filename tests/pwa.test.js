@@ -56,7 +56,7 @@ test("Cloudflare Pages: 404.html autonoma, _headers con sw.js sempre ricontrolla
   const imm=[...hd.matchAll(/^(\/\S+)\n\s+Cache-Control:[^\n]*immutable/gm)].map(m=>m[1]);
   assert.deepEqual(imm.sort(),["/audio/*","/css/*","/js/*"],"immutable solo per js, css e audio con impronta");
   if(fs.existsSync(path.join(ROOT,"audio")))for(const l of fs.readdirSync(path.join(ROOT,"audio")))for(const f of fs.readdirSync(path.join(ROOT,"audio",l)))
-    assert.match(f,/^[a-z0-9]+-(quick|full|cur)\.[0-9a-f]{8}\.mp3$/,"audio senza impronta: "+f);
+    assert.match(f,/^[a-z0-9]+-(quick|full|cur)\.[0-9a-f]{8}\.(mp3|json)$/,"audio senza impronta: "+f);
   for(const f of ["index.html","crediti.html"]){
     const h=R(f);
     for(const m of h.matchAll(/(?:href|src)="\.?\/?((?:js|css)\/[^"]+)"/g))assert.ok(/\?v=/.test(m[1])||m[1].startsWith("js/vendor/"),f+": "+m[1]+" senza impronta");

@@ -1,0 +1,16 @@
+{
+  "_": "Impostazioni uniche della voce di VIVI Roma. Cambiarle (voce, velocità, pause, volume) cambia l'impronta di ogni file: tutto l'audio va rigenerato.",
+  "engine": "kokoro",
+  "voices": {"it": "if_sara", "en": "bf_emma"},
+  "names": {"it": "Sara", "en": "Emma"},
+  "speed": 1.0,
+  "pause_sentence": 0.38,
+  "pause_chapter": 1.05,
+  "lead": 0.25,
+  "tail": 0.7,
+  "target_rms_dbfs": -20,
+  "peak_dbfs": -1,
+  "kbps": 64,
+  "sample_rate": 24000,
+  "settings_version": 2
+}
