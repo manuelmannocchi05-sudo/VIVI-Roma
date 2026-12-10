@@ -78,7 +78,7 @@ export function inlineScriptHashes(htmls){
   return [...out].sort();
 }
 export function cspValue(hashes){
-  return ["default-src 'self'","script-src 'self' "+hashes.join(" "),"style-src 'self' 'unsafe-inline'","img-src 'self' data: blob:",
+  return ["default-src 'self'","script-src 'self' "+hashes.join(" "),"style-src 'self' 'unsafe-inline'","img-src 'self' data: blob:","media-src 'self' blob:",
     "font-src 'self'","connect-src 'self'","manifest-src 'self'","worker-src 'self'","object-src 'none'","base-uri 'self'",
     "form-action 'self'","frame-ancestors 'none'","upgrade-insecure-requests"].join("; ");
 }
