@@ -16,7 +16,7 @@
    precedente dell'involucro, così una pagina rimasta aperta trova ancora i moduli che sta usando. Le copie dei viaggi
    scaricati (cache vivi-roma-offline-*) non vengono mai cancellate dal service worker. */
 /* precache:start */
-const VERSION="1e2099009b6a";
+const VERSION="f3d9140f812c";
 const TILES_VERSION="2026-11-19-dd5a2f8a";
 const PRECACHE=["./",
  "./crediti.html",
@@ -35,8 +35,8 @@ const PRECACHE=["./",
  "./js/editor.js?v=b8391a3280",
  "./js/i18n.js?v=fb411fb8df",
  "./js/i18n/companion.js?v=d7d782f7a0",
- "./js/i18n/en.js?v=8cd33f02cc",
- "./js/i18n/it.js?v=6d59b4b191",
+ "./js/i18n/en.js?v=bc38051ca2",
+ "./js/i18n/it.js?v=744c102977",
  "./js/i18n/voice.js?v=de40ea6c95",
  "./js/live-ui.js?v=e950d7d602",
  "./js/live.js?v=674d7fb3b3",

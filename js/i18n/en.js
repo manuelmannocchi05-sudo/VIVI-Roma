@@ -380,7 +380,7 @@ export default {
   "credits.other.lead":"The map, the typefaces and the libraries are hosted with the site. Author and licence for each one.",
   "credits.osm.t":"Map data","credits.osm.a":"© OpenStreetMap contributors","credits.osm.l":"Open Database License (ODbL) 1.0","credits.osm.s":"openstreetmap.org/copyright",
   "credits.pm.t":"Map tiles","credits.pm.a":p=>"Protomaps, OpenStreetMap data of "+p.date+"; style designed for VIVI Roma","credits.pm.l":"ODbL 1.0 (work derived from OpenStreetMap data)","credits.pm.s":"protomaps.com",
-  "credits.kokoro.a":"hexgrad. Voices “Sara” (Italian) and “Heart” (English) of the recorded audio guides: generated in advance with this speech synthesis model, which is not included in the site.",
+  "credits.kokoro.a":"hexgrad. Voices “Sara” (Italian) and “Emma” (English) of the recorded audio guides: generated in advance with this speech synthesis model, which is not included in the site.",
   "credits.leaflet.a":"Volodymyr Agafonkin and contributors","credits.pml.a":"Protomaps LLC; includes pmtiles, @protomaps/basemaps, vector-tile, pbf, point-geometry, quickselect, potpack, color2k, rbush",
   "credits.pml.s":"Licences of the included libraries",
   "credits.font.a":p=>"Typeface · "+p.who,

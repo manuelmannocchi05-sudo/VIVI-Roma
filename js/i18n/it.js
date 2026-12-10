@@ -323,7 +323,7 @@ export default {
   "credits.other.lead":"La mappa, i caratteri e le librerie sono ospitati con il sito. Per ognuno trovi autore e licenza.",
   "credits.osm.t":"Dati della mappa","credits.osm.a":"© contributori di OpenStreetMap","credits.osm.l":"Open Database License (ODbL) 1.0","credits.osm.s":"openstreetmap.org/copyright",
   "credits.pm.t":"Tasselli della mappa","credits.pm.a":p=>"Protomaps, dati OpenStreetMap del "+p.date+"; stile disegnato per VIVI Roma","credits.pm.l":"ODbL 1.0 (opera derivata dai dati OpenStreetMap)","credits.pm.s":"protomaps.com",
-  "credits.kokoro.a":"hexgrad. Voci «Sara» (italiano) e «Heart» (inglese) delle audioguide registrate: generate in anticipo con questo modello di sintesi vocale, che non è incluso nel sito.",
+  "credits.kokoro.a":"hexgrad. Voci «Sara» (italiano) ed «Emma» (inglese) delle audioguide registrate: generate in anticipo con questo modello di sintesi vocale, che non è incluso nel sito.",
   "credits.leaflet.a":"Volodymyr Agafonkin e collaboratori","credits.pml.a":"Protomaps LLC; include pmtiles, @protomaps/basemaps, vector-tile, pbf, point-geometry, quickselect, potpack, color2k, rbush",
   "credits.pml.s":"Licenze delle librerie incluse",
   "credits.font.a":p=>"Carattere tipografico · "+p.who,
