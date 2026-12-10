@@ -16,7 +16,7 @@
    precedente dell'involucro, così una pagina rimasta aperta trova ancora i moduli che sta usando. Le copie dei viaggi
    scaricati (cache vivi-roma-offline-*) non vengono mai cancellate dal service worker. */
 /* precache:start */
-const VERSION="aa8d5dd38756";
+const VERSION="329799c1cc38";
 const TILES_VERSION="2026-11-19-dd5a2f8a";
 const PRECACHE=["./",
  "./crediti.html",
@@ -50,7 +50,7 @@ const PRECACHE=["./",
  "./js/pwa.js?v=8fac90f78a",
  "./js/quiz-data.js?v=10e65f2bb2",
  "./js/trips.js?v=65493d660d",
- "./js/voice-rec.js?v=4edf97cede",
+ "./js/voice-rec.js?v=50713605d9",
  "./js/voice-ui.js?v=903cd83780",
  "./js/voice.js?v=39693d3f55",
  "./fonts/dm-sans-latin-wght-normal.woff2",
@@ -191,22 +191,39 @@ self.addEventListener("message",event=>{
   if(d.type==="vivi:shell")port.postMessage({version:VERSION,shell:SHELL,files:PRECACHE});
 });
 
-/* Audio registrato: mai salvato in automatico (solo «Scarica viaggio» lo mette in cache).
-   Se è in cache, risponde anche alle richieste parziali (Range) con 206: Safari e iPhone le usano sempre per l'audio
-   e non riproducono un file servito per intero a una richiesta parziale. */
+/* Audio registrato. Si scarica solo quando l'utente preme Ascolta (mai all'avvio); «Scarica viaggio» lo mette nella cache
+   del viaggio. Il service worker risponde sempre alle richieste parziali (Range) con 206: Safari e iPhone le usano per
+   l'audio e non riproducono un file servito per intero, e Cloudflare Pages risponde 200 anche a una richiesta parziale.
+   Il file ascoltato resta in una piccola cache (ultimi AUDIO_MAX file): Safari chiede molti pezzi dello stesso file
+   e così lo si scarica una volta sola. */
+const AUDIO="vivi-roma-audio-v1",AUDIO_MAX=6;
+const audioP=new Map();
+async function audioFile(url){
+  const hit=await caches.match(url,{ignoreVary:true});
+  if(hit)return hit;
+  if(!audioP.has(url))audioP.set(url,(async()=>{
+    try{
+      const res=await fetch(url,{credentials:"same-origin"});
+      if(!res.ok||res.status!==200)return res;
+      const c=await caches.open(AUDIO);await c.put(url,res.clone());
+      const keys=await c.keys();for(const k of keys.slice(0,Math.max(0,keys.length-AUDIO_MAX)))await c.delete(k);
+      return res;
+    }finally{setTimeout(()=>audioP.delete(url),1000);}
+  })());
+  return (await audioP.get(url)).clone();
+}
 async function media(request){
-  const hit=await caches.match(request.url,{ignoreVary:true});
-  if(!hit)return fetch(request);
+  const res=await audioFile(request.url);
   const range=request.headers.get("range");
-  if(!range)return hit;
-  const buf=await hit.arrayBuffer(),size=buf.byteLength;
+  if(!range||res.status!==200)return res;
+  const buf=await res.arrayBuffer(),size=buf.byteLength;
   const m=/bytes=(\d*)-(\d*)/.exec(range);
   let start=m&&m[1]!==""?+m[1]:0,end=m&&m[2]!==""?+m[2]:size-1;
   if(m&&m[1]===""&&m[2]!==""){start=Math.max(0,size-+m[2]);end=size-1;}
   if(start>=size||start>end)return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+size}});
   end=Math.min(end,size-1);
   return new Response(buf.slice(start,end+1),{status:206,statusText:"Partial Content",headers:{
-    "Content-Type":hit.headers.get("Content-Type")||"audio/mpeg","Content-Length":String(end-start+1),
+    "Content-Type":res.headers.get("Content-Type")||"audio/mpeg","Content-Length":String(end-start+1),
     "Content-Range":"bytes "+start+"-"+end+"/"+size,"Accept-Ranges":"bytes"}});
 }
 

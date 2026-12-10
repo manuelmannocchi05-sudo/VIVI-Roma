@@ -60,7 +60,14 @@ test("fine e riascolto; file non raggiungibile segnalato", ()=>{
   const {p}=mk();p.play();p.audio.end();
   assert.equal(p.state().ended,true);assert.equal(p.state().playing,false);
   p.play();assert.equal(p.audio.currentTime,0);
-  p.audio.dispatchEvent(new Event("error"));assert.equal(p.state().status,"error:net");
+  p.audio.dispatchEvent(new Event("error"));assert.equal(p.state().status,"error:net");   /* dati già caricati: nessuna riserva */
+});
+test("server senza richieste parziali: riserva blob, poi errore se anche quella fallisce", async ()=>{
+  const p=createRecPlayer({Audio:FakeAudio});p.load(track,{src:"http://127.0.0.1:9/x.mp3",times,duration:12});
+  p.audio.readyState=0;p.audio.dispatchEvent(new Event("error"));
+  assert.equal(p.state().status,"buffering");
+  await new Promise(r=>setTimeout(r,300));
+  assert.equal(p.state().status,"error:net");
 });
 test("chiusura: il file viene lasciato (nessun download in corso)", ()=>{
   const {p}=mk();p.play();p.unload();assert.equal(p.audio.getAttribute("src"),null);assert.equal(p.audio.paused,true);
