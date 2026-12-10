@@ -16,10 +16,12 @@ test("i font sono tre file variabili e tutti esistono",()=>{
   assert.ok(!/font-weight:(400|500|600);/.test(css.split("/* 1. TOKEN")[0]),"font-face con pesi statici");
 });
 
-test("index.html precarica solo font che esistono, al massimo due",()=>{
-  for(const page of ["index.html","crediti.html"]){
+test("la Home non precarica i font (banda al CSS e al JavaScript al primo accesso); le altre pagine solo font esistenti",()=>{
+  assert.equal([...R("index.html").matchAll(/rel="preload" href="[^"]+" as="font"/g)].length,0,"index.html: niente preload dei font (docs/prestazioni.md)");
+  assert.match(R("css/style.css"),/font-display:swap/);
+  for(const page of ["crediti.html"]){
     const pre=[...R(page).matchAll(/rel="preload" href="([^"]+)" as="font"/g)].map(m=>m[1]);
-    assert.ok(pre.length>=1&&pre.length<=3,page+": "+pre.length);   /* testo, titoli e corsivo dei titoli della Home (LCP) */
+    assert.ok(pre.length<=3,page+": "+pre.length);
     for(const f of pre)assert.ok(fs.existsSync(path.join(__dirname,"..",f)),f);
   }
 });
