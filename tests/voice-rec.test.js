@@ -4,7 +4,6 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {createRecPlayer,fmtTime} from "../js/voice-rec.js";
 import {buildTrack} from "../js/voice.js";
-import {buildList} from "../js/offline.js";
 import {item} from "../tools/audio-rec/items.mjs";
 
 /* <audio> finto: tempo che avanza a comando, eventi come nel browser */
@@ -95,15 +94,6 @@ test("audio registrato coerente con i testi attuali", async ()=>{
 test("interruzioni: pausa non chiesta (chiamata, altra app) distinta dalla pausa dell'utente", ()=>{
   const {p}=mk();p.play();p.audio.pause();assert.equal(p.state().status,"interrupted");
   p.play();p.pause();assert.equal(p.state().status,"paused");
-});
-test("Scarica viaggio: audio registrato solo per le tappe del viaggio e nella lingua scelta", ()=>{
-  const man={core:[],audio:[],photos:{},tiles:{},rec:{it:{colosseo:[["./audio/it/colosseo-quick.11111111.mp3",100]],pantheon:[["./audio/it/pantheon-quick.22222222.mp3",50]]},en:{colosseo:[["./audio/en/colosseo-quick.33333333.mp3",90]]}}};
-  const stops=[{id:"colosseo"},{id:"trevi"},{id:"colosseo"}];
-  const it=buildList(man,stops,{},{langs:["it"]}).trip.filter(x=>x.kind==="rec");
-  assert.deepEqual(it.map(x=>x.url),["./audio/it/colosseo-quick.11111111.mp3"]);
-  const en=buildList(man,stops,{},{langs:["en"]}).trip.filter(x=>x.kind==="rec");
-  assert.deepEqual(en.map(x=>x.url),["./audio/en/colosseo-quick.33333333.mp3"]);
-  assert.equal(buildList({...man,rec:undefined},stops,{}).trip.length,0);
 });
 test("nessun audio registrato tra i file salvati all'avvio", ()=>{
   const sw=fs.readFileSync("sw.js","utf8");

@@ -13,7 +13,6 @@ import {t,getLang,placeText,areaText,addTexts} from "./i18n.js";
 import {IT as TXT_IT,EN as TXT_EN} from "./i18n/voice.js";
 import {supported,createPlayer,buildTrack,voicesFor,loadVoices,estimateMin,RATES,chapterOf,words} from "./voice.js";
 import {createRecPlayer,mediaSession,fmtTime} from "./voice-rec.js";
-import {state as dlState,download as dlAudio,markSingles,isSingle,prune,AUDIO_CACHE} from "./audio-dl.js";
 addTexts(TXT_IT,TXT_EN);
 
 const PREF_KEY="vivi-roma:ascolto:v1";
@@ -36,46 +35,23 @@ async function loadTimes(r,track){
   return j&&Array.isArray(j.t)&&j.t.length===track.flat.length?j.t:null;
 }
 export const RATES_REC=[0.75,1,1.25,1.5,1.75,2];
-/* ---------- Audioguida offline: tutti i file registrati di un luogo in una lingua ---------- */
-const recFiles=(id,l)=>Object.values((REC&&REC.p[id]&&REC.p[id][l])||{}).flatMap(r=>[{url:"./"+r.f,bytes:r.b},{url:"./"+r.f.replace(/\.mp3$/,".json"),bytes:r.jb}]);
-let dl=null;            /* download in corso: {key,pct,ctrl} */
-const offInfo={};       /* luogo|lingua → "all" | "partial" | "none" */
-async function refreshOff(id,l){
-  const f=recFiles(id,l);if(!f.length||typeof caches==="undefined")return null;
-  const st=await dlState(f);offInfo[id+"|"+l]={st:st.state,bytes:st.bytes,miss:st.bytesMissing};return offInfo[id+"|"+l];
+/* Audio registrato non raggiungibile (senza rete e non in cache, o file mancante): si usa la voce del dispositivo
+   dove c'è, e il lettore mostra un avviso con «Riprova». Nessun download da fare: l'audio arriva con il play. */
+function recNote(){
+  const {el}=C;if(!cur||!cur.rec||!cur.recFail)return null;
+  const off=navigator.onLine===false;
+  return el("div",{class:"vp-note",role:"status"},
+    el("span",{class:"vp-note-t",text:t(off?"voice.recOffline":"voice.recUnavailable")}),
+    el("button",{type:"button",class:"vp-note-b",onclick:retryRec},t("voice.recRetry")));
 }
-async function getOffline(){
+async function retryRec(){
   if(!cur||!cur.rec)return;
-  const key=cur.id+"|"+cur.lang,files=recFiles(cur.id,cur.lang),ctrl=new AbortController();
-  dl={key,pct:0,ctrl};render();
-  markSingles([cur.id],cur.lang,true);
-  const r=await dlAudio(files,{signal:ctrl.signal,onProgress:p=>{if(dl&&dl.key===key){dl.pct=p.bytesTotal?Math.round(p.bytesDone/p.bytesTotal*100):100;paintOff();}}});
-  dl=null;
-  const [id,l]=key.split("|");await refreshOff(id,l);
-  C.toast(r.ok?t("voice.offDone"):r.error?t("off.err."+r.error):t("off.dayFail"));
-  render();
+  const me=cur;timesCache.delete(me.rec.f.replace(/\.mp3$/,".json"));me.recT=null;
+  me.recT=await loadTimes(me.rec,me.track);if(cur!==me)return;
+  if(!me.recT){C.toast(t(navigator.onLine===false?"voice.recOffline":"voice.recUnavailable"));render();return;}
+  me.recFail=false;recFailed=false;
+  loadEngine(rec,{idx:player?player.state().idx:null});render();
 }
-async function delOffline(){
-  if(!cur)return;
-  markSingles([cur.id],cur.lang,false);
-  try{const man=await fetch("./offline.json").then(r=>r.json());const {audioKeep}=await import("./offline.js");await prune(man,audioKeep());}catch(e){}
-  await refreshOff(cur.id,cur.lang);C.toast(t("off.audioDeleted"));render();
-}
-function offRow(){
-  const {el}=C;if(!cur||!cur.rec||typeof caches==="undefined")return null;
-  const key=cur.id+"|"+cur.lang,o=offInfo[key];
-  if(dl&&dl.key===key)return el("div",{class:"vp-off is-busy"},
-    el("span",{class:"vp-off-t",role:"status",text:t("voice.offProg",{pct:dl.pct})}),
-    el("span",{class:"vp-off-bar","aria-hidden":"true",style:"--p:"+dl.pct+"%"}),
-    el("button",{type:"button",class:"vp-off-b",onclick:()=>dl.ctrl.abort()},t("off.cancel")));
-  if(!o)return null;
-  if(o.st==="all")return el("div",{class:"vp-off is-ok"},el("span",{class:"vp-off-t"},ic("check"),t("voice.offReady",{mb:mbTxt(o.bytes)})),
-    isSingle(cur.id,cur.lang)?el("button",{type:"button",class:"vp-off-b",onclick:delOffline},t("off.dayDelete")):null);
-  return el("div",{class:"vp-off"},el("span",{class:"vp-off-t",text:t("voice.offHint")}),
-    el("button",{type:"button",class:"vp-off-b is-get",onclick:getOffline,disabled:!!dl},ic("dl"),t(o.st==="partial"?"voice.offResume":"voice.offGet",{mb:mbTxt(o.st==="partial"?o.miss:o.bytes)})));
-}
-function paintOff(){const r=ui&&!ui.hidden&&ui.querySelector(".vp-off");const n=offRow();if(r&&n)r.replaceWith(n);}
-const mbTxt=b=>{const v=Math.max(0.1,b/1048576);return v.toLocaleString(getLang()==="en"?"en-GB":"it-IT",{maximumFractionDigits:1})+" MB";};
 const ratesNow=()=>isRec()?RATES_REC:RATES;
 const nearest=(list,r)=>list.reduce((a,b)=>Math.abs(b-r)<Math.abs(a-r)?b:a,list[1]);
 const isRec=()=>!!(player&&player===rec);
@@ -126,12 +102,11 @@ export async function open(id,mode="full",{autostart=false}={}){
     const track=buildTrack(chapters);
     cur={id,mode,lang:l,track,G,rec:recFor(id,l,mode),recT:null};
     const me=cur;
-    if(cur.rec)refreshOff(id,l).then(()=>{if(cur===me)render();});
     if(cur.rec&&rec&&engineFor(l)==="rec"){
       showPlayer();
       me.recT=await loadTimes(me.rec,track);
       if(cur!==me)return;
-      if(!me.recT&&tts)C.toast(t("voice.recFallback"));
+      if(!me.recT)me.recFail=true;
     }
     loadEngine(cur.recT&&rec&&engineFor(l)==="rec"?rec:tts);
     if(tts&&!(allVoices&&allVoices.length)){voicesLoading=true;showPlayer();}  /* il lettore compare subito, le voci arrivano dopo */
@@ -157,7 +132,7 @@ function loadEngine(eng,{idx=null}={}){
 }
 async function switchEngine(toRec,{play=false}={}){
   const idx=player?player.state().idx:0;
-  if(toRec&&!cur.recT){const me=cur;me.recT=await loadTimes(me.rec,me.track);if(cur!==me)return;if(!me.recT){C.toast(t("voice.recFallbackNone"));render();return;}}
+  if(toRec&&!cur.recT){const me=cur;me.recT=await loadTimes(me.rec,me.track);if(cur!==me)return;if(!me.recT){me.recFail=true;C.toast(t(navigator.onLine===false?"voice.recOffline":"voice.recUnavailable"));render();return;}}
   const p0=prefs();p0.engine=p0.engine||{};p0.engine[cur.lang]=toRec?"rec":"tts";savePrefs(p0);
   loadEngine(toRec?rec:tts,{idx});
   if(play)startIfAllowed();else render();
@@ -222,8 +197,8 @@ function syncWake(playing){
 }
 function onState(s){
   if(!cur)return;
-  /* audio registrato non raggiungibile (senza rete e non scaricato): si passa alla voce del dispositivo */
-  if(isRec()&&s.status==="error:net"&&!recFailed){recFailed=true;
+  /* audio registrato non raggiungibile (senza rete e non in cache, o file mancante): si passa alla voce del dispositivo */
+  if(isRec()&&s.status==="error:net"&&!recFailed){recFailed=true;cur.recFail=true;
     const offline=navigator.onLine===false;
     if(tts&&voicesFor(allVoices||[],cur.lang).some(v=>v.local||!offline)){C.toast(t("voice.recFallback"));
       const i=s.idx;loadEngine(tts,{idx:i});render();return;}
@@ -319,7 +294,7 @@ function renderPlayer(){
           el("p",{class:"vp-sub",text:minTxt(est)+(tr.chapters.length>1?" · "+t("voice.chapters",{n:tr.chapters.length}):"")})),
         el("div",{class:"vp-modes",role:"radiogroup","aria-label":t("voice.modesAria")},MODES.filter(has).map(k=>el("button",{type:"button",role:"radio","aria-checked":String(k===cur.mode),class:"vp-mode",onclick:()=>{if(k!==cur.mode){savePos();open(cur.id,k);}}},
           el("span",{text:modeLabel(k)}),recMin(cur.id,cur.lang,k)!=null?el("small",{text:minTxt(recMin(cur.id,cur.lang,k))}):m&&m[k]!=null?el("small",{text:minTxt(m[k])}):null))),
-        offRow(),
+        recNote(),
         el("div",{class:"vp-progress"},
           el("div",{class:"vp-segs"},segs),
           R?el("div",{class:"vp-time"},
@@ -414,12 +389,10 @@ export async function openLibrary(){
       photo(p,160,"vlib-ph"),
       el("span",{class:"vlib-t"},el("strong",{lang:"it",text:p.name}),el("span",{text:areaText(p.area)}),
         mm?el("small",{text:t("voice.libDur",{q:minTxt(recMin(p.id,l,"quick")??mm.quick),f:minTxt(recMin(p.id,l,"full")??mm.full)})}):null,
-        REC&&REC.p[p.id]&&REC.p[p.id][l]?el("small",{class:"vlib-rec"+((offInfo[p.id+"|"+l]||{}).st==="all"?" is-off":""),"data-off":p.id,text:t("voice.recBadge")+((offInfo[p.id+"|"+l]||{}).st==="all"?" · "+t("voice.offBadge"):"")}):null),
+        REC&&REC.p[p.id]&&REC.p[p.id][l]?el("small",{class:"vlib-rec",text:t("voice.recBadge")}):null),
       ic("play")));}));};
   const input=el("input",{type:"search",class:"ed-search",placeholder:t("voice.libSearch"),"aria-label":t("voice.libSearch"),oninput:e=>fill(e.target.value)});
   fill("");
-  /* audioguide disponibili offline in questa lingua: etichetta «Offline» */
-  if(typeof caches!=="undefined")for(const p of all)refreshOff(p.id,l).then(o=>{if(o&&o.st==="all"){const b=lib.querySelector('[data-off="'+p.id+'"]');if(b){b.classList.add("is-off");b.textContent=t("voice.recBadge")+" · "+t("voice.offBadge");}}});
   put(lib,
     el("div",{class:"ed-head"},el("div",null,el("h3",{id:"vlibT",text:t("voice.libTitle")}),el("p",{class:"ed-sub",text:t("voice.libSub",{n:all.length})})),
       el("button",{type:"button",class:"ed-close","aria-label":t("voice.close"),onclick:()=>lib.close()},"×")),
@@ -434,4 +407,12 @@ export function onLang(){
   clearSession();
   cur=null;open(id,mode,{autostart:false}).then(()=>{if(ui&&!was)minimize();});
 }
+/* scelta della voce dalle Impostazioni: se la guida aperta è in quella lingua, si cambia subito (senza avviare) */
+if(typeof window!=="undefined")window.addEventListener("vivi:voice-pref",e=>{
+  const d=e.detail||{};if(!cur||!C||cur.lang!==d.lang)return;
+  const toRec=d.engine!=="tts";if(toRec===isRec())return;
+  if(toRec&&!cur.rec)return;
+  if(!toRec&&!tts)return;
+  switchEngine(toRec);
+});
 export const _test={get cur(){return cur;},get player(){return player;}};

@@ -96,11 +96,7 @@ export function offlineManifest(d,core){
   for(const f of fs.readdirSync(path.join(ROOT,"img/places")).sort()){const m=f.match(/^(.*)-(\d+)\.webp$/);if(!m)continue;(photos[m[1]]||(photos[m[1]]={}))[m[2]]=size("img/places/"+f);}
   const tiles={};const tdir=path.join(ROOT,"tiles");
   if(fs.existsSync(tdir))for(const z of fs.readdirSync(tdir).filter(x=>/^\d+$/.test(x)))for(const x of fs.readdirSync(path.join(tdir,z)))for(const y of fs.readdirSync(path.join(tdir,z,x)))tiles[z+"/"+x+"/"+y.replace(/\.mvt\.gz$/,"")]=size(path.join("tiles",z,x,y));
-  /* audio registrato (pilota): audio/<lingua>/<luogo>-<modalità>.<hash>.mp3 */
-  const rec={};const adir=path.join(ROOT,"audio");
-  if(fs.existsSync(adir))for(const l of fs.readdirSync(adir).filter(x=>/^(it|en)$/.test(x)))for(const f of fs.readdirSync(path.join(adir,l)).sort()){
-    const m=f.match(/^([a-z0-9]+)-(quick|full|cur)\.[0-9a-f]{8}\.(mp3|json)$/);if(m)((rec[l]||(rec[l]={}))[m[1]]||(rec[l][m[1]]=[])).push(["./audio/"+l+"/"+f,size("audio/"+l+"/"+f)]);}
-  return {core:core.map(u=>[u,size((u.replace(/^\.\//,"").replace(/\?.*$/,""))||"index.html")]),audio,photos,tiles,rec};
+  return {core:core.map(u=>[u,size((u.replace(/^\.\//,"").replace(/\?.*$/,""))||"index.html")]),audio,photos,tiles};
 }
 if(process.argv[1]&&process.argv[1].endsWith("stamp.mjs")){
   const d=stampData();

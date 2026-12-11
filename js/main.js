@@ -2334,8 +2334,34 @@ function offlineInfo(){
   if(!("serviceWorker" in navigator)||!("caches" in window))return "none";
   return offlineState&&offlineState.shell?"ready":"pending";
 }
+/* Voce delle audioguide: per ogni lingua, la voce registrata (Sara in italiano, Emma in inglese; predefinita) o la
+   voce del dispositivo, solo se il browser ne ha una per quella lingua. Stessa preferenza del lettore (vivi-roma:ascolto:v1),
+   salvata subito sul dispositivo. */
+const LISTEN_KEY="vivi-roma:ascolto:v1",REC_VOICES={it:"Sara",en:"Emma"};
+function listenPrefs(){try{return JSON.parse(localStorage.getItem(LISTEN_KEY)||"null")||{};}catch(e){return {};}}
+function deviceVoiceFor(lang){
+  try{return "speechSynthesis" in window&&speechSynthesis.getVoices().some(v=>(v.lang||"").toLowerCase().replace("_","-").startsWith(lang));}catch(e){return false;}
+}
+function syncVoiceSettings(){
+  const p=listenPrefs(),eng=p.engine||{};
+  for(const sel of document.querySelectorAll(".set-voice select")){
+    const lang=sel.dataset.vlang,dev=deviceVoiceFor(lang),val=eng[lang]==="tts"&&dev?"tts":"rec";
+    const opts=[["rec",t("settings.voiceRec",{name:REC_VOICES[lang]})]].concat(dev?[["tts",t("settings.voiceDevice")]]:[]);
+    sel.replaceChildren(...opts.map(([v,txt])=>{const o=document.createElement("option");o.value=v;o.textContent=txt;o.selected=v===val;return o;}));
+    sel.disabled=opts.length<2;
+  }
+}
+function setVoicePref(lang,val){
+  const p=listenPrefs();p.engine=p.engine||{};p.engine[lang]=val;
+  try{localStorage.setItem(LISTEN_KEY,JSON.stringify(p));}catch(e){}
+  const s=$("#setVoiceSaved");if(s)s.textContent=t("settings.voiceSaved");
+  window.dispatchEvent(new CustomEvent("vivi:voice-pref",{detail:{lang,engine:val}}));
+}
+document.querySelectorAll(".set-voice select").forEach(sel=>sel.addEventListener("change",()=>setVoicePref(sel.dataset.vlang,sel.value)));
+try{if("speechSynthesis" in window&&speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",()=>syncVoiceSettings());}catch(e){}
 function syncSettings(){
   const l=getLang();
+  syncVoiceSettings();
   $("#setLangIt").setAttribute("aria-pressed",String(l==="it"));
   $("#setLangEn").setAttribute("aria-pressed",String(l==="en"));
   const nl=$("#navLang");if(nl)nl.value=l;

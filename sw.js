@@ -16,14 +16,13 @@
    precedente dell'involucro, così una pagina rimasta aperta trova ancora i moduli che sta usando. Le copie dei viaggi
    scaricati (cache vivi-roma-offline-*) non vengono mai cancellate dal service worker. */
 /* precache:start */
-const VERSION="f3d9140f812c";
+const VERSION="bd425325b3c2";
 const TILES_VERSION="2026-11-19-dd5a2f8a";
 const PRECACHE=["./",
  "./crediti.html",
  "./manifest.webmanifest",
  "./icon.svg",
- "./css/style.css?v=c62a67244e",
- "./js/audio-dl.js?v=66a74f5683",
+ "./css/style.css?v=77d467ae56",
  "./js/contact.js?v=c592acc8b5",
  "./js/data/audio-meta.js?v=6bd82c2bdd",
  "./js/data/photos.js?v=42bfb2f6cc",
@@ -35,24 +34,24 @@ const PRECACHE=["./",
  "./js/editor.js?v=b8391a3280",
  "./js/i18n.js?v=fb411fb8df",
  "./js/i18n/companion.js?v=d7d782f7a0",
- "./js/i18n/en.js?v=bc38051ca2",
- "./js/i18n/it.js?v=744c102977",
- "./js/i18n/voice.js?v=de40ea6c95",
+ "./js/i18n/en.js?v=1d979f4e62",
+ "./js/i18n/it.js?v=adb299f823",
+ "./js/i18n/voice.js?v=4ce966d06a",
  "./js/live-ui.js?v=e950d7d602",
  "./js/live.js?v=674d7fb3b3",
- "./js/main.js?v=241168e4ba",
+ "./js/main.js?v=032bc168ec",
  "./js/map-style.js?v=bf3dc62ad2",
  "./js/metrics-config.js?v=53ebc59861",
  "./js/metrics-schema.js?v=d4d92e7968",
  "./js/metrics.js?v=261ed07f76",
- "./js/offline-ui.js?v=fe16971448",
- "./js/offline.js?v=bd868aef3c",
+ "./js/offline-ui.js?v=75a5e08710",
+ "./js/offline.js?v=6f2eaa0452",
  "./js/planner.js?v=6a1e73a8a9",
  "./js/pwa.js?v=8fac90f78a",
  "./js/quiz-data.js?v=10e65f2bb2",
  "./js/trips.js?v=65493d660d",
  "./js/voice-rec.js?v=ea8b1a0d1b",
- "./js/voice-ui.js?v=3b468185e2",
+ "./js/voice-ui.js?v=1177c3a351",
  "./js/voice.js?v=39693d3f55",
  "./fonts/dm-sans-latin-wght-normal.woff2",
  "./fonts/playfair-display-latin-wght-italic.woff2",
@@ -197,8 +196,9 @@ self.addEventListener("message",event=>{
    usano per l'audio e non riproducono un file servito per intero, e Cloudflare Pages risponde 200 anche a una richiesta
    parziale. Online l'audio arriva in streaming: ogni richiesta parziale riceve i byte appena arrivano dalla rete
    (un solo download per file, anche se il browser chiede molti pezzi); spostarsi più avanti aspetta solo quei byte.
-   Il file ascoltato resta in una piccola cache (ultimi AUDIO_MAX file). */
-const AUDIO="vivi-roma-audio-v1",AUDIO_MAX=6;
+   Il file ascoltato resta nella cache automatica (ultimi AUDIO_MAX file, circa 20–30 MB), con i suoi tempi delle frasi:
+   un'audioguida già ascoltata riparte subito e funziona anche senza connessione. Nessun download manuale. */
+const AUDIO="vivi-roma-audio-v1",AUDIO_MAX=20,TIMES="vivi-roma-audio-t-v1",TIMES_MAX=120;
 const loaders=new Map();
 function wake(L){const w=L.waiters;L.waiters=[];w.forEach(f=>f());}
 function loader(url){
@@ -254,7 +254,13 @@ async function media(request){
     if(!r||r.start>=size||r.start>r.end)return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+size}});
     return new Response(buf.slice(r.start,r.end+1),{status:206,statusText:"Partial Content",headers:headers206(hit.headers.get("Content-Type")||"audio/mpeg",r.start,r.end,size)});
   }
-  if(!/\.mp3$/.test(new URL(url).pathname))return fetch(request);
+  if(!/\.mp3$/.test(new URL(url).pathname)){
+    /* tempi delle frasi (pochi byte): rete, poi copia in cache per l'ascolto senza connessione */
+    const res=await fetch(request);
+    if(res.ok&&/\.json$/.test(new URL(url).pathname)){const c=await caches.open(TIMES);await c.put(url,res.clone());
+      const keys=await c.keys();for(const k of keys.slice(0,Math.max(0,keys.length-TIMES_MAX)))await c.delete(k);}
+    return res;
+  }
   const L=loader(url);await L.ready;
   if(!L.size){await new Promise(res=>{const chk=()=>{if(L.done||L.err)res();else L.waiters.push(chk);};chk();});if(L.err)throw L.err;}
   const size=L.size;

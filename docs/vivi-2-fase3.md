@@ -103,3 +103,14 @@ della guida al servizio vocale del suo produttore. Nessun tracciamento nuovo.
 - Offline: scelta A–D in «Scarica viaggio» con il peso di ogni opzione, audioguide per giornata, singola audioguida dal
   lettore, eliminazione delle sole audioguide, controllo di integrità, cache unica condivisa.
 - Service worker: streaming dell'audio con risposte 206 alle richieste parziali, anche se Cloudflare Pages risponde 200.
+
+## Esperienza d'ascolto senza download (11 dicembre 2026)
+
+- Tolti dall'interfaccia: scelta A–D in «Scarica viaggio», audioguide per giornata, «Scarica» nel lettore, etichetta
+  «offline» nella raccolta, messaggi che invitavano a scaricare. Rimosso `js/audio-dl.js`; i file e l'elenco dei download
+  precedenti vengono cancellati alla prima apertura del pannello offline.
+- Impostazioni → «Voce delle audioguide»: per l'italiano Sara (registrata, predefinita) o voce del dispositivo; per
+  l'inglese Emma o voce del dispositivo. La voce del dispositivo compare solo se il browser ne ha una per quella lingua.
+  Stessa preferenza del lettore (`vivi-roma:ascolto:v1`).
+- Cache automatica: ultime 20 audioguide ascoltate (MP3) e 120 file di tempi. Senza rete e senza copia: avviso, «Riprova»,
+  voce del dispositivo e trascrizione.

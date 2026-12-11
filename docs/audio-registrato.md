@@ -56,6 +56,8 @@ ogni frase plausibile (una frase troncata o ripetuta dalla sintesi ha una durata
 - Il service worker serve l'audio in streaming e risponde alle richieste parziali (Range) con 206, anche se
   Cloudflare Pages risponde 200; tiene gli ultimi 6 file ascoltati. Senza service worker il lettore usa una copia
   locale del file (blob) quando il server non permette la ricerca.
-- Offline: «Scarica viaggio» con scelta A–D (senza audioguide, italiano, inglese, entrambe), audioguide per giornata,
-  singola audioguida dal lettore. Un'unica cache (`vivi-roma-offline-audio-v1`); ogni file è controllato (peso e
-  formato) e si cancella quando nessun viaggio o download lo usa più.
+- Nessun download manuale: l'utente sceglie la voce in Impostazioni → «Voce delle audioguide» (voce registrata,
+  predefinita, o voce del dispositivo, per ciascuna lingua) e preme play. Le ultime 20 audioguide ascoltate e i loro tempi
+  restano nella cache automatica del service worker e funzionano anche senza connessione. Senza rete e senza copia in
+  cache il lettore lo dice, offre «Riprova» e intanto usa la voce del dispositivo e la trascrizione.
+- «Scarica viaggio per l'uso offline» non include l'audio registrato (foto, mappa e testi sì).

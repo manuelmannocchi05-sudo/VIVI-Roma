@@ -7,8 +7,11 @@
    «Disponibile offline» compare solo dopo aver controllato, file per file, che tutto sia davvero in cache;
    il controllo si ripete a ogni apertura del viaggio (il sistema può liberare spazio, un aggiornamento cambia i file). */
 
-import {AUDIO_CACHE,fetchChecked,prune as pruneAudio,filesFor,singles} from "./audio-dl.js";
 export const APP_CACHE="vivi-roma-offline-app";
+/* Le audioguide registrate non si scaricano più a mano (arrivano con il play): via i file e l'elenco delle versioni
+   precedenti che lo permettevano. */
+try{localStorage.removeItem("vivi-roma:audio-dl:v1");}catch(e){}
+try{if(typeof caches!=="undefined")caches.delete("vivi-roma-offline-audio-v1");}catch(e){}
 export const TRIP_PREFIX="vivi-roma-offline-trip-";
 export const STORE_KEY="vivi-roma:offline:v1";
 const TILE_PAD=0.015;            /* margine intorno alle tappe, in gradi (~1,2 km): copre la vista della mappa su un telefono */
@@ -34,8 +37,7 @@ export function photoWidth(avail,screenW=390,dpr=2){
 }
 
 /* Elenco dei file per un viaggio. stops: [{id,lat,lng}], photos: PHOTOS (base dei file per luogo) */
-/* langs: lingue delle audioguide registrate da scaricare con il viaggio ([] = viaggio senza audioguide) */
-export function buildList(man,stops,photos,{screenW=390,dpr=2,langs=[]}={}){
+export function buildList(man,stops,photos,{screenW=390,dpr=2}={}){
   const app=[],trip=[],skipped=[];
   for(const [u,b] of man.core)app.push({url:u,bytes:b,kind:"core"});
   for(const [u,b] of man.audio)app.push({url:u,bytes:b,kind:"audio"});
@@ -48,13 +50,12 @@ export function buildList(man,stops,photos,{screenW=390,dpr=2,langs=[]}={}){
     const w=photoWidth(Object.keys(sizes),screenW,dpr);const url="./img/places/"+base+"-"+w+".webp";
     if(!seen.has(url)){seen.add(url);trip.push({url,bytes:sizes[w],kind:"photo"});}
   }
-  for(const f of filesFor(man,[...new Set(stops.map(s=>s.id))],langs))trip.push(f);
   const pts=stops.filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lng));
   if(pts.length){
     const bbox=[Math.min(...pts.map(s=>s.lng))-TILE_PAD,Math.min(...pts.map(s=>s.lat))-TILE_PAD,Math.max(...pts.map(s=>s.lng))+TILE_PAD,Math.max(...pts.map(s=>s.lat))+TILE_PAD];
     for(let z=11;z<=15;z++)for(const k of tilesFor(bbox,z))if(man.tiles[k]!==undefined)trip.push({url:"./tiles/"+k+".mvt.gz",bytes:man.tiles[k],kind:"tile"});
   }
-  return {app,trip,skipped,langs};
+  return {app,trip,skipped};
 }
 
 /* Dove deve stare ogni file: l'involucro può essere in qualsiasi cache dell'app (lo gestisce il service worker, che lo
@@ -63,7 +64,6 @@ export function buildList(man,stops,photos,{screenW=390,dpr=2,langs=[]}={}){
 const abs=url=>new URL(url,document.baseURI).href;
 async function present(x,id){
   if(x.kind==="core"&&x.url!=="./offline.json")return !!(await caches.match(abs(x.url)));
-  if(x.kind==="rec"){const r=await caches.match(abs(x.url),{cacheName:AUDIO_CACHE});return !!r&&(!x.bytes||+r.headers.get("X-Vivi-Bytes")===x.bytes);}
   const c=await caches.open(x.kind==="audio"||x.url==="./offline.json"?APP_CACHE:TRIP_PREFIX+id);
   return !!(await c.match(abs(x.url)));
 }
@@ -98,7 +98,7 @@ export async function download(id,list,{onProgress=()=>{},signal}={}){
       if(e.quota&&e.usage!=null&&e.quota-e.usage<bytesTotal*1.2+2e6)return {ok:false,failed:todo,error:"space"};
     }
   }catch(e){}
-  const app=await caches.open(APP_CACHE),trip=await caches.open(TRIP_PREFIX+id),aud=await caches.open(AUDIO_CACHE);
+  const app=await caches.open(APP_CACHE),trip=await caches.open(TRIP_PREFIX+id);
   const appUrls=new Set(list.app.map(x=>x.url));
   const queue=todo.slice();
   onProgress({done,total:todo.length,bytesDone,bytesTotal});
@@ -108,8 +108,6 @@ export async function download(id,list,{onProgress=()=>{},signal}={}){
       const x=queue.shift();let ok=false;
       for(let i=0;i<3&&!ok;i++){
         try{
-          /* audioguide: cache comune, file controllati (peso e formato) */
-          if(x.kind==="rec"){await aud.put(abs(x.url),await fetchChecked(x,signal));ok=true;continue;}
           /* già in un'altra cache dell'app (foto vista, tassello visto): si copia senza riscaricarla */
           const local=x.kind!=="core"||x.url==="./offline.json"?await caches.match(abs(x.url)):null;
           const res=local&&x.url!=="./offline.json"?local:await fetch(x.url,{cache:x.url.includes("?v=")||x.kind!=="core"?"default":"no-cache",signal});
@@ -138,31 +136,17 @@ export async function verify(id,list){
   const miss=await missing(list,id);
   const s=readStore();
   if(!miss.length){
-    const rec=list.trip.filter(x=>x.kind==="rec");
     s[id]={at:s[id]&&s[id].at&&s[id].ok?s[id].at:Date.now(),ok:true,bytes:sum(list.app)+sum(list.trip),tripBytes:sum(list.trip),files:list.app.length+list.trip.length,
-      photos:list.trip.filter(x=>x.kind==="photo").length,tiles:list.trip.filter(x=>x.kind==="tile").length,skipped:list.skipped.length,
-      audio:list.langs||[],audioBytes:sum(rec),audioUrls:rec.map(x=>x.url),audioPlaces:new Set(rec.map(x=>x.id)).size};
+      photos:list.trip.filter(x=>x.kind==="photo").length,tiles:list.trip.filter(x=>x.kind==="tile").length,skipped:list.skipped.length};
   }else if(s[id]){s[id].ok=false;}
   writeStore(s);
   return {ok:!miss.length,missing:miss,bytesMissing:sum(miss)};
 }
-export function markStarted(id,langs){const s=readStore();
-  /* durante il download i file audio già annotati restano protetti; si aggiungono quelli nuovi a fine verifica */
-  s[id]=Object.assign(s[id]||{},{ok:false,started:Date.now(),audioWant:langs||[]});writeStore(s);}
-/* indirizzi audio usati da tutti i viaggi scaricati (anche quelli in corso) */
-export const audioKeep=()=>Object.values(readStore()).flatMap(r=>r.audioUrls||[]);
-/* toglie le sole audioguide da un viaggio scaricato */
-export async function removeAudio(id,man){
-  const s=readStore();if(s[id]){const b=s[id].audioBytes||0;s[id].audio=[];s[id].audioUrls=[];s[id].audioBytes=0;s[id].audioPlaces=0;s[id].bytes=Math.max(0,(s[id].bytes||0)-b);s[id].tripBytes=Math.max(0,(s[id].tripBytes||0)-b);writeStore(s);}
-  if(man)await pruneAudio(man,audioKeep());
-}
+export function markStarted(id){const s=readStore();s[id]=Object.assign(s[id]||{},{ok:false,started:Date.now()});writeStore(s);}
 
 export async function remove(id){
   try{await caches.delete(TRIP_PREFIX+id);}catch(e){}
   const s=readStore();delete s[id];writeStore(s);
-  /* audioguide del viaggio: via quelle che nessun altro viaggio (o download singolo) usa */
-  try{await pruneAudio(await manifest(),audioKeep());}catch(e){}
-  if(!Object.keys(readStore()).length&&!singles().length){try{await caches.delete(AUDIO_CACHE);}catch(e){}}
   if(!Object.keys(s).length){try{await caches.delete(APP_CACHE);}catch(e){}}
 }
 export async function usage(){
