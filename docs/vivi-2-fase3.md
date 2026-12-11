@@ -114,3 +114,13 @@ della guida al servizio vocale del suo produttore. Nessun tracciamento nuovo.
   Stessa preferenza del lettore (`vivi-roma:ascolto:v1`).
 - Cache automatica: ultime 20 audioguide ascoltate (MP3) e 120 file di tempi. Senza rete e senza copia: avviso, «Riprova»,
   voce del dispositivo e trascrizione.
+
+## Verifica finale (11 dicembre 2026)
+
+- Correzione: cambiando voce nel lettore durante l'ascolto dell'audio registrato, la voce del dispositivo continua dalla
+  stessa frase invece di fermarsi.
+- Correzione: i testi delle audioguide e l'elenco dell'audio (`js/data/audio-it.js`, `audio-en.js`, `audio-rec.js`) restano
+  nella cache del service worker dopo la prima apertura (solo l'ultima versione): senza rete, dopo aver chiuso l'app,
+  un'audioguida già ascoltata si apre e suona (prima dipendeva dalla cache HTTP del browser; su WebKit non si apriva).
+- Prove su WebKit 26.6 (motore di Safari, build Linux di Playwright): riproduzione, ricerca, velocità, capitoli, Media
+  Session, service worker con richieste parziali, server senza Range, modalità aereo simulata spegnendo il server.

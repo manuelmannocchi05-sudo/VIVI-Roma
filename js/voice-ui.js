@@ -326,7 +326,8 @@ function renderPlayer(){
             el("select",{onchange:e=>{const val=e.target.value,go=player.state().playing;
                 if(val==="rec"){switchEngine(true,{play:go});return;}
                 const nv=voices.find(x=>x.id===val);const p0=prefs();p0.voice=p0.voice||{};p0.voice[cur.lang]=nv.id;savePrefs(p0);
-                if(isRec()){switchEngine(false);player.setVoice(nv);render();}else{player.setVoice(nv);render();}}},
+                /* dalla voce registrata a una del dispositivo: stessa frase, e se stava suonando continua */
+                if(isRec()){switchEngine(false).then(()=>{if(!isRec()&&player){player.setVoice(nv);if(go)startIfAllowed();}render();});}else{player.setVoice(nv);render();}}},
               cur.rec&&rec?el("option",{value:"rec",selected:R?"":null,text:t("voice.recVoice",{name:(REC.voices[cur.lang]||{}).name||"VIVI"})}):null,
               voices.map(x=>el("option",{value:x.id,selected:!R&&x.id===(v&&v.id)?"":null,text:(cur.rec?t("voice.deviceVoice",{name:x.name}):x.name)+" · "+t(x.local?"voice.local":"voice.online")})))):null,
           !R&&"wakeLock" in navigator?el("label",{class:"vp-awake"},

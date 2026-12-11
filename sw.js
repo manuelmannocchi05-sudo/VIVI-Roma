@@ -16,7 +16,7 @@
    precedente dell'involucro, così una pagina rimasta aperta trova ancora i moduli che sta usando. Le copie dei viaggi
    scaricati (cache vivi-roma-offline-*) non vengono mai cancellate dal service worker. */
 /* precache:start */
-const VERSION="bd425325b3c2";
+const VERSION="425dbfdf3fba";
 const TILES_VERSION="2026-11-19-dd5a2f8a";
 const PRECACHE=["./",
  "./crediti.html",
@@ -39,7 +39,7 @@ const PRECACHE=["./",
  "./js/i18n/voice.js?v=4ce966d06a",
  "./js/live-ui.js?v=e950d7d602",
  "./js/live.js?v=674d7fb3b3",
- "./js/main.js?v=032bc168ec",
+ "./js/main.js?v=de601dac8a",
  "./js/map-style.js?v=bf3dc62ad2",
  "./js/metrics-config.js?v=53ebc59861",
  "./js/metrics-schema.js?v=d4d92e7968",
@@ -51,7 +51,7 @@ const PRECACHE=["./",
  "./js/quiz-data.js?v=10e65f2bb2",
  "./js/trips.js?v=65493d660d",
  "./js/voice-rec.js?v=ea8b1a0d1b",
- "./js/voice-ui.js?v=1177c3a351",
+ "./js/voice-ui.js?v=e968e20e88",
  "./js/voice.js?v=39693d3f55",
  "./fonts/dm-sans-latin-wght-normal.woff2",
  "./fonts/playfair-display-latin-wght-italic.woff2",
@@ -283,7 +283,18 @@ self.addEventListener("fetch",event=>{
   event.respondWith((async()=>{
     const hit=await fromShell(request)||await caches.match(request);
     if(hit)return hit;
-    try{return await fetch(request);}
+    try{const res=await fetch(request);if(VOICE_DATA_RE.test(url.pathname)&&res.ok)keepVoiceData(request.url,res.clone());return res;}
     catch(e){const loose=await caches.match(request,{ignoreSearch:true});if(loose)return loose;throw e;}
   })());
 });
+/* Testi delle audioguide ed elenco dell'audio registrato: non si scaricano all'avvio, ma una volta aperti restano sul
+   dispositivo (solo l'ultima versione di ciascun file), così un'audioguida già ascoltata funziona anche senza rete
+   dopo aver chiuso l'app. */
+const VOICE_DATA="vivi-roma-voice-data-v1",VOICE_DATA_RE=/\/js\/data\/audio-(it|en|rec)\.js$/;
+async function keepVoiceData(href,res){
+  try{
+    const c=await caches.open(VOICE_DATA),path=new URL(href).pathname;
+    for(const k of await c.keys())if(new URL(k.url).pathname===path&&k.url!==href)await c.delete(k);
+    await c.put(href,res);
+  }catch(e){}
+}
