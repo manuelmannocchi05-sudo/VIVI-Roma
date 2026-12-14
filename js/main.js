@@ -503,6 +503,7 @@ function showPlan(plan,{savedId=null,status=null,source="quiz",cur=null,visited=
   /* viaggio salvato: si riprende anche l'avanzamento della visita (tappa corrente e tappe visitate) */
   if(savedId&&!cur){const pr=readProgress(savedId);if(pr){cur=pr.cur;visited=pr.visited;}}
   state.plan=plan;state.active=0;state.savedId=savedId;state.source=source;state.cur=cur;state.visited=visited;state.mapAll=false;
+  TM.all=false;
   closeSheetUI();
   if(["quiz","saved","link"].includes(source))track("result_view",{source,days:plan.days.length,stops:plan.days.reduce((n,d)=>n+d.stops.length,0)});
   renderResults();
@@ -977,6 +978,7 @@ function showDay(i,{scroll}={}){
   });
   syncMapDays();
   updateMap({animate:mapModeOn()&&prev!==i});renderCurBar();renderMapSheet();
+  TM.all=false;drawTripMap();   /* giornata scelta (elenco o mappa del riepilogo): la mappa la segue */
   const tb=$("#tab-"+i);if(tb&&tb.scrollIntoView)tb.scrollIntoView({block:"nearest",inline:"center",behavior:reduceMotion()?"auto":"smooth"});
   /* cambiando giornata più in basso nella pagina, si riparte dall'inizio della giornata */
   if(scroll){const target=$("#day-"+i);if(target&&target.getBoundingClientRect().top<appBarH())scrollToEl(target,"start");}
@@ -1116,27 +1118,31 @@ function storyBlock(p){
   loadStories(getLang()).then(m=>{const st=m&&m.STORIES[p.id];if(st&&st.length&&box.isConnected!==false)box.replaceChildren(...st.map(x=>el("p",{text:x})));});
   return box;
 }
-function sheetContent(di,i){
-  const day=state.plan.days[di],p=day.stops[i],n=i+1,total=day.stops.length,ph=PHOTOS[p.id],gloss=placeGloss(p),why=whyOf(p);
+function sheetContent(di,i){return placeSheet(state.plan.days[di].stops[i],{di,i});}
+/* Scheda di un luogo: tappa di un itinerario (ctx con giornata e posizione) o luogo del catalogo aperto da Esplora
+   (ctx nullo: niente «Visitata», «Sulla mappa», motivi della scelta e frecce tra le tappe). Stesso contenuto. */
+function placeSheet(p,ctx){
+  const di=ctx?ctx.di:-1,i=ctx?ctx.i:-1,day=ctx?state.plan.days[di]:null,n=i+1,total=day?day.stops.length:0,ph=PHOTOS[p.id],gloss=placeGloss(p),why=ctx?whyOf(p):[];
   const main=p.cats.find(c=>CAT_ICON[c])||"star",cat=stopCat(p),site=officialSite(p);
   const photo=el("div",{class:"sh-photo"},el("span",{class:"sh-ph-ico","aria-hidden":"true"},icon(CAT_ICON[main])));
   if(ph){placePhoto(photo,ph,p.name+", Roma",Math.min(window.innerWidth,isDesk()?520:window.innerWidth));photo.append(creditNode(ph,"photo-credit"));}
-  const vis=isVisited(di,i);
+  const vis=ctx?isVisited(di,i):false;
   const hero=el("header",{class:"sh-hero"},photo,
     el("div",{class:"sh-hero-txt"},
-      el("p",{class:"sh-kicker"},el("span",{class:"badge-n","aria-hidden":"true",text:String(n)}),
-        el("span",{text:t("sheet.kicker",{n,total,area:areaText(p.area)})+(state.plan.days.length>1?" · "+t("res.day",{n:di+1}):"")})),
+      ctx?el("p",{class:"sh-kicker"},el("span",{class:"badge-n","aria-hidden":"true",text:String(n)}),
+        el("span",{text:t("sheet.kicker",{n,total,area:areaText(p.area)})+(state.plan.days.length>1?" · "+t("res.day",{n:di+1}):"")})):
+        el("p",{class:"sh-kicker"},el("span",{text:t("ex.sheetKicker",{area:areaText(p.area)})})),
       el("h2",{id:"sheetTitle",lang:"it",tabindex:"-1",text:p.name}),
       gloss?el("p",{class:"gloss",text:gloss}):null,
       el("p",{class:"sh-tags"},
         cat?el("span",{class:"sh-cat"},icon(CAT_ICON[main]),el("span",{text:cat})):null,
         el("span",{class:"sh-vtag",hidden:!vis},icon("check"),el("span",{text:t("visit.done")})))));
   const act=(cls,ic,txt,attrs)=>el(attrs.href?"a":"button",{class:"sh-act "+cls,...(attrs.href?{}:{type:"button"}),...attrs},el("span",{class:"sh-act-i"},icon(ic)),el("span",{class:"sh-act-t",text:txt}));
-  const actions=el("div",{class:"sh-actions"+(site?" has-site":"")},
+  const actions=el("div",{class:"sh-actions"+(site?" has-site":"")+(ctx?"":" is-cat")},
     act("sh-dir","route",t("stop.directions"),{href:dirUrl(p),target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind:"directions",place:p.id}),"aria-label":t("stop.directionsAria",{name:p.name})}),
     act("sh-listen","headphones",t("voice.listen"),{onclick:()=>listen(p.id,"full"),"aria-label":t("voice.listenAria",{name:p.name})}),
-    sheetVisitBtn(di,i),
-    act("sh-onmap","pin",t("sheet.mapShort"),{onclick:()=>showOnMap(di,i),"aria-label":t("stop.onMapAria",{name:p.name})}),
+    ctx?sheetVisitBtn(di,i):null,
+    ctx?act("sh-onmap","pin",t("sheet.mapShort"),{onclick:()=>showOnMap(di,i),"aria-label":t("stop.onMapAria",{name:p.name})}):null,
     site?act("sh-site","globe",t("sheet.siteShort"),{href:site,target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind:"official",place:p.id}),"aria-label":t("sheet.siteAria",{name:p.name})}):null);
   const sec=(cls,title,...kids)=>el("section",{class:"sh-sec "+cls},title?el("h3",{class:"sh-sub",text:title}):null,...kids);
   const browse=(k,txt,aria)=>el("button",{type:"button",class:"sh-nav-btn","aria-label":aria,disabled:k<0||k>=total,onclick:()=>{openStop(di,k,{replace:true});}},txt);
@@ -1155,7 +1161,7 @@ function sheetContent(di,i){
       (p.chicca||p.consiglio)?el("div",{class:"sh-tips"},
         p.chicca?el("div",{class:"box box-gem sh-tip"},el("span",{class:"tip-i","aria-hidden":"true"},icon("sparkle")),el("b",{text:t("stop.chicca")}),el("p",{text:placeText(p.chicca)})):null,
         p.consiglio?el("div",{class:"box sh-tip"},el("span",{class:"tip-i","aria-hidden":"true"},icon("bulb")),el("b",{text:t("stop.consiglio")}),el("p",{text:placeText(p.consiglio)})):null):null,
-      budgetBox(p),
+      ctx?budgetBox(p):null,
       sec("sh-info",t("sheet.practical"),sheetPractical(p)),
       sec("sh-more",t("sheet.more"),
         el("ul",{class:"links sh-links"},
@@ -1163,10 +1169,10 @@ function sheetContent(di,i){
           p.wiki?el("li",null,el("a",{href:wikiUrl(p),target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind:"wiki",place:p.id}),hreflang:"it"},icon("book"),el("span",{text:t("stop.wiki")}),icon("ext"))):null,
           el("li",null,el("a",{href:osmUrl(p),target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind:"osm",place:p.id})},icon("pin"),el("span",{text:t("stop.osm")}),icon("ext"))))),
       reportLine(p),
-      el("div",{class:"sh-nav"},
+      ctx?el("div",{class:"sh-nav"},
         i>0?browse(i-1,"← "+t("sheet.stopN",{n:i}),t("map.prev")):el("span"),
-        i<total-1?browse(i+1,t("sheet.stopN",{n:i+2})+" →",t("map.next")):el("span"))),
-    sheetNextBtn(di,i)];
+        i<total-1?browse(i+1,t("sheet.stopN",{n:i+2})+" →",t("map.next")):el("span")):null),
+    ctx?sheetNextBtn(di,i):null];
 }
 /* «Tappa successiva» nella scheda: la tappa dopo diventa la tappa corrente (fine giornata: giorno dopo). */
 function sheetNext(){
@@ -1199,17 +1205,35 @@ function openStop(di,i,{replace=false,fromPop=false}={}){
   }
   ($("#sheetTitle")||sh).focus({preventScroll:true});
 }
+/* Scheda di un luogo del catalogo (Esplora): stessa scheda delle tappe, aperta senza itinerario; voce della cronologia. */
+function openPlace(id,{fromPop=false}={}){
+  const p=PLACES.find(x=>x.id===id);if(!p)return;
+  const sh=$("#stopSheet"),body=$("#sheetBody"),wasOpen=!sh.hidden;
+  if(!wasOpen)sheetReturn=document.activeElement;
+  body.replaceChildren(...placeSheet(p,null).filter(Boolean));body.scrollTop=0;
+  if(wasOpen&&!reduceMotion()){body.classList.remove("sh-swap");void body.offsetWidth;body.classList.add("sh-swap");}
+  state.sheet=null;state.place=id;
+  const desk=isDesk();
+  if(!wasOpen){
+    sh.hidden=false;sh.classList.toggle("side",desk);
+    sh.setAttribute("aria-modal",String(!desk));
+    if(!desk){$("#sheetScrim").hidden=false;$("#app").inert=true;document.documentElement.classList.add("sheet-open");}
+    if(!reduceMotion()){sh.classList.remove("sh-in");void sh.offsetWidth;sh.classList.add("sh-in");}
+  }
+  if(!fromPop){const st=histState();pushState(st?st.r:"luoghi",{place:id},wasOpen&&!!(st&&st.place));}
+  ($("#sheetTitle")||sh).focus({preventScroll:true});
+}
 function closeSheetUI(){
   const sh=$("#stopSheet");if(sh.hidden)return;
   sh.hidden=true;sh.style.transform="";$("#sheetScrim").hidden=true;
   $("#app").inert=!$("#crea").hidden;document.documentElement.classList.remove("sheet-open");
-  const sel=state.sheet;state.sheet=null;
+  const sel=state.sheet;state.sheet=null;state.place=null;
   const back=sheetReturn;sheetReturn=null;
   if(back&&document.contains(back)&&back.offsetParent)back.focus({preventScroll:true});
   else if(sel){const c=$("#stop-"+sel[0]+"-"+(sel[1]+1));if(c&&c.offsetParent)c.focus({preventScroll:true});}
 }
 /* chiusura: X, tocco sullo sfondo, gesto verso il basso, Esc o tasto Indietro (la scheda è una voce della cronologia) */
-function closeStop(){const st=histState();if(st&&st.sheet)history.back();else closeSheetUI();}
+function closeStop(){const st=histState();if(st&&(st.sheet||st.place))history.back();else closeSheetUI();}
 function initSheet(){
   const sh=$("#stopSheet");
   $("#sheetClose").addEventListener("click",closeStop);
@@ -1678,7 +1702,182 @@ function mountMap(){
   return loadLeaflet().then(()=>{
     if(!state.plan)return;
     initMap();buildMapLayers();updateMap();
+    mountTripMap();
   });
+}
+/* ---------- Mappa del viaggio nel riepilogo (smartphone e tablet) ----------
+   Prima qui c'era uno schema disegnato (cerchi numerati su fondo chiaro, nessuna cartografia): la mappa vera era solo
+   nella schermata «Mappa». Ora il riepilogo ha una mappa Leaflet vera, con gli stessi tasselli della mappa grande.
+   Causa tipica delle mappe bianche: la mappa creata quando il riquadro è nascosto o ancora senza misure (il riepilogo
+   si prepara prima di essere mostrato). Qui la mappa nasce solo quando il riquadro ha misure reali (ResizeObserver),
+   e a ogni cambio di misura si aggiorna e si inquadra di nuovo: niente tasselli calcolati su un riquadro di 0 px.
+   Su computer la mappa è già nella colonna accanto all'elenco: lì questo riquadro non c'è. */
+const TM={map:null,tiles:null,group:null,ro:null,all:false,size:"",fitted:""};
+function mountTripMap(){
+  const box=$("#tmapCanvas");if(!box||!state.plan||!window.L)return;
+  if(!TM.ro&&"ResizeObserver" in window){
+    TM.ro=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight,k=w+"x"+h;if(!w||!h||k===TM.size)return;TM.size=k;
+      if(!TM.map)createTripMap();else{TM.map.invalidateSize({pan:false});fitTripMap();}});
+    TM.ro.observe(box);
+  }
+  if(!TM.map&&box.clientWidth&&box.clientHeight)createTripMap();
+  else drawTripMap();
+}
+function createTripMap(){
+  const box=$("#tmapCanvas");if(TM.map||!window.L||!state.plan)return;
+  const S=mapStyle,vector=!!(window.protomapsL&&S&&S.canDecompress());
+  const bb=a=>L.latLngBounds([a.south,a.west],[a.north,a.east]);
+  const touch=window.matchMedia("(pointer:coarse)").matches;
+  /* con il dito la pagina continua a scorrere: si tocca una tappa per la scheda o la mappa per aprirla a tutto schermo */
+  TM.map=L.map(box,{zoomControl:false,attributionControl:true,dragging:!touch,touchZoom:false,scrollWheelZoom:false,doubleClickZoom:!touch,boxZoom:false,keyboard:false,tap:false,
+    ...(vector?{minZoom:S.MAP_MIN_ZOOM,maxBounds:bb(S.TILE_AREA_DETAIL),maxBoundsViscosity:1}:{}),
+    zoomAnimation:!reduceMotion(),fadeAnimation:!reduceMotion(),markerZoomAnimation:!reduceMotion()}).setView([41.8986,12.4769],14);
+  TM.map.attributionControl.setPrefix(false);
+  const failed=()=>{const n=$("#tmapNote");$("#tripMap").classList.add("tm-ready");if(!n)return;n.textContent=t(navigator.onLine?"map.notice":"map.offline");n.hidden=false;};
+  TM.tiles=vector
+    ?protomapsL.leafletLayer({url:S.tileSource(S.TILE_URL,{onError:failed}),maxDataZoom:S.TILE_MAX_DATA_ZOOM,minZoom:S.MAP_MIN_ZOOM,maxZoom:19,bounds:bb(S.TILE_AREA_WIDE),
+        updateWhenZooming:false,keepBuffer:1,...S.mapRules(protomapsL),attribution:S.ATTRIBUTION})
+    :L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
+  box.classList.toggle("map-vector",vector);
+  TM.tiles.on("tileload",()=>{$("#tripMap").classList.add("tm-ready");});
+  TM.tiles.on("tileerror",failed);
+  TM.tiles.addTo(TM.map);
+  /* tocco sulla mappa (non su una tappa): la mappa a tutto schermo, con il pannello delle tappe */
+  TM.map.on("click",()=>openMapView());
+  drawTripMap();
+}
+/* tappe della giornata mostrata (o di tutto il viaggio): numeri nell'ordine di visita, linea tratteggiata in linea d'aria */
+function drawTripMap(){
+  if(!TM.map||!state.plan)return;
+  const days=state.plan.days,all=TM.all&&days.length>1;
+  renderTripMapHead();
+  if(TM.group)TM.map.removeLayer(TM.group);
+  const g=L.featureGroup(),pts=[];
+  (all?days.map((d,di)=>[d,di]):[[days[state.active],state.active]]).forEach(([d,di])=>{
+    if(!d)return;
+    const col=all?DAY_COLORS[di%DAY_COLORS.length]:DAY_COLORS[0];
+    if(d.stops.length>1)g.addLayer(L.polyline(d.stops.map(p=>[p.lat,p.lng]),{className:"tm-route",color:col,weight:3.5,opacity:.95,dashArray:"1 9",lineCap:"round",interactive:false}));
+    d.stops.forEach((p,i)=>{
+      const vis=isVisited(di,i),cur=di===state.active&&state.cur&&state.cur[di]===i;
+      const m=L.marker([p.lat,p.lng],{keyboard:false,riseOnHover:true,icon:L.divIcon({className:"tm-mk"+(vis?" is-visited":"")+(cur?" is-current":""),iconSize:[36,36],iconAnchor:[18,18],
+        html:'<span class="tm-n" style="--dc:'+col+'" aria-hidden="true">'+(i+1)+'</span>'})});
+      m.on("add",()=>{const e=m.getElement();if(!e)return;e.setAttribute("role","button");e.tabIndex=0;e.setAttribute("aria-label",t("map.markerAria",{n:i+1,name:p.name})+(all?" · "+t("res.day",{n:di+1}):""));
+        e.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();openStop(di,i);}});});
+      m.on("click",ev=>{L.DomEvent.stopPropagation(ev);openStop(di,i);});
+      g.addLayer(m);pts.push([p.lat,p.lng]);
+    });
+  });
+  TM.group=g.addTo(TM.map);TM.pts=pts;TM.fitted="";
+  fitTripMap();
+}
+function fitTripMap(){
+  if(!TM.map||!TM.pts||!TM.pts.length)return;
+  const box=$("#tmapCanvas");if(!box.clientWidth)return;
+  if(TM.pts.length===1)TM.map.setView(TM.pts[0],16,{animate:false});
+  else TM.map.fitBounds(TM.pts,{padding:[40,40],maxZoom:16,animate:false});
+}
+function renderTripMapHead(){
+  const days=state.plan.days,all=TM.all&&days.length>1,d=days[state.active];
+  const h=$("#tmapTitle");if(h)h.textContent=all?t("map.all"):(days.length>1?t("res.day",{n:state.active+1})+" · ":"")+dayTitle(d);
+  const n=$("#tmapCount");if(n)n.textContent=t("res.stops",{n:all?days.reduce((s,x)=>s+x.stops.length,0):d.stops.length});
+  const box=$("#tmapDays");if(!box)return;
+  box.hidden=days.length<2;if(days.length<2){box.replaceChildren();return;}
+  const b=(k,txt,on,fn,col)=>el("button",{type:"button",class:"tm-day","aria-pressed":String(on),onclick:fn},col?el("i",{class:"md-dot","aria-hidden":"true",style:"--dc:"+col}):null,el("span",{text:txt}));
+  box.replaceChildren(...days.map((x,i)=>b(i,t("res.day",{n:i+1}),!all&&i===state.active,()=>{TM.all=false;if(i!==state.active)showDay(i);else drawTripMap();},DAY_COLORS[i%DAY_COLORS.length])),
+    b("all",t("map.all"),all,()=>{TM.all=true;drawTripMap();}));
+}
+
+/* ==========================================================================
+   ESPLORA: i 77 luoghi del catalogo. Temi con foto, ricerca, filtro «ingresso libero»; ogni luogo apre la sua
+   scheda completa (racconto, informazioni pratiche, audioguida). Solo dati del catalogo, nessun luogo escluso.
+   ========================================================================== */
+const EX_THEMES=[["all","navona","sparkle"],["iconic","trevi","star"],["history","cat-history","column"],["art","cat-art","frame"],
+  ["religious","cat-religious","dome"],["romantic","cat-romantic","heart"],["nature","cat-nature","leaf"],["food","cat-food","utensils"],
+  ["hidden","cat-hidden","compass"],["night","castel","moon"],["family","bioparco","smile"]];
+const ex={q:"",theme:"all",free:false,built:false,lang:""};
+const exLabel=k=>k==="all"?t("ex.all"):k==="iconic"?t("ex.iconic"):k==="family"?t("ex.family"):interestLabel(k);
+const exNorm=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function exList(){
+  const q=exNorm(ex.q).trim();
+  return PLACES.filter(p=>(ex.theme==="all"||p.cats.includes(ex.theme))&&(!ex.free||p.fee==="free")&&
+    (!q||[p.name,p.area,areaText(p.area),stopCat(p)].some(v=>exNorm(v).includes(q))));
+}
+/* ordine: prima i luoghi simbolo, poi alfabetico (la scelta del tema o la ricerca non cambia la regola) */
+const exSort=(a,b)=>(b.cats.includes("iconic")-a.cats.includes("iconic"))||((b.must?1:0)-(a.must?1:0))||a.name.localeCompare(b.name,"it");
+function buildExplore(){
+  const rail=$("#exThemes");if(!rail)return;
+  rail.replaceChildren(...EX_THEMES.map(([k,ph,ic])=>{
+    const n=k==="all"?PLACES.length:PLACES.filter(p=>p.cats.includes(k)).length;
+    const media=el("span",{class:"ext-ph","aria-hidden":"true"});
+    if(PHOTOS[ph])lazyLoad(media,()=>placePhoto(media,PHOTOS[ph],"",300));
+    return el("button",{type:"button",class:"ex-theme","data-theme":k,"aria-pressed":String(ex.theme===k),onclick:()=>setExTheme(k)},
+      media,el("span",{class:"ext-txt"},el("span",{class:"ext-ico","aria-hidden":"true"},icon(ic)),el("strong",{text:exLabel(k)}),el("small",{text:t("ex.count",{n})})));
+  }));
+  ex.built=true;ex.lang=getLang();
+}
+function setExTheme(k){
+  ex.theme=k;
+  $$("#exThemes .ex-theme").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===k)));
+  const b=$('#exThemes [data-theme="'+k+'"]');if(b&&b.scrollIntoView)b.scrollIntoView({block:"nearest",inline:"center",behavior:reduceMotion()?"auto":"smooth"});
+  renderExGrid(true);
+}
+function renderExplore(){
+  if(!$("#exGrid"))return;
+  if(!ex.built||ex.lang!==getLang())buildExplore();
+  renderExGrid(false);
+}
+function exCard(p,k){
+  const ph=PHOTOS[p.id],main=p.cats.find(c=>CAT_ICON[c]&&c!=="iconic")||"star",cat=stopCat(p);
+  const media=el("span",{class:"exc-ph","aria-hidden":"true"},el("span",{class:"exc-ico"},icon(CAT_ICON[main])));
+  const feat=k===0&&!ex.q;
+  if(ph)lazyLoad(media,()=>placePhoto(media,ph,"",feat?900:480));
+  return el("li",{class:"ex-item"+(feat?" ex-feat":""),style:"--i:"+Math.min(k,12)},
+    el("button",{type:"button",class:"ex-card",onclick:()=>openPlace(p.id),"aria-label":t("ex.cardAria",{name:p.name,area:areaText(p.area)})},
+      media,
+      el("span",{class:"exc-body"},
+        cat?el("span",{class:"exc-cat"},el("span",{text:cat})):null,
+        el("strong",{class:"exc-name",lang:"it",text:p.name}),
+        el("span",{class:"exc-meta",text:areaText(p.area)+(p.time?" · "+p.time:"")}),
+        el("span",{class:"exc-tags"},
+          p.fee==="free"?el("span",{class:"exc-tag exc-free"},icon("ticket"),el("span",{text:t("ex.freeTag")})):null,
+          el("span",{class:"exc-tag"},icon("headphones"),el("span",{text:t("ex.audioTag")}))))));
+}
+function renderExGrid(anim){
+  const list=exList().sort(exSort),grid=$("#exGrid");
+  grid.replaceChildren(...list.map(exCard));
+  grid.classList.toggle("ex-anim",!!anim&&!reduceMotion());
+  if(anim&&!reduceMotion()){void grid.offsetWidth;}
+  const filt=ex.theme!=="all"||ex.free||ex.q.trim();
+  $("#exCount").textContent=filt?t("ex.found",{n:list.length,total:PLACES.length}):t("ex.total",{n:PLACES.length});
+  $("#exEmpty").hidden=list.length>0;
+  $("#exReset").hidden=!filt;
+  $("#exFree").setAttribute("aria-pressed",String(ex.free));
+}
+/* Home: foto delle tre esperienze e «Luoghi da scoprire» (classici e angoli nascosti, solo dal catalogo) */
+const HP_IDS=["pantheon","coppede","malta","trastevere","sanclemente","aranci","acquedotti","navona","montemartini","giulia"];
+function buildHomePlaces(){
+  const rail=$("#hpRail");if(!rail)return;
+  rail.replaceChildren(...HP_IDS.map(id=>PLACES.find(p=>p.id===id)).filter(Boolean).map((p,k)=>{
+    const media=el("span",{class:"hpc-ph","aria-hidden":"true"});
+    if(PHOTOS[p.id])afterLoad(()=>lazyLoad(media,()=>placePhoto(media,PHOTOS[p.id],"",k?420:560)));
+    const cat=stopCat(p);
+    return el("li",null,el("button",{type:"button",class:"hp-card",onclick:()=>openPlace(p.id),"aria-label":t("ex.cardAria",{name:p.name,area:areaText(p.area)})},
+      media,el("span",{class:"hpc-txt"},cat?el("small",{text:cat}):null,el("strong",{lang:"it",text:p.name}),el("span",{text:areaText(p.area)}))));
+  }));
+}
+function initHomeXp(){
+  $$(".xp-ph").forEach(n=>{const ph=PHOTOS[n.dataset.ph];if(ph)afterLoad(()=>lazyLoad(n,()=>placePhoto(n,ph,"",Math.min(1100,Math.round((n.getBoundingClientRect().width||600)*1.5)))));});
+  const b=$("#xpSample");if(b)b.addEventListener("click",openSample);
+  buildHomePlaces();
+}
+function initExplore(){
+  const q=$("#exSearch");if(!q)return;
+  let tmr=0;
+  q.addEventListener("input",()=>{clearTimeout(tmr);tmr=setTimeout(()=>{ex.q=q.value;renderExGrid(false);},120);});
+  q.addEventListener("search",()=>{ex.q=q.value;renderExGrid(false);});
+  $("#exFree").addEventListener("click",()=>{ex.free=!ex.free;renderExGrid(true);});
+  const reset=()=>{ex.q="";q.value="";ex.free=false;setExTheme("all");};
+  $("#exReset").addEventListener("click",reset);$("#exEmptyReset").addEventListener("click",reset);
 }
 
 /* ==========================================================================
@@ -1970,6 +2169,9 @@ function applyLang(){
   $$(".cat-card").forEach(card=>{const img=$("img",card);if(img)img.alt=t("cat."+card.dataset.interest+".alt");});
   renderTrips();
   if(state.plan)rerenderResults();
+  else if(state.place){const p=PLACES.find(x=>x.id===state.place);if(p)$("#sheetBody").replaceChildren(...placeSheet(p,null).filter(Boolean));}
+  if(ex.built){ex.built=false;if(screen==="luoghi")renderExplore();}
+  buildHomePlaces();
   if(voiceMod)voiceMod.onLang();
 }
 /* Ridisegna i risultati nella nuova lingua mantenendo giornata attiva, vista della mappa e tappa selezionata. */
@@ -1982,6 +2184,7 @@ function rerenderResults(){
     if(view)state.map.setView(view.c,view.z,{animate:false});
     declutter();
   }
+  drawTripMap();
   $$(".day").forEach((d,k)=>{d.hidden=k!==state.active;});
   $$(".day-tab").forEach((tb,k)=>{const on=k===state.active;tb.setAttribute("aria-selected",String(on));tb.tabIndex=on?0:-1;tb.classList.toggle("active",on);});
   $$("#mapDays .md-btn").forEach((b,k)=>b.setAttribute("aria-pressed",String(k===state.active)));
@@ -1989,6 +2192,7 @@ function rerenderResults(){
   renderCurBar();
   if(sel&&sel[0]===state.active)selectStop(sel[0],sel[1],{from:"lang"});
   if(state.sheet){const [di,i]=state.sheet;$("#sheetBody").replaceChildren(...sheetContent(di,i).filter(Boolean));}
+  if(state.place){const p=PLACES.find(x=>x.id===state.place);if(p)$("#sheetBody").replaceChildren(...placeSheet(p,null).filter(Boolean));}
   syncSaveBtn();setTripStatus(state.status);
   window.scrollTo({top:y,behavior:"instant"});
 }
@@ -2074,8 +2278,8 @@ async function runPhotoAudit(){
    così il tasto Indietro del telefono e del browser torna davvero alla schermata precedente.
    Le domande del quiz sono passi della cronologia: Indietro torna alla domanda precedente.
    ========================================================================== */
-const SCREENS=["scopri","viaggi","mappa","impostazioni","itinerario"];
-const OLD_HASH={home:"scopri",esplora:"scopri",anteprima:"scopri","come-funziona":"scopri",results:"itinerario"};
+const SCREENS=["scopri","luoghi","viaggi","mappa","impostazioni","itinerario"];
+const OLD_HASH={home:"scopri",esplora:"luoghi",anteprima:"scopri","come-funziona":"scopri",results:"itinerario"};
 let screen=null,pendingNav=null;
 const scrollMem={};
 function routeOf(hash){
@@ -2120,6 +2324,7 @@ function render(route,st,{initial=false}={}){
     syncSheet(st);return;
   }
   if(route==="mappa"){openMapRoute(initial,st);return;}
+  if(route==="luoghi"){setMapMode(false);showScreen("luoghi",{focus:!initial&&!(st&&st.place)});renderExplore();syncSheet(st);return;}
   closeSheetUI();setMapMode(false);
   showScreen(route,{focus:!initial});
 }
@@ -2143,7 +2348,7 @@ function showScreen(name,{focus=true,nav=null}={}){
     syncResBar();
     if(state.map)requestAnimationFrame(()=>{state.map.invalidateSize();if(state.mapNeedsFit){state.mapNeedsFit=false;fitDay(false);}else declutter();});
   }
-  if(focus){const h=$("#"+(name==="itinerario"?"resultTitle":name==="scopri"?"main":({viaggi:"tripsTitle",mappa:"mapEmptyTitle",impostazioni:"settingsTitle"})[name]));if(h)h.focus({preventScroll:true});}
+  if(focus){const h=$("#"+(name==="itinerario"?"resultTitle":name==="scopri"?"main":({luoghi:"exTitle",viaggi:"tripsTitle",mappa:"mapEmptyTitle",impostazioni:"settingsTitle"})[name]));if(h)h.focus({preventScroll:true});}
 }
 function openItinerary(){navigate("itinerario");}
 /* «Mappa»: la mappa del viaggio aperto (a schermo intero su smartphone, accanto all'elenco su computer);
@@ -2162,6 +2367,7 @@ function openMapRoute(initial,st){
 /* la scheda segue la cronologia: aperta se la voce la prevede, chiusa altrimenti */
 function syncSheet(st){
   if(st&&Array.isArray(st.sheet))openStop(st.sheet[0],st.sheet[1],{fromPop:true});
+  else if(st&&typeof st.place==="string")openPlace(st.place,{fromPop:true});
   else closeSheetUI();
 }
 const appBarH=()=>{const b=$("#resBar");return b?b.offsetHeight:0;};
@@ -2453,7 +2659,7 @@ function initMenu(){
 /* ---------- Home: barra che diventa piena scorrendo, parallasse della copertina e della fascia finale ---------- */
 function initHomeMotion(){
   const hero=$("#home"),img=$("#heroMedia img"),bar=$(".home-bar"),inner=$(".hero-inner"),band=$(".home-band"),bandImg=$(".hb-photo");
-  $("#heroExplore").addEventListener("click",()=>{const t=$("#esplora");scrollToEl(t,"start");const r=$("#catRail .cat-card");if(r)setTimeout(()=>r.focus({preventScroll:true}),reduceMotion()?0:450);});
+  $("#heroExplore").addEventListener("click",()=>navigate("luoghi"));
   let ticking=false;
   const frame=()=>{
     ticking=false;
@@ -2509,6 +2715,9 @@ function initApp(){
   $("#curMap").addEventListener("click",openMapView);
   $("#resMapBtn").addEventListener("click",openMapView);
   $("#heroMap").addEventListener("click",openMapView);
+  $("#tmapOpen").addEventListener("click",openMapView);
+  initExplore();
+  initHomeXp();
   $("#startTrip").addEventListener("click",startTrip);
   $("#voiceLib").addEventListener("click",()=>{unlockSpeech();loadVoice().then(m=>{if(m)m.openLibrary();else toast(t("voice.loadErrShort"));});});
   /* «Elenco»: dalla mappa all'itinerario (indietro se si è arrivati dall'itinerario; altrimenti nuova voce,

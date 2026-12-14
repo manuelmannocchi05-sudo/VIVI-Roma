@@ -24,27 +24,27 @@ l=l||"it";d.lang=l;if(l!=="it"){d.classList.add("i18n-wait");setTimeout(function
 <!-- Font senza «preload»: al primo accesso su rete lenta i 3 font (112 KB) rubavano banda a CSS e JavaScript
      (app utilizzabile in 2,0 s invece di 2,6 s su 4G lento, 5,4 s invece di 10 s su 3G; misure in docs/prestazioni.md).
      font-display:swap mostra subito il testo; dalle aperture successive i font arrivano dalla cache. -->
-<link rel="stylesheet" href="css/style.css?v=77d467ae56">
+<link rel="stylesheet" href="css/style.css?v=967222caa4">
 <!-- Le immagini sotto la copertina dichiarano «sizes» pari a 2/3 della misura reale: sugli schermi 3× si scarica la versione
      per 2× (differenza invisibile su una foto, un terzo dei dati), come fa photoImg() in main.js. -->
 <!-- copertina su smartphone: richiesta subito dopo il CSS (i browser senza AVIF la ignorano e usano <picture>) -->
 <link rel="preload" as="image" type="image/avif" imagesrcset="img/hero/hero-portrait-720.avif 720w, img/hero/hero-portrait-860.avif 860w" imagesizes="100vw" media="(max-width: 760px)" fetchpriority="high">
 <!-- importmap:start -->
-<script type="importmap">{"imports":{"./js/contact.js":"./js/contact.js?v=c592acc8b5","./js/data/audio-en.js":"./js/data/audio-en.js?v=2718bb7dcf","./js/data/audio-it.js":"./js/data/audio-it.js?v=66ece1cbd0","./js/data/audio-meta.js":"./js/data/audio-meta.js?v=6bd82c2bdd","./js/data/audio-rec.js":"./js/data/audio-rec.js?v=f60defa50a","./js/data/photos.js":"./js/data/photos.js?v=42bfb2f6cc","./js/data/places-en.js":"./js/data/places-en.js?v=a97f135004","./js/data/places.js":"./js/data/places.js?v=b32897a4f0","./js/data/stories-en.js":"./js/data/stories-en.js?v=52f7efd8b4","./js/data/stories-it.js":"./js/data/stories-it.js?v=5e57748de8","./js/edit-ui.js":"./js/edit-ui.js?v=1b15df4f7c","./js/editor.js":"./js/editor.js?v=b8391a3280","./js/i18n.js":"./js/i18n.js?v=fb411fb8df","./js/i18n/companion.js":"./js/i18n/companion.js?v=d7d782f7a0","./js/i18n/en.js":"./js/i18n/en.js?v=1d979f4e62","./js/i18n/it.js":"./js/i18n/it.js?v=adb299f823","./js/i18n/voice.js":"./js/i18n/voice.js?v=4ce966d06a","./js/live-ui.js":"./js/live-ui.js?v=e950d7d602","./js/live.js":"./js/live.js?v=674d7fb3b3","./js/main.js":"./js/main.js?v=de601dac8a","./js/map-style.js":"./js/map-style.js?v=bf3dc62ad2","./js/metrics-config.js":"./js/metrics-config.js?v=53ebc59861","./js/metrics-schema.js":"./js/metrics-schema.js?v=d4d92e7968","./js/metrics.js":"./js/metrics.js?v=261ed07f76","./js/offline-ui.js":"./js/offline-ui.js?v=75a5e08710","./js/offline.js":"./js/offline.js?v=6f2eaa0452","./js/planner.js":"./js/planner.js?v=6a1e73a8a9","./js/pwa.js":"./js/pwa.js?v=8fac90f78a","./js/quiz-data.js":"./js/quiz-data.js?v=10e65f2bb2","./js/trips.js":"./js/trips.js?v=65493d660d","./js/voice-rec.js":"./js/voice-rec.js?v=ea8b1a0d1b","./js/voice-ui.js":"./js/voice-ui.js?v=e968e20e88","./js/voice.js":"./js/voice.js?v=39693d3f55"}}</script>
+<script type="importmap">{"imports":{"./js/contact.js":"./js/contact.js?v=c592acc8b5","./js/data/audio-en.js":"./js/data/audio-en.js?v=2718bb7dcf","./js/data/audio-it.js":"./js/data/audio-it.js?v=66ece1cbd0","./js/data/audio-meta.js":"./js/data/audio-meta.js?v=6bd82c2bdd","./js/data/audio-rec.js":"./js/data/audio-rec.js?v=f60defa50a","./js/data/photos.js":"./js/data/photos.js?v=42bfb2f6cc","./js/data/places-en.js":"./js/data/places-en.js?v=a97f135004","./js/data/places.js":"./js/data/places.js?v=b32897a4f0","./js/data/stories-en.js":"./js/data/stories-en.js?v=52f7efd8b4","./js/data/stories-it.js":"./js/data/stories-it.js?v=5e57748de8","./js/edit-ui.js":"./js/edit-ui.js?v=1b15df4f7c","./js/editor.js":"./js/editor.js?v=b8391a3280","./js/i18n.js":"./js/i18n.js?v=fb411fb8df","./js/i18n/companion.js":"./js/i18n/companion.js?v=d7d782f7a0","./js/i18n/en.js":"./js/i18n/en.js?v=3a8920377e","./js/i18n/it.js":"./js/i18n/it.js?v=3cd16e4fac","./js/i18n/voice.js":"./js/i18n/voice.js?v=4ce966d06a","./js/live-ui.js":"./js/live-ui.js?v=e950d7d602","./js/live.js":"./js/live.js?v=674d7fb3b3","./js/main.js":"./js/main.js?v=c92fbc1026","./js/map-style.js":"./js/map-style.js?v=bf3dc62ad2","./js/metrics-config.js":"./js/metrics-config.js?v=53ebc59861","./js/metrics-schema.js":"./js/metrics-schema.js?v=d4d92e7968","./js/metrics.js":"./js/metrics.js?v=261ed07f76","./js/offline-ui.js":"./js/offline-ui.js?v=75a5e08710","./js/offline.js":"./js/offline.js?v=6f2eaa0452","./js/planner.js":"./js/planner.js?v=6a1e73a8a9","./js/pwa.js":"./js/pwa.js?v=8fac90f78a","./js/quiz-data.js":"./js/quiz-data.js?v=10e65f2bb2","./js/trips.js":"./js/trips.js?v=65493d660d","./js/voice-rec.js":"./js/voice-rec.js?v=ea8b1a0d1b","./js/voice-ui.js":"./js/voice-ui.js?v=e968e20e88","./js/voice.js":"./js/voice.js?v=39693d3f55"}}</script>
 <!-- importmap:end -->
 <!-- modulepreload:start -->
 <link rel="modulepreload" href="./js/data/photos.js?v=42bfb2f6cc">
 <link rel="modulepreload" href="./js/data/places.js?v=b32897a4f0">
 <link rel="modulepreload" href="./js/i18n.js?v=fb411fb8df">
-<link rel="modulepreload" href="./js/i18n/it.js?v=adb299f823">
-<link rel="modulepreload" href="./js/main.js?v=de601dac8a">
+<link rel="modulepreload" href="./js/i18n/it.js?v=3cd16e4fac">
+<link rel="modulepreload" href="./js/main.js?v=c92fbc1026">
 <link rel="modulepreload" href="./js/planner.js?v=6a1e73a8a9">
 <link rel="modulepreload" href="./js/pwa.js?v=8fac90f78a">
 <link rel="modulepreload" href="./js/quiz-data.js?v=10e65f2bb2">
 <link rel="modulepreload" href="./js/trips.js?v=65493d660d">
 <!-- modulepreload:end -->
 <!-- enpreload:start -->
-<script>if(document.documentElement.lang==="en")["./js/i18n/en.js?v=1d979f4e62","./js/data/places-en.js?v=a97f135004"].forEach(function(u){var l=document.createElement("link");l.rel="modulepreload";l.href=u;document.head.appendChild(l);});</script>
+<script>if(document.documentElement.lang==="en")["./js/i18n/en.js?v=3a8920377e","./js/data/places-en.js?v=a97f135004"].forEach(function(u){var l=document.createElement("link");l.rel="modulepreload";l.href=u;document.head.appendChild(l);});</script>
 <!-- enpreload:end -->
 
 </head>
@@ -65,6 +65,7 @@ l=l||"it";d.lang=l;if(l!=="it"){d.classList.add("i18n-wait");setTimeout(function
   </div>
   <span class="an-tag" aria-hidden="true" data-i18n="brand.tag">Itinerari su misura</span>
   <a class="an-item an-home" href="#scopri" data-route="scopri"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span class="an-l" data-i18n="nav.home">Home</span></a>
+<a class="an-item an-explore" href="#luoghi" data-route="luoghi"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span class="an-l" data-i18n="nav.explore">Esplora</span></a>
   <a class="an-create" href="#crea" data-route="crea"><span class="an-plus" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span><span class="an-spark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3c.6 4.6 3.4 7.4 8 8-4.6.6-7.4 3.4-8 8-.6-4.6-3.4-7.4-8-8 4.6-.6 7.4-3.4 8-8z"/></svg></span><span class="an-l"><span class="an-long" data-i18n="nav.create">Crea il tuo viaggio</span><span class="an-short" data-i18n="nav.createShort">Crea</span></span></a>
   <a class="an-item an-trips" href="#viaggi" data-route="viaggi" id="navTrips"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4-6.5 4v-16a1 1 0 0 1 1-1z"/></svg><span class="an-l"><span class="an-long" data-i18n="nav.trips">I miei viaggi</span><span class="an-short" data-i18n="nav.tripsShort">Viaggi</span></span><span class="an-badge" id="navTripsCount" aria-hidden="true" hidden></span><span class="sr-only" id="navTripsSr"></span></a>
   <a class="an-item an-map" href="#mappa" data-route="mappa"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 6.5 6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span class="an-l" data-i18n="nav.map">Mappa</span></a>
@@ -92,13 +93,14 @@ l=l||"it";d.lang=l;if(l!=="it"){d.classList.add("i18n-wait");setTimeout(function
           <button class="ab-btn menu-btn" type="button" data-menu aria-controls="appNav" aria-expanded="false" data-i18n-attr="aria-label:nav.menu" aria-label="Apri il menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         </header>
         <div class="hero-inner">
-          <h1 id="heroTitle"><span class="h1a" data-i18n="hero.h1a">Non visitare Roma.</span> <em class="h1b"><span data-i18n="hero.h1b">Vivila.</span><svg class="swash" viewBox="0 0 240 26" aria-hidden="true" focusable="false"><path pathLength="1" d="M5 19C58 9 150 4 235 12"/></svg></em></h1>
+          <p class="hero-kicker" data-i18n="hero.kicker">Roma · itinerari su misura</p>
+<h1 id="heroTitle"><span class="h1a" data-i18n="hero.h1a">Non visitare Roma.</span> <em class="h1b"><span data-i18n="hero.h1b">Vivila.</span><svg class="swash" viewBox="0 0 240 26" aria-hidden="true" focusable="false"><path pathLength="1" d="M5 19C58 9 150 4 235 12"/></svg></em></h1>
           <p class="hero-lead" data-i18n="hero.lead">Crea il tuo itinerario personalizzato e scopri una Roma autentica, su misura per te.</p>
           <div class="hero-actions">
             <a class="btn btn-hero" href="#crea" data-route="crea"><span class="bh-spark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c.6 4.6 3.4 7.4 8 8-4.6.6-7.4 3.4-8 8-.6-4.6-3.4-7.4-8-8 4.6-.6 7.4-3.4 8-8z"/></svg></span><span data-i18n="hero.cta">Crea il tuo viaggio</span><span class="bh-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
           </div>
           <div class="hero-tiles" role="group" data-i18n-attr="aria-label:home.tiles.aria" aria-label="Accesso rapido">
-            <button class="tile" type="button" id="heroExplore" aria-controls="esplora"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-i18n="home.tile.explore">Esplora i luoghi</span></button>
+            <button class="tile" type="button" id="heroExplore"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-i18n="home.tile.explore">Esplora i luoghi</span></button>
             <a class="tile" href="#viaggi" data-route="viaggi"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4-6.5 4v-16a1 1 0 0 1 1-1z"/></svg><span data-i18n="home.tile.trips">I miei viaggi</span></a>
             <button class="tile" type="button" id="heroSample" data-i18n-attr="aria-label:home.tile.inspireAria" aria-label="Ispirati: apri un itinerario di esempio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c.6 4.6 3.4 7.4 8 8-4.6.6-7.4 3.4-8 8-.6-4.6-3.4-7.4-8-8 4.6-.6 7.4-3.4 8-8z"/></svg><span data-i18n="home.tile.inspire">Ispirati</span></button>
           </div>
@@ -117,7 +119,56 @@ l=l||"it";d.lang=l;if(l!=="it"){d.classList.add("i18n-wait");setTimeout(function
         <span class="resume-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
       </button>
 
-      <section class="home-sec reveal" id="esplora" aria-labelledby="exploreTitle">
+      <!-- tre modi di vivere Roma: VIVI Dynamic, VIVI Live, audioguide -->
+<section class="xp" aria-labelledby="xpTitle">
+<div class="xp-head reveal">
+<p class="eyebrow" data-i18n="xp.eyebrow">L'esperienza VIVI</p>
+<h2 id="xpTitle"><span data-i18n="xp.t1">Non una guida.</span> <em data-i18n="xp.t2">Un modo di vivere Roma.</em></h2>
+</div>
+<div class="xp-list">
+<article class="xp-card xp-dyn reveal">
+<span class="xp-ph" data-ph="trilussa" aria-hidden="true"></span>
+<div class="xp-txt">
+<p class="xp-k"><span class="xp-n">01</span>VIVI Dynamic</p>
+<h3 data-i18n="xp.dyn.t">Un itinerario che si adatta a te</h3>
+<p data-i18n="xp.dyn.p">Sostituisci una tappa, cambia l'ordine, aggiungi una pausa o decidi quanto restare: il viaggio si aggiorna e resta salvato.</p>
+<a class="xp-cta" href="#crea" data-route="crea"><span data-i18n="xp.dyn.cta">Crea il tuo viaggio</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</article>
+<article class="xp-card xp-live reveal">
+<span class="xp-ph" data-ph="monti" aria-hidden="true"></span>
+<div class="xp-txt">
+<p class="xp-k"><span class="xp-n">02</span>VIVI Live</p>
+<h3 data-i18n="xp.live.t">Il compagno di viaggio</h3>
+<p data-i18n="xp.live.p">Mentre visiti ti mostra la tappa in cui sei, la prossima destinazione e quello che hai già visto, con l'audioguida a un tocco.</p>
+<button class="xp-cta" type="button" id="xpSample"><span data-i18n="xp.live.cta">Guarda un viaggio di esempio</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+</article>
+<article class="xp-card xp-voice reveal">
+<span class="xp-ph" data-ph="pantheon" aria-hidden="true"></span>
+<div class="xp-txt">
+<p class="xp-k"><span class="xp-n">03</span><span data-i18n="xp.voice.k">Audioguide</span></p>
+<h3 data-i18n="xp.voice.t">Roma raccontata, in italiano e in inglese</h3>
+<p data-i18n="xp.voice.p">77 audioguide con voce registrata: ascolto rapido, versione completa e curiosità. Premi Play e parte subito.</p>
+<button class="xp-cta" type="button" id="voiceLib"><span data-i18n="xp.voice.cta">Ascolta Roma</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+</article>
+</div>
+</section>
+
+<!-- luoghi da scoprire: anteprima di Esplora -->
+<section class="home-sec hp reveal" aria-labelledby="hpTitle">
+<div class="sec-head">
+<div>
+<h2 id="hpTitle"><span data-i18n="hp.t1">Luoghi da</span> <em data-i18n="hp.t2">scoprire</em></h2>
+<p class="sec-hint" data-i18n="hp.hint">Dai grandi classici agli angoli che pochi conoscono. Tocca un luogo per la sua scheda.</p>
+</div>
+</div>
+<ul class="hp-rail" id="hpRail" data-i18n-attr="aria-label:hp.aria" aria-label="Alcuni luoghi da scoprire"></ul>
+<a class="hp-all" href="#luoghi" data-route="luoghi"><span data-i18n="hp.all">Esplora tutti i 77 luoghi</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</section>
+
+<section class="home-sec reveal" id="esplora" aria-labelledby="exploreTitle">
         <div class="sec-head">
           <div>
             <h2 id="exploreTitle"><span data-i18n="explore.t1">Scegli la tua</span> <em data-i18n="explore.t2">Roma</em></h2>
@@ -138,7 +189,6 @@ l=l||"it";d.lang=l;if(l!=="it"){d.classList.add("i18n-wait");setTimeout(function
           <a class="cat-card reveal" href="#crea" data-interest="romantic" data-photo="cat-romantic" data-label="Roma romantica" data-alt="Ponte Sant'Angelo e San Pietro al tramonto"><span class="cat-name"><span class="cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg></span><strong data-i18n="cat.romantic.label">Roma romantica</strong></span><span class="cat-add" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 6v12M6 12h12"/></svg></span></a>
           <a class="cat-card reveal" href="#crea" data-interest="night" data-photo="castel" data-label="Roma di sera" data-alt="Castel Sant'Angelo illuminato di notte"><span class="cat-name"><span class="cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><strong data-i18n="cat.night.label">Roma di sera</strong></span><span class="cat-add" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 6v12M6 12h12"/></svg></span></a>
         </div>
-        <button class="voice-cta reveal" type="button" id="voiceLib"><span class="vc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/></svg></span><span class="vc-t"><strong data-i18n="voice.libCta">Ascolta Roma</strong><span data-i18n="voice.libCtaSub">77 audioguide narrative, in italiano e in inglese</span></span><span class="vc-go" aria-hidden="true">→</span></button>
       </section>
 
       <div class="home-duo">
@@ -196,7 +246,28 @@ l=l||"it";d.lang=l;if(l!=="it"){d.classList.add("i18n-wait");setTimeout(function
     </div>
   </section>
 
-  <!-- I MIEI VIAGGI -->
+  <!-- ESPLORA: i 77 luoghi del catalogo -->
+<section class="screen explore" id="luoghi" data-screen="luoghi" aria-labelledby="exTitle" hidden>
+<div class="page-bar ex-bar">
+<button class="ab-btn pb-back" type="button" data-back data-i18n-attr="aria-label:app.back" aria-label="Indietro"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+<button class="ab-btn menu-btn" type="button" data-menu aria-controls="appNav" aria-expanded="false" data-i18n-attr="aria-label:nav.menu" aria-label="Apri il menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+<header class="ex-head">
+<p class="eyebrow" data-i18n="ex.eyebrow">Esplora Roma</p>
+<h1 id="exTitle" tabindex="-1"><span data-i18n="ex.t1">Luoghi da</span> <em data-i18n="ex.t2">vivere</em></h1>
+<p class="ex-lead" data-i18n="ex.lead">Monumenti, quartieri, giardini e angoli nascosti: ogni luogo ha la sua scheda e un'audioguida in italiano e in inglese.</p>
+</header>
+<div class="ex-themes" id="exThemes" role="group" data-i18n-attr="aria-label:ex.themesAria" aria-label="Temi"></div>
+<div class="ex-tools">
+<label class="ex-search"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr-only" data-i18n="ex.search">Cerca un luogo o una zona</span><input type="search" id="exSearch" autocomplete="off" enterkeyhint="search" data-i18n-attr="placeholder:ex.search" placeholder="Cerca un luogo o una zona"></label>
+<button class="ex-filter" type="button" id="exFree" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/></svg><span data-i18n="ex.free">Ingresso libero</span></button>
+</div>
+<div class="ex-status"><p class="ex-count" id="exCount" role="status" aria-live="polite"></p><button class="btn-link ex-reset" type="button" id="exReset" hidden data-i18n="ex.reset">Mostra tutti</button></div>
+<ul class="ex-grid" id="exGrid" data-i18n-attr="aria-label:ex.listAria" aria-label="Luoghi"></ul>
+<div class="ex-empty" id="exEmpty" hidden><p data-i18n="ex.empty">Nessun luogo corrisponde alla ricerca.</p><button class="btn btn-line btn-sm" type="button" id="exEmptyReset" data-i18n="ex.reset">Mostra tutti</button></div>
+</section>
+
+<!-- I MIEI VIAGGI -->
   <section class="screen trips" id="viaggi" data-screen="viaggi" aria-labelledby="tripsTitle" hidden>
     <div class="page-bar">
       <button class="ab-btn pb-back" type="button" data-back data-i18n-attr="aria-label:app.back" aria-label="Indietro"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
@@ -370,6 +441,23 @@ l=l||"it";d.lang=l;if(l!=="it"){d.classList.add("i18n-wait");setTimeout(function
           <p class="trip-status" id="tripStatus" role="status" hidden></p>
           <section class="off-card" id="offCard" aria-live="polite" hidden></section>
         </div>
+<!-- mappa del viaggio: cartografia vera, tappe numerate e linea in linea d'aria, subito visibile (smartphone e tablet) -->
+<section class="trip-map" id="tripMap" aria-labelledby="tmapTitle">
+<div class="tm-head">
+<div class="tm-htxt">
+<p class="tm-kicker"><span data-i18n="tmap.kicker">La mappa del viaggio</span> · <span id="tmapCount"></span></p>
+<h2 class="tm-title" id="tmapTitle"></h2>
+</div>
+<button class="tm-open" type="button" id="tmapOpen" data-i18n-attr="title:tmap.open" title="Schermo intero"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span data-i18n="tmap.open">Schermo intero</span></button>
+</div>
+<div class="tm-days" id="tmapDays" role="group" data-i18n-attr="aria-label:res.tabsAria" aria-label="Giornate dell'itinerario" hidden></div>
+<div class="tm-frame">
+<div class="tm-canvas" id="tmapCanvas" role="region" data-i18n-attr="aria-label:tmap.aria" aria-label="Mappa del viaggio con le tappe numerate"></div>
+<span class="tm-load" aria-hidden="true"></span>
+</div>
+<p class="tm-cap"><i aria-hidden="true"></i><span data-i18n="tmap.cap">Tocca un numero per la scheda della tappa. Linea tratteggiata: ordine di visita, in linea d'aria.</span></p>
+<p class="tm-note" id="tmapNote" role="status" hidden></p>
+</section>
         <p class="print-only" data-i18n="res.printOnly">VIVI Roma · Non visitare Roma. Vivila.</p>
         <section class="trip-brief reveal" aria-labelledby="sumTitle">
           <h2 class="sr-only" id="sumTitle" data-i18n="res.summary">Riepilogo del viaggio</h2>
@@ -526,6 +614,6 @@ l=l||"it";d.lang=l;if(l!=="it"){d.classList.add("i18n-wait");setTimeout(function
   </form>
 </dialog>
 
-<script type="module" src="js/main.js?v=de601dac8a"></script>
+<script type="module" src="js/main.js?v=c92fbc1026"></script>
 </body>
 </html>

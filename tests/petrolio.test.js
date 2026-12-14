@@ -19,14 +19,14 @@ test("navigazione: menu ☰ su smartphone e tablet, nessuna barra inferiore, bar
   assert.match(html,/id="navClose"/);
   /* ogni schermata principale ha il pulsante menu collegato alla navigazione */
   const menus=html.match(/class="ab-btn menu-btn" type="button" data-menu aria-controls="appNav" aria-expanded="false"/g)||[];
-  assert.equal(menus.length,5);   /* Home, I miei viaggi, Mappa, Impostazioni, Itinerario */
-  assert.equal((html.match(/class="ab-btn pb-back" type="button" data-back/g)||[]).length,3);
+  assert.equal(menus.length,6);   /* Home, Esplora, I miei viaggi, Mappa, Impostazioni, Itinerario */
+  assert.equal((html.match(/class="ab-btn pb-back" type="button" data-back/g)||[]).length,4);
   for(const f of ["function openMenu(","function closeMenu(","function initMenu(","e.key===\"Escape\"","e.key!==\"Tab\""])assert.ok(js.includes(f),f);
   assert.match(js,/function render\(route,st,\{initial=false\}=\{\}\)\{\n  closeMenu\(\);/);
 });
 test("Home: accessi rapidi reali (luoghi, viaggi salvati, esempio) e fascia con i punti di forza",()=>{
   const tiles=html.slice(html.indexOf('class="hero-tiles"'),html.indexOf("</div>",html.indexOf('class="hero-tiles"')));
-  assert.match(tiles,/id="heroExplore" aria-controls="esplora"/);
+  assert.match(tiles,/id="heroExplore"/);assert.match(js,/\$\("#heroExplore"\)\.addEventListener\("click",\(\)=>navigate\("luoghi"\)\)/);
   assert.match(tiles,/href="#viaggi" data-route="viaggi"/);
   assert.match(tiles,/id="heroSample"/);
   assert.match(js,/\$\("#heroSample"\)\.addEventListener\("click",openSample\)/);
