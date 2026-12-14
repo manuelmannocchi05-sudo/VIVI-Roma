@@ -1777,19 +1777,48 @@ function createTripMap(){
     ...(vector?{minZoom:S.MAP_MIN_ZOOM,maxBounds:bb(S.TILE_AREA_DETAIL),maxBoundsViscosity:1}:{}),
     zoomAnimation:!reduceMotion(),fadeAnimation:!reduceMotion(),markerZoomAnimation:!reduceMotion()}).setView([41.8986,12.4769],14);
   TM.map.attributionControl.setPrefix(false);
-  const failed=()=>{const n=$("#tmapNote");$("#tripMap").classList.add("tm-ready");if(!n)return;n.textContent=t(navigator.onLine?"map.notice":"map.offline");n.hidden=false;};
-  /* tasselli richiesti solo dentro l'area dei dati di dettaglio (zoom 12–15): fuori non esistono, niente richieste a vuoto */
+  /* i tasselli si chiedono solo dopo l'inquadratura sulle tappe (drawTripMap): nessuna richiesta per la vista iniziale */
+  /* connessione tornata: di nuovo la mappa completa */
+  window.addEventListener("online",()=>{if(TM.map&&TM.area)tripTiles(null);});
+  /* tocco sulla mappa (non su una tappa): la mappa a tutto schermo, con il pannello delle tappe */
+  TM.map.on("click",()=>openMapView());
+  drawTripMap();
+}
+/* Senza rete, con il viaggio scaricato: l'area salvata dal download (tappe ± 0,015°, lo stesso margine di js/offline.js).
+   La mappa chiede tasselli solo lì (nessuna richiesta che fallirebbe) e la segna con un riquadro. Altrimenti null. */
+function tmOfflineArea(){
+  if(navigator.onLine||!state.savedId||!state.plan)return null;
+  let rec=null;try{rec=(JSON.parse(localStorage.getItem("vivi-roma:offline:v1")||"{}")||{})[state.savedId];}catch(e){}
+  if(!rec||!rec.ok)return null;
+  const st=state.plan.days.flatMap(d=>d.stops),P=0.015,la=st.map(p=>p.lat),ln=st.map(p=>p.lng);
+  return L.latLngBounds([Math.min(...la)-P,Math.min(...ln)-P],[Math.max(...la)+P,Math.max(...ln)+P]);
+}
+/* livello dei tasselli della mappa del riepilogo (ricreato quando cambia l'area disponibile) */
+function tripTiles(area){
+  const S=mapStyle,vector=!!(window.protomapsL&&S&&S.canDecompress()),box=$("#tmapCanvas"),note=$("#tmapNote");
+  const bb=a=>L.latLngBounds([a.south,a.west],[a.north,a.east]);
+  const detail=vector?bb(S.TILE_AREA_DETAIL):null;
+  /* tasselli richiesti solo dentro l'area dei dati di dettaglio (zoom 12–15) e, senza rete, dentro l'area scaricata */
+  /* un soffio all'interno (≈20 m): i tasselli che toccano appena il bordo non vengono chiesti */
+  const inset=x=>x&&L.latLngBounds([x.getSouth()+2e-4,x.getWest()+2e-4],[x.getNorth()-2e-4,x.getEast()-2e-4]);
+  const bounds0=area&&detail?L.latLngBounds([Math.max(area.getSouth(),detail.getSouth()),Math.max(area.getWest(),detail.getWest())],[Math.min(area.getNorth(),detail.getNorth()),Math.min(area.getEast(),detail.getEast())]):area||detail;
+  const bounds=inset(bounds0);
+  const failed=()=>{$("#tripMap").classList.add("tm-ready");if(!note||TM.area)return;note.textContent=t(navigator.onLine?"map.notice":"map.offline");note.hidden=false;};
+  if(TM.tiles){TM.map.removeLayer(TM.tiles);TM.tiles=null;}
+  if(TM.areaRect){TM.map.removeLayer(TM.areaRect);TM.areaRect=null;}
+  TM.area=area;
   TM.tiles=vector
-    ?protomapsL.leafletLayer({url:S.tileSource(S.TILE_URL,{onError:failed}),maxDataZoom:S.TILE_MAX_DATA_ZOOM,minZoom:S.MAP_MIN_ZOOM,maxZoom:19,bounds:bb(S.TILE_AREA_DETAIL),
+    ?protomapsL.leafletLayer({url:S.tileSource(S.TILE_URL,{onError:failed}),maxDataZoom:S.TILE_MAX_DATA_ZOOM,minZoom:S.MAP_MIN_ZOOM,maxZoom:19,bounds,
         updateWhenZooming:false,keepBuffer:1,...S.mapRules(protomapsL),attribution:S.ATTRIBUTION})
-    :L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
+    :L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,...(area?{bounds:area}:{}),attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
   box.classList.toggle("map-vector",vector);
   TM.tiles.on("tileload",()=>{$("#tripMap").classList.add("tm-ready");});
   TM.tiles.on("tileerror",failed);
   TM.tiles.addTo(TM.map);
-  /* tocco sulla mappa (non su una tappa): la mappa a tutto schermo, con il pannello delle tappe */
-  TM.map.on("click",()=>openMapView());
-  drawTripMap();
+  if(area){
+    TM.areaRect=L.rectangle(area,{className:"tm-area",fill:false,weight:1.5,dashArray:"6 6",interactive:false}).addTo(TM.map);
+    if(note){note.textContent=t("tmap.offArea");note.hidden=false;}
+  }else if(note&&note.textContent===t("tmap.offArea"))note.hidden=true;
 }
 /* tappe della giornata mostrata (o di tutto il viaggio): numeri nell'ordine di visita, linea tratteggiata in linea d'aria */
 function drawTripMap(){
@@ -1814,6 +1843,8 @@ function drawTripMap(){
   });
   TM.group=g.addTo(TM.map);TM.pts=pts;TM.fitted="";
   fitTripMap();
+  /* tasselli dopo l'inquadratura; di nuovo se cambia l'area disponibile (altro viaggio, rete persa o tornata) */
+  const ar=tmOfflineArea();if(!TM.tiles||!!ar!==!!TM.area||ar&&!ar.equals(TM.area))tripTiles(ar);
 }
 function fitTripMap(){
   if(!TM.map||!TM.pts||!TM.pts.length)return;
@@ -2011,8 +2042,9 @@ function tripCard(trip,last,feature){
   });
   if(pics.length>1)cover.classList.add("is-mosaic");
   const ints=a.interests.map(interestLabel);
+  const now=!!state.plan&&state.savedId===trip.id;   /* il viaggio aperto in questo momento */
   const flags=el("div",{class:"tc-flags"},
-    last?el("span",{class:"tc-last",text:t("trips.last")}):null,
+    now?el("span",{class:"tc-last tc-now",text:t("trips.now")}):last?el("span",{class:"tc-last",text:t("trips.last")}):null,
     el("span",{class:"tc-off",hidden:true},icon("cloudok"),el("span",{text:t("trips.offlineFlag")})));
   const pct=pr.total?Math.round(pr.done/pr.total*100):0;
   const prog=el("div",{class:"tc-prog"+(pr.done===pr.total&&pr.total?" is-done":"")},
@@ -2020,7 +2052,7 @@ function tripCard(trip,last,feature){
     el("p",{class:"tc-prog-t",text:pr.done?t("visit.count",{n:pr.done,total:pr.total}):t(pr.started?"trips.started":"trips.notStarted")}));
   const resume=pr.started;
   const ib=(cls,ic,label,aria,fn)=>el("button",{type:"button",class:"tc-icon "+cls,title:label,"aria-label":aria,onclick:fn},icon(ic));
-  return el("li",{class:"trip-card"+(last?" is-last":"")+(feature?" is-feature":""),"data-trip":trip.id},
+  return el("li",{class:"trip-card"+(last||now?" is-last":"")+(now?" is-now":"")+(feature?" is-feature":""),"data-trip":trip.id},
     el("article",{class:"tc","aria-label":full},
       cover,flags,
       el("div",{class:"tc-over"},
@@ -2029,6 +2061,9 @@ function tripCard(trip,last,feature){
         el("p",{class:"tc-theme",text:coverTheme(a)})),
       el("div",{class:"tc-body"},
         prog,
+        /* le giornate a colpo d'occhio: la zona di partenza di ciascuna (dati dell'itinerario) */
+        plan.days.length>1?el("ol",{class:"tc-days","aria-label":t("trips.daysAria")},plan.days.map((d,k)=>el("li",null,
+          el("i",{"aria-hidden":"true",style:"--dc:"+DAY_COLORS[k%DAY_COLORS.length]}),el("span",{text:t("res.day",{n:k+1})+" · "+areaText(d.areas[0]||"")})))):null,
         el("ul",{class:"tc-tags","aria-label":t("trips.interests")},ints.slice(0,3).map(x=>el("li",{text:x})),ints.length>3?el("li",{class:"more",text:"+"+(ints.length-3)}):null),
         el("p",{class:"tc-offline",hidden:true}),
         el("div",{class:"tc-foot"},
@@ -2091,16 +2126,20 @@ let offlineState=null;
 async function refreshOffline(){
   offlineState=await offlineCheck();
   syncSettings();
-  const ok=offlineState&&offlineState.shell;
-  $$("#tripList .trip-card").forEach(li=>{
-    const trip=getStore().get(li.dataset.trip),flag=$(".tc-off",li),line=$(".tc-offline",li);
-    if(!trip||!ok){flag.hidden=true;line.hidden=true;return;}
-    const ids=[...new Set(trip.days.flat())].filter(id=>PHOTOS[id]);
-    const saved=ids.filter(id=>offlineState.imgs.some(k=>k.includes("/"+PHOTOS[id].base+"-"))).length;
-    flag.hidden=false;line.hidden=false;
-    line.textContent=t(saved===ids.length?"trips.offlineAll":"trips.offlineSome",{n:saved,total:ids.length});
-  });
+  /* Stato offline di ogni viaggio: solo il download del viaggio (pannello «Usa il viaggio senza rete») lo rende
+     disponibile; il registro dice cosa è stato verificato file per file, e la cache del viaggio deve esserci ancora
+     (il sistema può liberare spazio). Nessuna promessa per i viaggi non scaricati. */
+  let reg={};try{reg=JSON.parse(localStorage.getItem("vivi-roma:offline:v1")||"{}")||{};}catch(e){}
+  const has=async id=>{try{return "caches" in window&&await caches.has("vivi-roma-offline-trip-"+id);}catch(e){return false;}};
+  for(const li of $$("#tripList .trip-card")){
+    const id=li.dataset.trip,flag=$(".tc-off",li),line=$(".tc-offline",li),rec=reg[id];
+    const ready=!!(rec&&rec.ok&&await has(id));
+    flag.hidden=!ready;line.hidden=false;
+    line.classList.toggle("is-ready",ready);line.classList.toggle("is-partial",!!rec&&!ready);
+    line.replaceChildren(icon(ready?"cloudok":"download"),el("span",{text:ready?t("trips.offReady",{photos:rec.photos,tiles:rec.tiles,mb:fmtMB(rec.bytes)}):rec?t("trips.offPartial"):t("trips.offNone")}));
+  }
 }
+const fmtMB=b=>{const v=Math.max(0.1,(b||0)/1048576);return v.toLocaleString(getLang()==="en"?"en-GB":"it-IT",{maximumFractionDigits:v<10?1:0})+" MB";};
 function renderTrips(){
   const r=getStore().list(),list=$("#tripList"),err=$("#tripsError"),n=r.trips.length;
   err.hidden=r.ok;err.textContent=r.ok?"":errText(r.error);

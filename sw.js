@@ -16,13 +16,13 @@
    precedente dell'involucro, così una pagina rimasta aperta trova ancora i moduli che sta usando. Le copie dei viaggi
    scaricati (cache vivi-roma-offline-*) non vengono mai cancellate dal service worker. */
 /* precache:start */
-const VERSION="2c49c8404be2";
+const VERSION="9bd1c92b4771";
 const TILES_VERSION="2026-11-19-dd5a2f8a";
 const PRECACHE=["./",
  "./crediti.html",
  "./manifest.webmanifest",
  "./icon.svg",
- "./css/style.css?v=7e2a2b1bc7",
+ "./css/style.css?v=b1324d6203",
  "./js/contact.js?v=c592acc8b5",
  "./js/data/audio-meta.js?v=6bd82c2bdd",
  "./js/data/photos.js?v=42bfb2f6cc",
@@ -34,17 +34,17 @@ const PRECACHE=["./",
  "./js/editor.js?v=b8391a3280",
  "./js/i18n.js?v=fb411fb8df",
  "./js/i18n/companion.js?v=d7d782f7a0",
- "./js/i18n/en.js?v=244c777be7",
- "./js/i18n/it.js?v=a00ac4ba9e",
+ "./js/i18n/en.js?v=37456b7438",
+ "./js/i18n/it.js?v=2ff75e0e4f",
  "./js/i18n/voice.js?v=4ce966d06a",
  "./js/live-ui.js?v=e950d7d602",
  "./js/live.js?v=674d7fb3b3",
- "./js/main.js?v=c1c8d62f87",
+ "./js/main.js?v=79791040f2",
  "./js/map-style.js?v=bf3dc62ad2",
  "./js/metrics-config.js?v=53ebc59861",
  "./js/metrics-schema.js?v=d4d92e7968",
  "./js/metrics.js?v=261ed07f76",
- "./js/offline-ui.js?v=75a5e08710",
+ "./js/offline-ui.js?v=7599181780",
  "./js/offline.js?v=6f2eaa0452",
  "./js/planner.js?v=6a1e73a8a9",
  "./js/pwa.js?v=8fac90f78a",

@@ -4042,3 +4042,23 @@ html.quiz-open .vmini{display:none}
 .results .stop-actions{justify-content:flex-start}
 .results .stop-actions .stop-more{margin-left:auto}
 .results .stop.st-minor .chips .chip:nth-child(n+3){display:none}
+
+/* ==========================================================================
+   FASE 6 — VIAGGI SALVATI E OFFLINE
+   ========================================================================== */
+.tc-now{background:var(--petrol);color:#FFFFFF}
+.trip-card.is-now .tc{box-shadow:0 0 0 2px var(--petrol),0 22px 40px -28px rgba(0,34,43,.6)}
+.tc-days{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;padding:0;font-size:.8rem;color:var(--ink-2)}
+.tc-days li{display:inline-flex;align-items:center;gap:6px}
+.tc-days i{width:8px;height:8px;border-radius:50%;background:var(--dc)}
+.tc-offline{display:flex;align-items:flex-start;gap:8px;padding:9px 12px;border-radius:14px;background:var(--bg-soft);color:var(--grey-d);line-height:1.4}
+.tc-offline .ico svg{width:16px;height:16px;margin-top:1px}
+.tc-offline.is-ready{background:var(--mist);color:var(--petrol-d);font-weight:600}
+.tc-offline.is-partial{background:#FFF3DF;color:#6B4300}
+.off-list{list-style:none;display:grid;gap:8px;margin:14px 0 4px;padding:0}
+.off-list li{display:flex;align-items:flex-start;gap:10px;font-size:.88rem;line-height:1.4;color:var(--ink-2)}
+.off-list .ico{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--mist);color:var(--petrol)}
+.off-list .ico svg{width:14px;height:14px}
+.off-list li.is-net{color:var(--grey-d)}
+.off-list li.is-net .ico{background:var(--bg-soft);color:var(--grey-d)}
+.tm-area{stroke:var(--petrol);stroke-opacity:.7}
