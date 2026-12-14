@@ -659,6 +659,25 @@ function routeSketch(day,di){
     svg,
     el("span",{class:"rc-note",text:t("res.routeNote")}));
 }
+/* Programma della giornata (fase 5): le tappe in ordine di visita, a colpo d'occhio, con la durata di visita del catalogo
+   e la distanza in linea d'aria calcolata dal motore (nessun tempo di percorrenza inventato). Tocco → tappa nell'elenco. */
+function dayProgram(day,di){
+  const items=[];
+  day.stops.forEach((p,i)=>{
+    if(i>0&&p.legKm!=null)items.push(el("li",{class:"dp-leg"+(p.transit?" dp-far":""),"aria-hidden":"true"},icon(p.transit?"route":"walk"),
+      el("span",{text:fmtKm(p.legKm)+(p.transit?" · "+t("prog.transit"):"")})));
+    const main=p.must||p.cats.includes("iconic");
+    items.push(el("li",{class:"dp-item"+(main?" dp-main":"")},
+      el("button",{type:"button",class:"dp-btn",onclick:()=>jumpToStop(di,i)},
+        el("span",{class:"dp-n","aria-hidden":"true",text:String(i+1)}),
+        el("span",{class:"dp-t"},el("strong",{lang:"it",text:p.name}),
+          el("small",{text:[areaText(p.area),p.time?t("prog.visit",{time:p.time}):""].filter(Boolean).join(" · ")})),
+        p.fee==="free"?el("span",{class:"dp-free",text:t("ex.freeTag")}):null)));
+  });
+  return el("nav",{class:"day-prog","aria-label":t("prog.aria",{n:di+1})},
+    el("p",{class:"dp-k"},el("i",{class:"dp-dot","aria-hidden":"true"}),el("span",{text:t("prog.title")}),el("small",{text:t("res.stops",{n:day.stops.length})})),
+    el("ol",{class:"dp-list"},items));
+}
 /* Pausa scelta dall'utente (pranzo, cena, riposo): durata indicativa decisa da lui, nessun locale suggerito. */
 const BRK_ICON={lunch:"utensils",dinner:"moon",rest:"coffee"};
 function userBreak(b,di,bi){
@@ -708,7 +727,8 @@ function renderDay(day,di,total){
     li.append(...userBreaks(i+1));
     list.append(li);
   });
-  return el("section",{class:"day",id:"day-"+di,role:"tabpanel","aria-labelledby":total>1?"tab-"+di:null,"aria-label":total===1?t("res.singleAria"):null,hidden:di!==state.active},head,list,dayEnd(di,total));
+  return el("section",{class:"day",id:"day-"+di,role:"tabpanel","aria-labelledby":total>1?"tab-"+di:null,"aria-label":total===1?t("res.singleAria"):null,hidden:di!==state.active,
+    style:"--dc:"+DAY_COLORS[di%DAY_COLORS.length]},head,dayProgram(day,di),list,dayEnd(di,total));
 }
 /* fine della giornata: la giornata successiva con la sua foto, oppure la fine del viaggio */
 function dayEnd(di,total){
@@ -794,10 +814,12 @@ function renderStop(p,di,i){
   const main=p.cats.find(c=>CAT_ICON[c])||"star";
   /* ritmo delle schede: la prima tappa del giorno grande, poi formati alternati (niente elenco di riquadri uguali) */
   const shape=i===0?"st-hero":i%2?"st-wide":"st-tall";
+  /* gerarchia (fase 5): i classici da non perdere restano con la foto grande, le altre tappe in formato compatto */
+  const minor=i>0&&!p.must&&!p.cats.includes("iconic");
   const photo=el("div",{class:"photo"},icon(CAT_ICON[main]),el("span",{class:"photo-n","aria-hidden":"true",text:String(n)}),el("span",{class:"cur-tag",text:t("cur.tag")}));
   const why=whyOf(p),gloss=placeGloss(p);
   /* i nomi dei luoghi restano in italiano; in inglese, sotto il nome, una breve spiegazione */
-  const card=el("article",{class:"stop "+shape,id:"stop-"+di+"-"+n,tabindex:"-1","data-di":String(di),"data-i":String(i),"data-pid":p.id,"aria-label":t("stop.aria",{n,name:p.name+(gloss?" ("+gloss+")":"")})},
+  const card=el("article",{class:"stop "+shape+(minor?" st-minor":""),id:"stop-"+di+"-"+n,tabindex:"-1","data-di":String(di),"data-i":String(i),"data-pid":p.id,"aria-label":t("stop.aria",{n,name:p.name+(gloss?" ("+gloss+")":"")})},
     photo,
     el("div",{class:"stop-body"},
       el("p",{class:"stop-top"},el("span",{class:"badge-n","aria-hidden":"true",text:String(n)}),el("span",{text:t("stop.top",{n,area:areaText(p.area)})})),
@@ -1145,12 +1167,22 @@ function placeSheet(p,ctx){
     ctx?act("sh-onmap","pin",t("sheet.mapShort"),{onclick:()=>showOnMap(di,i),"aria-label":t("stop.onMapAria",{name:p.name})}):null,
     site?act("sh-site","globe",t("sheet.siteShort"),{href:site,target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind:"official",place:p.id}),"aria-label":t("sheet.siteAria",{name:p.name})}):null);
   const sec=(cls,title,...kids)=>el("section",{class:"sh-sec "+cls},title?el("h3",{class:"sh-sub",text:title}):null,...kids);
-  const browse=(k,txt,aria)=>el("button",{type:"button",class:"sh-nav-btn","aria-label":aria,disabled:k<0||k>=total,onclick:()=>{openStop(di,k,{replace:true});}},txt);
+  /* orientamento (fase 5): dove sono, tappa precedente e successiva, ritorno alla giornata; sempre in vista scorrendo */
+  const arrow=(k,dir)=>el("button",{type:"button",class:"sh-nav-btn sh-step-a","aria-label":t(dir<0?"map.prev":"map.next")+(k>=0&&k<total?": "+day.stops[k].name:""),disabled:k<0||k>=total,
+    onclick:()=>openStop(di,k,{replace:true})},icon(dir<0?"chevL":"chevR"));
+  const stepper=ctx?el("div",{class:"sh-step"},arrow(i-1,-1),
+    el("button",{type:"button",class:"sh-step-mid",onclick:()=>backToDay(di,i)},
+      el("span",{class:"sh-step-dots","aria-hidden":"true"},day.stops.map((x,k)=>el("i",{class:k===i?"on":k<i?"past":""}))),
+      el("strong",{text:t("sheet.kicker",{n,total,area:areaText(p.area)}).split(" · ")[0]+(state.plan.days.length>1?" · "+t("res.day",{n:di+1}):"")}),
+      el("small",{text:t("step.back")})),
+    arrow(i+1,1)):null;
   return [
     hero,
+    stepper,
     el("div",{class:"sh-main"},
       actions,
       sheetFacts(p),
+      placeWhere(p),
       sec("sh-voice",t("voice.sheetTitle"),
         el("p",{class:"sh-voice-t",text:t("voice.sheetText")}),
         el("div",{class:"sh-voice-b"},["quick","full","cur"].map(m=>el("button",{type:"button",class:"btn btn-line btn-sm",onclick:()=>listen(p.id,m)},icon(m==="cur"?"sparkle":"headphones"),t("voice.mode."+m))))),
@@ -1169,10 +1201,22 @@ function placeSheet(p,ctx){
           p.wiki?el("li",null,el("a",{href:wikiUrl(p),target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind:"wiki",place:p.id}),hreflang:"it"},icon("book"),el("span",{text:t("stop.wiki")}),icon("ext"))):null,
           el("li",null,el("a",{href:osmUrl(p),target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind:"osm",place:p.id})},icon("pin"),el("span",{text:t("stop.osm")}),icon("ext"))))),
       reportLine(p),
-      ctx?el("div",{class:"sh-nav"},
-        i>0?browse(i-1,"← "+t("sheet.stopN",{n:i}),t("map.prev")):el("span"),
-        i<total-1?browse(i+1,t("sheet.stopN",{n:i+2})+" →",t("map.next")):el("span")):null),
+      null),
     ctx?sheetNextBtn(di,i):null];
+}
+/* Dove si trova: la zona del catalogo e la posizione esatta su Google Maps (coordinate del catalogo; nessun indirizzo inventato) */
+const gmapsUrl=p=>"https://www.google.com/maps/search/?api=1&query="+p.lat+","+p.lng+"&hl="+getLang();
+function placeWhere(p){
+  return el("section",{class:"sh-where"},
+    el("span",{class:"shw-ico","aria-hidden":"true"},icon("pin")),
+    el("span",{class:"shw-t"},el("small",{text:t("where.k")}),el("strong",{text:areaText(p.area)})),
+    el("a",{class:"shw-go",href:gmapsUrl(p),target:"_blank",rel:"noopener noreferrer","aria-label":t("where.gmapsAria",{name:p.name})},el("span",{text:t("where.gmaps")}),icon("ext")));
+}
+/* «Torna alla giornata»: chiude la scheda e mostra la tappa nell'elenco della giornata */
+function backToDay(di,i){
+  const go=()=>{closeSheetUI();if(!mapModeOn()&&!(liveMod&&liveMod.isOpen()))requestAnimationFrame(()=>jumpToStop(di,i));};
+  const st=histState();
+  if(st&&st.sheet){pendingNav=go;history.back();}else go();
 }
 /* «Tappa successiva» nella scheda: la tappa dopo diventa la tappa corrente (fine giornata: giorno dopo). */
 function sheetNext(){
