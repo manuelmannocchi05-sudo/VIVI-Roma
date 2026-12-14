@@ -1734,8 +1734,9 @@ function createTripMap(){
     zoomAnimation:!reduceMotion(),fadeAnimation:!reduceMotion(),markerZoomAnimation:!reduceMotion()}).setView([41.8986,12.4769],14);
   TM.map.attributionControl.setPrefix(false);
   const failed=()=>{const n=$("#tmapNote");$("#tripMap").classList.add("tm-ready");if(!n)return;n.textContent=t(navigator.onLine?"map.notice":"map.offline");n.hidden=false;};
+  /* tasselli richiesti solo dentro l'area dei dati di dettaglio (zoom 12–15): fuori non esistono, niente richieste a vuoto */
   TM.tiles=vector
-    ?protomapsL.leafletLayer({url:S.tileSource(S.TILE_URL,{onError:failed}),maxDataZoom:S.TILE_MAX_DATA_ZOOM,minZoom:S.MAP_MIN_ZOOM,maxZoom:19,bounds:bb(S.TILE_AREA_WIDE),
+    ?protomapsL.leafletLayer({url:S.tileSource(S.TILE_URL,{onError:failed}),maxDataZoom:S.TILE_MAX_DATA_ZOOM,minZoom:S.MAP_MIN_ZOOM,maxZoom:19,bounds:bb(S.TILE_AREA_DETAIL),
         updateWhenZooming:false,keepBuffer:1,...S.mapRules(protomapsL),attribution:S.ATTRIBUTION})
     :L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
   box.classList.toggle("map-vector",vector);
@@ -1832,7 +1833,7 @@ function exCard(p,k){
   const feat=k===0&&!ex.q;
   if(ph)lazyLoad(media,()=>placePhoto(media,ph,"",feat?900:480));
   return el("li",{class:"ex-item"+(feat?" ex-feat":""),style:"--i:"+Math.min(k,12)},
-    el("button",{type:"button",class:"ex-card",onclick:()=>openPlace(p.id),"aria-label":t("ex.cardAria",{name:p.name,area:areaText(p.area)})},
+    el("button",{type:"button",class:"ex-card",onclick:()=>openPlace(p.id)},
       media,
       el("span",{class:"exc-body"},
         cat?el("span",{class:"exc-cat"},el("span",{text:cat})):null,
@@ -1861,7 +1862,7 @@ function buildHomePlaces(){
     const media=el("span",{class:"hpc-ph","aria-hidden":"true"});
     if(PHOTOS[p.id])afterLoad(()=>lazyLoad(media,()=>placePhoto(media,PHOTOS[p.id],"",k?420:560)));
     const cat=stopCat(p);
-    return el("li",null,el("button",{type:"button",class:"hp-card",onclick:()=>openPlace(p.id),"aria-label":t("ex.cardAria",{name:p.name,area:areaText(p.area)})},
+    return el("li",null,el("button",{type:"button",class:"hp-card",onclick:()=>openPlace(p.id)},
       media,el("span",{class:"hpc-txt"},cat?el("small",{text:cat}):null,el("strong",{lang:"it",text:p.name}),el("span",{text:areaText(p.area)}))));
   }));
 }

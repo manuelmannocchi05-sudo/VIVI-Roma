@@ -77,7 +77,6 @@ export default {
   "ex.found":p=>p.n+" of "+p.total+" places",
   "ex.freeTag":"Free",
   "ex.audioTag":"IT · EN",
-  "ex.cardAria":p=>p.name+", "+p.area+": open the guide",
   "ex.sheetKicker":p=>"Explore · "+p.area,
   "nav.home":"Home","nav.lang":"Language","brand.tag":"Tailor-made itineraries",
   "home.sample.title":"A real itinerary","home.sample.open":"Open the example",

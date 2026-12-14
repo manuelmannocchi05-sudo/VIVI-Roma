@@ -78,7 +78,6 @@ export default {
   "ex.found":p=>p.n+" "+pl(p.n,"luogo","luoghi")+" su "+p.total,
   "ex.freeTag":"Libero",
   "ex.audioTag":"IT · EN",
-  "ex.cardAria":p=>p.name+", "+p.area+": apri la scheda",
   "ex.sheetKicker":p=>"Esplora · "+p.area,
   "nav.home":"Home","nav.lang":"Lingua","brand.tag":"Itinerari su misura",
   "home.sample.title":"Un itinerario vero","home.sample.open":"Apri l'esempio",
