@@ -82,8 +82,12 @@ export function voicesFor(list,lang){
   const pre=lang==="en"?"en":"it";
   return (list||[]).filter(v=>String(v.lang||"").toLowerCase().replace("_","-").startsWith(pre))
     .map(v=>({id:v.voiceURI||v.name,name:v.name,lang:v.lang,local:v.localService!==false,raw:v}))
-    .sort((a,b)=>Number(b.local)-Number(a.local)||quality(b.name)-quality(a.name)||Number(/^(it-IT|en-GB|en-US)$/i.test(b.lang))-Number(/^(it-IT|en-GB|en-US)$/i.test(a.lang))||a.name.localeCompare(b.name));
+    .sort((a,b)=>Number(b.local)-Number(a.local)||quality(b.name)-quality(a.name)||male(b.name)-male(a.name)||Number(/^(it-IT|en-GB|en-US)$/i.test(b.lang))-Number(/^(it-IT|en-GB|en-US)$/i.test(a.lang))||a.name.localeCompare(b.name));
 }
+/* A parità di qualità, una voce maschile (scelta del progetto per le audioguide): nomi delle voci maschili più diffuse
+   su iPhone, Android, Windows e macOS. Solo un ordine di preferenza: l'utente può sceglierne un'altra nel lettore. */
+const MALE=/\b(luca|diego|giuseppe|cosimo|benigno|roberto|giorgio|andrea|marco|daniel|arthur|aaron|tom|fred|oliver|rishi|guy|ryan|eric|christopher|davis|andrew|brian|george|thomas|alex|male|uomo)\b/i;
+export const male=name=>MALE.test(String(name||"").replace(/[()]/g," "))?1:0;
 export function loadVoices(synth=typeof window!=="undefined"?window.speechSynthesis:null,timeout=1500){
   return new Promise(res=>{
     if(!synth){res([]);return;}

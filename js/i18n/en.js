@@ -107,7 +107,7 @@ export default {
   "quiz.close":"Close the quiz","quiz.backAria":"Previous question",
   "gen.title":"Putting your days together","gen.text":"We pick the right places for you and group them by area.","gen.done":"Your itinerary is ready.",
   "mapEmpty.title":"No trip on the map","mapEmpty.text":"Plan a trip or open a saved one: you'll see its stops here, day by day.",
-  "settings.voice":"Audio guide voice","settings.voiceText":"Each audio guide uses the voice of its language. Press play and listen, nothing to download.","settings.voiceIt":"Italian","settings.voiceEn":"English",
+  "settings.voice":"Audio guide voice","settings.voiceText":"By default the audio guides use your phone's voice, which also works offline. You can choose the recorded voice instead.","settings.voiceIt":"Italian","settings.voiceEn":"English",
   "settings.voiceRec":({name})=>name+" · recorded voice","settings.voiceDevice":"Device voice","settings.voiceSaved":"Choice saved on this device.",
   "settings.title":"Settings","settings.prefs":"Preferences","settings.lang":"Language","settings.offline":"Offline use",
   "settings.offline.ready":"Ready","settings.offline.readyText":"The guide, your saved trips and the map areas you have already viewed stay available offline.",

@@ -57,7 +57,10 @@ const nearest=(list,r)=>list.reduce((a,b)=>Math.abs(b-r)<Math.abs(a-r)?b:a,list[
 const isRec=()=>!!(player&&player===rec);
 /* durata di una modalità: reale per l'audio registrato (se scelto), stimata per la sintesi */
 const recMin=(id,l,k)=>{const r=REC&&REC.p[id]&&REC.p[id][l]&&REC.p[id][l][k];return r&&rec&&engineFor(l)==="rec"?r.d/60:null;};
-const engineFor=l=>(prefs().engine||{})[l]||"rec";
+/* Voce predefinita: quella del telefono, se ne ha una per la lingua (più naturale sui telefoni recenti e funziona anche
+   senza rete); altrimenti la voce registrata. Una scelta fatta dall'utente (impostazioni o lettore) vale sempre. */
+const devVoice=l=>!!(tts&&allVoices&&voicesFor(allVoices,l).length);
+const engineFor=l=>(prefs().engine||{})[l]||(devVoice(l)?"tts":"rec");
 
 /* ---------- Preferenze (solo su questo dispositivo): velocità, voce scelta, punto di ascolto ---------- */
 function prefs(){try{return JSON.parse(localStorage.getItem(PREF_KEY)||"null")||{};}catch(e){return {};}}
@@ -102,6 +105,7 @@ export async function open(id,mode="full",{autostart=false}={}){
     const track=buildTrack(chapters);
     cur={id,mode,lang:l,track,G,rec:recFor(id,l,mode),recT:null};
     const me=cur;
+    if(tts&&!(prefs().engine||{})[l]&&!(allVoices&&allVoices.length)){voicesLoading=true;showPlayer();await getVoices();voicesLoading=false;if(cur!==me)return;}   /* per decidere la voce predefinita */
     if(cur.rec&&rec&&engineFor(l)==="rec"){
       showPlayer();
       me.recT=await loadTimes(me.rec,track);

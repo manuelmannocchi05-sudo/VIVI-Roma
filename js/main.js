@@ -2644,8 +2644,9 @@ function deviceVoiceFor(lang){
 function syncVoiceSettings(){
   const p=listenPrefs(),eng=p.engine||{};
   for(const sel of document.querySelectorAll(".set-voice select")){
-    const lang=sel.dataset.vlang,dev=deviceVoiceFor(lang),val=eng[lang]==="tts"&&dev?"tts":"rec";
-    const opts=[["rec",t("settings.voiceRec",{name:REC_VOICES[lang]})]].concat(dev?[["tts",t("settings.voiceDevice")]]:[]);
+    /* predefinita: voce del dispositivo se presente (come nel lettore), altrimenti quella registrata */
+    const lang=sel.dataset.vlang,dev=deviceVoiceFor(lang),val=dev&&(eng[lang]||"tts")==="tts"?"tts":"rec";
+    const opts=(dev?[["tts",t("settings.voiceDevice")]]:[]).concat([["rec",t("settings.voiceRec",{name:REC_VOICES[lang]})]]);
     sel.replaceChildren(...opts.map(([v,txt])=>{const o=document.createElement("option");o.value=v;o.textContent=txt;o.selected=v===val;return o;}));
     sel.disabled=opts.length<2;
   }

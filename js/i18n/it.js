@@ -108,7 +108,7 @@ export default {
   "quiz.close":"Chiudi il quiz","quiz.backAria":"Domanda precedente",
   "gen.title":"Componiamo le tue giornate","gen.text":"Scegliamo i luoghi giusti per te e li raggruppiamo per zona.","gen.done":"Il tuo itinerario è pronto.",
   "mapEmpty.title":"Nessun viaggio sulla mappa","mapEmpty.text":"Crea un viaggio o aprine uno salvato: qui vedrai le sue tappe, giorno per giorno.",
-  "settings.voice":"Voce delle audioguide","settings.voiceText":"Ogni audioguida usa la voce della sua lingua. Premi play e ascolti, senza scaricare nulla.","settings.voiceIt":"Italiano","settings.voiceEn":"Inglese",
+  "settings.voice":"Voce delle audioguide","settings.voiceText":"Di base le audioguide usano la voce del tuo telefono, che funziona anche senza rete. In alternativa puoi scegliere la voce registrata.","settings.voiceIt":"Italiano","settings.voiceEn":"Inglese",
   "settings.voiceRec":({name})=>name+" · voce registrata","settings.voiceDevice":"Voce del dispositivo","settings.voiceSaved":"Scelta salvata su questo dispositivo.",
   "settings.title":"Impostazioni","settings.prefs":"Preferenze","settings.lang":"Lingua","settings.offline":"Uso senza connessione",
   "settings.offline.ready":"Pronto","settings.offline.readyText":"La guida, i viaggi salvati e le zone di mappa già consultate restano disponibili anche offline.",
