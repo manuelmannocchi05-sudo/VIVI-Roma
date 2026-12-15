@@ -390,9 +390,11 @@ function creditNode(ph,cls){
 /* Inserisce la foto nel contenitore. width = larghezza CSS da coprire (object-fit:cover), per scegliere il file giusto.
    Oltre 2× di densità la differenza non si vede su una foto: sugli schermi 3× si scarica il file per 2× (meno dati su smartphone). */
 const sizesFor=width=>{const dpr=window.devicePixelRatio||1;return Math.ceil(width*Math.min(dpr,2)/dpr)+"px";};
-function photoImg(ph,alt,width,{eager}={}){
-  const img=el("img",{src:ph.base+"-"+ph.w[0]+".webp",srcset:srcsetOf(ph),sizes:sizesFor(width),alt:alt||"",
-    width:ph.w[ph.w.length-1],height:Math.round(ph.w[ph.w.length-1]/ph.ratio),decoding:"async",loading:eager?"eager":"lazy"});
+function photoImg(ph,alt,width,{eager,now}={}){
+  /* ordine degli attributi: caricamento e dimensione PRIMA dell'elenco dei file e della sorgente, altrimenti il browser
+     sceglie subito il file per tutta la larghezza dello schermo (download doppio, file da 1280 px su ogni card) */
+  const img=el("img",{alt:alt||"",width:ph.w[ph.w.length-1],height:Math.round(ph.w[ph.w.length-1]/ph.ratio),decoding:"async",
+    loading:eager||now?"eager":"lazy",sizes:sizesFor(width),srcset:srcsetOf(ph),src:ph.base+"-"+ph.w[0]+".webp"});
   if(eager)img.setAttribute("fetchpriority","high");
   const show=()=>requestAnimationFrame(()=>img.classList.add("in"));
   img.addEventListener("load",show);
@@ -409,7 +411,14 @@ function photoImg(ph,alt,width,{eager}={}){
 }
 function placePhoto(container,ph,alt,width){
   container.style.backgroundColor=ph.color;            /* segnaposto: colore medio della foto mentre si carica */
-  container.append(photoImg(ph,alt,width));
+  /* Larghezza da coprire misurata sul riquadro reale (object-fit:cover: conta anche l'altezza × proporzioni della foto):
+     una card piccola non scarica più il file da 1280 px. Riquadro non ancora misurabile (nascosto): vale la stima passata. */
+  const r=container.getBoundingClientRect();
+  if(r.width>0&&r.height>0)width=Math.ceil(Math.max(r.width,r.height*(ph.ratio||1.5)));
+  /* già vicino allo schermo (di solito arriva da lazyLoad): caricamento subito, senza un secondo rinvio del browser
+     (con loading="lazy" dentro le file scorrevoli orizzontali Safari può non avviare mai il caricamento) */
+  const near=r.width>0&&r.bottom>-innerHeight&&r.top<innerHeight*2&&r.right>-innerWidth&&r.left<innerWidth*2;
+  container.append(photoImg(ph,alt,width,{now:near}));
   container.classList.add("has-photo");
 }
 function afterLoad(fn){if(document.readyState==="complete")fn();else window.addEventListener("load",()=>fn(),{once:true});}
@@ -1942,7 +1951,7 @@ function buildHomePlaces(){
   }));
 }
 function initHomeXp(){
-  $$(".xp-ph").forEach(n=>{const ph=PHOTOS[n.dataset.ph];if(ph)afterLoad(()=>lazyLoad(n,()=>placePhoto(n,ph,"",Math.min(1100,Math.round((n.getBoundingClientRect().width||600)*1.5)))));});
+  $$(".xp-ph").forEach(n=>{const ph=PHOTOS[n.dataset.ph];if(ph)afterLoad(()=>lazyLoad(n,()=>placePhoto(n,ph,"",600)));});
   const b=$("#xpSample");if(b)b.addEventListener("click",openSample);
   buildHomePlaces();
 }
