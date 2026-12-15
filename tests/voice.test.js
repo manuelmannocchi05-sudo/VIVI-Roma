@@ -39,7 +39,7 @@ test("voci: solo la lingua chiesta, prima quelle del dispositivo",()=>{
   const list=[{name:"Google italiano",lang:"it-IT",localService:false,voiceURI:"g-it"},{name:"Alice",lang:"it-IT",localService:true,voiceURI:"alice"},
     {name:"Daniel",lang:"en-GB",localService:true,voiceURI:"daniel"},{name:"Thomas",lang:"fr-FR",localService:true,voiceURI:"thomas"},{name:"Luca",lang:"it_IT",localService:true,voiceURI:"luca"}];
   const it=voicesFor(list,"it");
-  assert.deepEqual(it.map(v=>v.id),["alice","luca","g-it"]);
+  assert.deepEqual(it.map(v=>v.id),["luca","alice","g-it"]);   /* a parità di qualità, prima la voce maschile */
   assert.equal(it[2].local,false);
   assert.deepEqual(voicesFor(list,"en").map(v=>v.id),["daniel"]);
   assert.deepEqual(voicesFor(null,"it"),[]);
@@ -215,4 +215,11 @@ test("lettore: ritmo da racconto e velocità applicata alla voce",async()=>{
   assert.equal(seen.at(-1).text,"Sisto quarto.","la voce legge il testo per la pronuncia");
   assert.ok(Math.abs(seen.at(-1).rate-1.2*NARRATIVE_RATE)<1e-9);
   p.stop();
+});
+
+test("voci: a parità di qualità la voce maschile, ma la qualità viene prima",async()=>{
+  const {male}=await import("../js/voice.js");
+  assert.equal(male("Luca (Enhanced)"),1);assert.equal(male("Daniel"),1);assert.equal(male("Alice"),0);
+  const list=[{name:"Alice (Premium)",lang:"it-IT",localService:true,voiceURI:"a"},{name:"Luca",lang:"it-IT",localService:true,voiceURI:"l"},{name:"Luca (Enhanced)",lang:"it-IT",localService:true,voiceURI:"le"}];
+  assert.deepEqual(voicesFor(list,"it").map(v=>v.id),["le","a","l"]);
 });
