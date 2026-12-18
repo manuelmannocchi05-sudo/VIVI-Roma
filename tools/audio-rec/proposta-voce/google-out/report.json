@@ -1,0 +1,9 @@
+{
+ "run": 1,
+ "voci": {},
+ "file": [],
+ "caratteri": 0,
+ "errori": [
+  "Secret GOOGLE_TTS_KEY mancante: nessuna chiamata eseguita."
+ ]
+}
