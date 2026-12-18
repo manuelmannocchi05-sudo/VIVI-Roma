@@ -1,0 +1,31 @@
+# Campioni voce Google (Chirp 3 HD). Gira solo sul branch vivi-travel-companion, quando cambia la richiesta
+# (tools/audio-rec/proposta-voce/google.json). La chiave sta nel secret GOOGLE_TTS_KEY, mai nei file.
+# Non tocca le audioguide: scrive solo in tools/audio-rec/proposta-voce/google-out/.
+name: Campioni voce Google
+on:
+  push:
+    branches: [vivi-travel-companion]
+    paths: [tools/audio-rec/proposta-voce/google.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: voce-google
+jobs:
+  campioni:
+    if: github.ref == 'refs/heads/vivi-travel-companion'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Genera i campioni
+        env:
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+        run: python3 -u tools/audio-rec/proposta-voce/google_campioni.py
+      - name: Commit dei campioni
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- tools/audio-rec/proposta-voce/google-out
+          git diff --cached --quiet || git commit -m "Voce: campioni Google Chirp 3 HD (automatico)"
+          git push origin HEAD:refs/heads/vivi-travel-companion
