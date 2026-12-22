@@ -28,6 +28,7 @@ const PACE={slow:{max:3,budget:240},balanced:{max:4,budget:330},full:{max:5,budg
    zone: distanza massima di ogni tappa dal luogo di partenza della giornata (la giornata resta in una zona).
    day: somma massima delle tratte di una giornata. */
 const WALK={low:{leg:1.2,zone:1.4,day:3.0},medium:{leg:1.8,zone:2.0,day:5.0},high:{leg:2.2,zone:2.6,day:7.0}};
+/* Con «cammino poco» una giornata intera arriva comunque a 3 tappe vicine tra loro (la mezza giornata a 2): vedi config(). */
 const MIN_STOPS=2;          /* tappe desiderate per giornata (obiettivo, non obbligo: il tempo di visita viene prima) */
 const MAJOR_MINS=180;       /* visita da mezza giornata (es. Musei Vaticani): accanto, solo tappe leggere */
 const HEAVY_MINS=90;        /* visita impegnativa (o museo a pagamento da almeno un'ora): mai accanto a una visita da mezza giornata */
@@ -70,7 +71,7 @@ function config(a){
   const base=PACE[a.pace]||PACE.balanced;
   let max=base.max,budget=base.budget;
   if(d.half){max=Math.min(max,a.pace==="slow"?2:3);budget=Math.round(budget*.55);}
-  if(a.walking==="low"){max=Math.max(2,max-1);budget=Math.round(budget*.85);}
+  if(a.walking==="low"){max=Math.max(d.half?2:3,max-1);budget=Math.round(budget*.85);}
   const w=WALK[a.walking]||WALK.medium;
   const walk=d.half?{leg:w.leg,zone:w.zone*0.75,day:w.day*0.55}:w;   /* mezza giornata: zona più raccolta */
   return {days:d.days,max,budget,half:!!d.half,walk};

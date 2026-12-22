@@ -564,6 +564,7 @@ function renderCover(plan,a){
     for(let round=0;round<4&&pick.length<2;round++)for(const d of pool){if(pick.length>=2)break;const x=d.find(s=>!used.has(s.id));if(x){used.add(x.id);pick.push(x);}}
     pick.forEach((x,k)=>{const f=el("figure",{class:"thm-tile t"+k},el("figcaption",{lang:"it",text:x.name}));
       lazyLoad(f,()=>{f.style.backgroundColor=PHOTOS[x.id].color;f.prepend(photoImg(PHOTOS[x.id],"",520));});mos.append(f);});
+    mos.classList.toggle("is-one",pick.length===1);$("#tripHero").classList.toggle("no-mosaic",!pick.length);
   }
 }
 /* Titolo della copertina nello stile dello slogan: «Roma *per due*», «La tua Roma, *a modo tuo*».

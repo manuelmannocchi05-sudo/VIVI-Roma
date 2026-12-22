@@ -27,7 +27,7 @@ export default {
   "xp.live.cta":"Guarda un viaggio di esempio",
   "xp.voice.k":"Audioguide",
   "xp.voice.t":"Roma raccontata, in italiano e in inglese",
-  "xp.voice.p":"77 audioguide con voce registrata: ascolto rapido, versione completa e curiosità. Premi Play e parte subito.",
+  "xp.voice.p":"77 audioguide: ascolto rapido, versione completa e curiosità. Premi Play e parte subito.",
   "xp.voice.cta":"Ascolta Roma",
   "hp.t1":"Luoghi da",
   "hp.t2":"scoprire",

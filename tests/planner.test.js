@@ -135,3 +135,10 @@ test("budget: è un tetto, mai superato con budget contenuto o equilibrato; ness
     assert.ok(spend<=q.max+1e-9,JSON.stringify(a)+": spesa "+spend+" oltre il limite "+q.max);
   }
 });
+
+test("«cammino poco» e ritmo lento: un giorno intero arriva a tre tappe, la mezza giornata resta a due",async()=>{
+  const {buildItinerary:build}=await import("../js/planner.js");
+  const a={company:"couple",familiarity:"first",interests:["history"],mood:["iconic"],pace:"slow",walking:"low",budget:"low",days:null};
+  assert.equal(build({...a,duration:"one"}).days[0].stops.length,3);
+  assert.equal(build({...a,duration:"half"}).days[0].stops.length,2);
+});
