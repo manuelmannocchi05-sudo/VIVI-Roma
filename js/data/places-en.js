@@ -326,13 +326,9 @@ export const TEXT={
 "2 € per entrare nell'area vicino alla vasca (turisti e non residenti). Gratis per i residenti a Roma e nella Città metropolitana, per i bambini fino a 5 anni e per le persone con disabilità con accompagnatore.": "€2 to enter the area next to the basin (visitors and non-residents). Free for residents of Rome and its Metropolitan City, children up to 5 and people with disabilities with a companion.",
 "Biglietto richiesto tutti i giorni dalle 9 alle 22; l'orario può cambiare per manutenzione o ordine pubblico.": "Ticket required daily from 9 am to 10 pm; times may change for maintenance or public order.",
 "Biglietto online, negli Infopoint turistici o all'ingresso (solo con carta).": "Ticket online, at tourist Infopoints or at the entrance (card only).",
-"20 € intero, 25 € con la prenotazione online «salta la fila»; ridotto 10 € (15 € online). Dal 1° gennaio 2027: 22 € intero, 27 € online. Gratis l'ultima domenica del mese e per i bambini sotto i 7 anni.": "€20 full price, €25 with online skip-the-line booking; reduced €10 (€15 online). From 1 January 2027: €22 full price, €27 online. Free on the last Sunday of the month and for children under 7.",
 "Lunedì–sabato 8–20, ultimo ingresso alle 18; ultima domenica del mese 9–14, ultimo ingresso alle 12.30.": "Monday to Saturday 8 am to 8 pm, last entry 6 pm; last Sunday of the month 9 am to 2 pm, last entry 12:30 pm.",
 "Cerca i due dischi di porfido tra l'obelisco e le fontane: da lì le quattro file di colonne si allineano e il colonnato sembra fatto di una sola fila.": "Look for the two porphyry discs between the obelisk and the fountains: from there the four rows of columns line up and the colonnade seems to be a single row.",
 "Sulla terrazza più alta, sotto l'angelo di bronzo, c'è la campana della Misericordia: un tempo suonava per annunciare le esecuzioni.": "On the highest terrace, beneath the bronze angel, hangs the Bell of Mercy: it once rang to announce executions.",
-"18 € intero (dal 1° luglio 2026), 2 € ridotto; gratuito per i minori di 18 anni e le gratuità di legge. Il primo lunedì del mese (fino a dicembre 2026) apertura pomeridiana a 5 €.": "€18 full price (since 1 July 2026), €2 reduced; free for under-18s and other legal exemptions. On the first Monday of the month (until December 2026) afternoon opening at €5.",
-"Martedì–domenica 9–19.30, ultimo ingresso alle 18.30. Primo lunedì del mese 14–20 (fino a dicembre 2026).": "Tuesday to Sunday 9 am to 7:30 pm, last entry 6:30 pm. First Monday of the month 2 pm to 8 pm (until December 2026).",
-"Lunedì (tranne il primo del mese), 1° gennaio e 25 dicembre.": "Mondays (except the first of the month), 1 January and 25 December.",
 "15 € intero senza mostre (9,50 € ridotto); con le mostre in corso la tariffa sale. Gratuito per i residenti a Roma e nella Città metropolitana.": "€15 full price without exhibitions (€9.50 reduced); higher with current exhibitions. Free for residents of Rome and its Metropolitan City.",
 "15 € intero, 9,50 € ridotto per i non residenti (senza mostre). Gratuito per i residenti a Roma e nella Città metropolitana.": "€15 full price, €9.50 reduced for non-residents (without exhibitions). Free for residents of Rome and its Metropolitan City.",
 "14 € intero, 8,50 € ridotto per i non residenti (solo museo); con le mostre la tariffa sale. Gratuito per i residenti a Roma e nella Città metropolitana.": "€14 full price, €8.50 reduced for non-residents (museum only); higher with exhibitions. Free for residents of Rome and its Metropolitan City.",
@@ -378,7 +374,11 @@ export const TEXT={
 "Mercoledì, 1° gennaio, Pasqua, 25 dicembre e un periodo di manutenzione tra fine gennaio e metà febbraio.": "Wednesdays, 1 January, Easter, 25 December and a maintenance period between late January and mid-February.",
 "Visita solo guidata, con prenotazione online richiesta sul sito ufficiale.": "Guided visits only; online booking required on the official website.",
 "Lunedì–sabato 7–14; martedì e venerdì orario prolungato fino alle 19.": "Monday to Saturday 7 am to 2 pm; on Tuesdays and Fridays it stays open until 7 pm.",
-"Domenica.": "Sundays."
+"Domenica.": "Sundays.",
+"Dal 1° gennaio 2027: 22 € intero, 27 € con la prenotazione online «salta la fila»; ridotto 10 € (15 € online). Fino al 31 dicembre 2026: 20 € intero, 25 € online. Gratis l'ultima domenica del mese e per i bambini sotto i 7 anni.": "From 1 January 2027: €22 full price, €27 with online skip-the-line booking; reduced €10 (€15 online). Until 31 December 2026: €20 full price, €25 online. Free on the last Sunday of the month and for children under 7.",
+"18 € intero fino al 31 gennaio 2027, 20 € dal 1° febbraio 2027; 2 € per i giovani dai 18 ai 25 anni; gratuito per i minori di 18 anni e le gratuità di legge.": "€18 full price until 31 January 2027, €20 from 1 February 2027; €2 for young people aged 18 to 25; free for under-18s and other legal exemptions.",
+"Martedì–domenica 9–19.30, ultimo ingresso alle 18.30.": "Tuesday to Sunday 9 am to 7:30 pm, last entry 6:30 pm.",
+"Lunedì, 1° gennaio e 25 dicembre, salvo aperture straordinarie.": "Mondays, 1 January and 25 December, except for special openings."
 };
 export const GLOSS={
 "colosseo": "The Colosseum",

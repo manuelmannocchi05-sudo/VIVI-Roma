@@ -1,0 +1,27 @@
+{
+ "castel": {
+  "set": {
+   "cost": [
+    "18 € intero fino al 31 gennaio 2027, 20 € dal 1° febbraio 2027; 2 € per i giovani dai 18 ai 25 anni; gratuito per i minori di 18 anni e le gratuità di legge.",
+    "€18 full price until 31 January 2027, €20 from 1 February 2027; €2 for young people aged 18 to 25; free for under-18s and other legal exemptions."
+   ],
+   "hours": [
+    "Martedì–domenica 9–19.30, ultimo ingresso alle 18.30.",
+    "Tuesday to Sunday 9 am to 7:30 pm, last entry 6:30 pm."
+   ],
+   "closed": [
+    "Lunedì, 1° gennaio e 25 dicembre, salvo aperture straordinarie.",
+    "Mondays, 1 January and 25 December, except for special openings."
+   ],
+   "checked": "2026-12-29"
+  }
+ },
+ "vaticani": {
+  "set": {
+   "cost": [
+    "Dal 1° gennaio 2027: 22 € intero, 27 € con la prenotazione online «salta la fila»; ridotto 10 € (15 € online). Fino al 31 dicembre 2026: 20 € intero, 25 € online. Gratis l'ultima domenica del mese e per i bambini sotto i 7 anni.",
+    "From 1 January 2027: €22 full price, €27 with online skip-the-line booking; reduced €10 (€15 online). Until 31 December 2026: €20 full price, €25 online. Free on the last Sunday of the month and for children under 7."
+   ]
+  }
+ }
+}
