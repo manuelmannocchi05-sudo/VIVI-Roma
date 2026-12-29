@@ -1,7 +1,7 @@
 /* VIVI Roma — interfaccia: quiz, risultati, foto, mappa, navigazione. */
 import {PLACES,buildItinerary,restoreItinerary} from "./planner.js";
 import {createStore,tripFromPlan,tripTitle,MAX_TRIPS,NAME_MAX,shareUrl,shareText,decodeShare,applyExtra} from "./trips.js";
-import {closedOn,conflicts,betterOrder,dateOf,cleanStart,localDate} from "./calendar.js";
+import {RULES,closedOn,conflicts,betterOrder,dateOf,cleanStart,localDate} from "./calendar.js";
 import {activeSteps,STEPS,QUIZ,moodsOf,engineAnswers} from "./quiz-data.js";
 import {loadLang,t,getLang,setLang,detectLang,onLangChange,locale,num1,numHalf,qText,optText,stepText,moodLabels,answerLabel,durationLabel,paceLabel,placeText,placeGloss,areaText,foodTip,applyStatic} from "./i18n.js";
 import {PHOTOS} from "./data/photos.js";
@@ -649,6 +649,28 @@ const dfmt=(d,o)=>d?new Date(d+"T00:00:00Z").toLocaleDateString(locale(),{timeZo
 const longDate=d=>dfmt(d,{weekday:"long",day:"numeric",month:"long"});
 const shortDate=d=>dfmt(d,{weekday:"short",day:"numeric",month:"short"});
 const shutOn=(p,di)=>state.plan&&state.plan.start?closedOn(p.id,dateOf(state.plan.start,di)):null;
+/* giornata di oggi secondo la data di partenza; -1 fuori dal viaggio o senza data */
+const todayIndex=plan=>plan&&plan.start?plan.days.findIndex((_,i)=>dateOf(plan.start,i)===localDate()):-1;
+/* «Tra 6 giorni», «Domani», «In corso»: per la raccolta dei viaggi e la scheda della data */
+function countdown(plan){
+  if(!plan.start)return "";
+  if(todayIndex(plan)>=0)return t("when.now",{n:todayIndex(plan)+1,total:plan.days.length});
+  const n=Math.round((Date.parse(plan.start)-Date.parse(localDate()))/864e5);
+  return n<0?t("when.past"):n===1?t("when.tomorrow"):t("when.in",{n});
+}
+/* Aggiunge il viaggio al calendario: un evento per giornata, con le tappe in ordine (js/ics.js) */
+function toCalendar(){
+  const plan=state.plan;if(!plan||!plan.start)return;
+  import("./ics.js").then(({tripIcs})=>{
+    const url=shareUrl(location.href,state.answers,plan),total=plan.days.length;
+    const ev=plan.days.map((d,i)=>({date:dateOf(plan.start,i),next:dateOf(plan.start,i+1),url,
+      title:"VIVI Roma · "+(total>1?t("res.day",{n:i+1})+": ":"")+dayTitle(d),
+      text:d.stops.map((s,k)=>(k+1)+". "+s.name+(shutOn(s,i)==="full"?" ("+t("when.shutTag")+")":"")).join("\n")+"\n\n"+t("share.check")}));
+    const a=el("a",{href:URL.createObjectURL(new Blob([tripIcs(ev,{id:state.savedId||"v"+plan.start})],{type:"text/calendar;charset=utf-8"})),download:"VIVI-Roma-"+plan.start+".ics"});
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    toast(t("when.calDone"));
+  }).catch(()=>toast(t("edit.loadErr")));
+}
 const planIds=()=>state.plan.days.map(d=>d.stops.map(s=>s.id));
 /* Viaggio aperto da un link e poi modificato: l'indirizzo non riporta più al viaggio originale, così una ricarica conserva le modifiche. */
 function leaveLink(){if(/[#&]itinerario=/.test(location.hash))history.replaceState(history.state,"","#itinerario");}
@@ -689,11 +711,12 @@ function renderWhen(){
   box.replaceChildren(...[
     el("div",{class:"wh-head"},el("span",{class:"wh-ico","aria-hidden":"true"},icon("calendar")),
       el("div",null,el("label",{class:"wh-t",for:"whenDate",text:t("when.title")}),
-        el("p",{class:"wh-s",id:"whenText",text:!start?t("when.text"):n>1?t("when.range",{from:longDate(start),to:longDate(dateOf(start,n-1))}):longDate(start)}))),
+        el("p",{class:"wh-s",id:"whenText",text:!start?t("when.text"):(n>1?t("when.range",{from:longDate(start),to:longDate(dateOf(start,n-1))}):longDate(start))+" · "+countdown(state.plan)}))),
     el("div",{class:"wh-field"},input,start?el("button",{type:"button",class:"wh-clear",onclick:()=>setStart(null)},t("when.clear")):null),
     start&&!all.length?el("p",{class:"wh-ok"},icon("check"),el("span",{text:t("when.ok")})):null,
     all.length?el("ul",{class:"wh-list"},full.concat(part).map(row)):null,
     better?el("button",{type:"button",class:"btn btn-red wh-fix",onclick:()=>reorderDays(better.order)},t(better.after<100?"when.fix":"when.fixSome")):null,
+    start?el("button",{type:"button",class:"btn btn-line wh-cal",onclick:toCalendar},icon("calendar"),el("span",{text:t("when.cal")})):null,
     start?el("p",{class:"wh-note",text:t("when.note")}):null].filter(Boolean));
   if(focus)$("#whenDate").focus({preventScroll:true});
 }
@@ -844,6 +867,9 @@ function whyOf(p){
   if(state.answers.familiarity==="often"&&p.cats.includes("hidden"))why.push(t("why.hidden"));
   return why;
 }
+/* giorno della settimana di chiusura («lunedì»), solo se il luogo chiude per intero */
+const weeklyClosed=p=>{const r=RULES[p.id];return r&&r.w&&!r.part?new Date(Date.UTC(2027,0,3+r.w[0])).toLocaleDateString(locale(),{weekday:"long",timeZone:"UTC"}):null;};
+const closedToday=p=>closedOn(p.id,localDate())==="full";
 function essentials(p,di=-1){
   const date=di>=0&&state.plan&&state.plan.start?dateOf(state.plan.start,di):null,shut=date?closedOn(p.id,date):null;
   const bk=bookingLabel(p.booking);
@@ -853,7 +879,7 @@ function essentials(p,di=-1){
     bk?el("li",{class:"ess ess-book"},icon("ticket"),bk):null,
     /* con la data del viaggio: solo se quel giorno è davvero chiuso; senza data: i giorni di chiusura */
     date?(shut?el("li",{class:"ess ess-closed"},icon("closed"),t(shut==="full"?"when.shut":"when.part",{date:longDate(date)})):null)
-      :p.closed?el("li",{class:"ess ess-closed"},icon("closed"),t("info.closed")+": "+placeText(p.closed)):null);
+      :weeklyClosed(p)?el("li",{class:"ess"},icon("calendar"),t("info.closedOn",{date:weeklyClosed(p)})):null);
 }
 /* Approfondimento della tappa: nella scheda (dal basso o di lato) e, in stampa, sotto ogni tappa. */
 function stopDetail(p){
@@ -978,6 +1004,7 @@ function initTripMotion(){
 /* «Inizia il viaggio»: la tappa corrente della giornata (all'inizio la prima) diventa quella attiva e si apre la sua scheda */
 function startTrip(){
   if(!state.plan)return;
+  const td=todayIndex(state.plan);if(td>=0&&td!==state.active)showDay(td);   /* viaggio con data: si parte dalla giornata di oggi */
   const di=state.active,i=state.cur?state.cur[di]||0:0;
   setCurrent(di,i);
   navigate("live");   /* VIVI Live: il compagno di viaggio durante la visita */
@@ -1147,12 +1174,18 @@ function sheetFacts(p){
     p.booking?tile("ticket",t("fact.booking"),t("fact.book."+p.booking),"bk-"+p.booking):null,
     tile("sun",t("fact.when"),placeText(p.when)));
 }
+/* Avviso in cima alla scheda: chiuso nel giorno del viaggio oppure, senza data, chiuso oggi */
+function sheetShut(p,di){
+  const date=di>=0&&state.plan.start?dateOf(state.plan.start,di):localDate(),k=closedOn(p.id,date);
+  if(!k||(k==="part"&&!(di>=0&&state.plan.start)))return null;
+  return el("p",{class:"sh-shut"},icon("closed"),el("span",{text:date===localDate()?t(k==="full"?"when.shutToday":"when.partToday"):t(k==="full"?"when.shut":"when.part",{date:longDate(date)})}));
+}
 function sheetPractical(p){
   const rows=[];
   const row=(ic,label,text,cls)=>{if(text)rows.push(el("div",{class:"sp-row"+(cls?" "+cls:"")},icon(ic),el("dt",{text:label}),el("dd",{text})));};
   const hours=placeText(p.hours||p.hoursNote);
   row("clock",t("info.hours"),hours);
-  if(p.closed)row("closed",t("info.closed"),placeText(p.closed),"sp-closed");
+  if(p.closed)row("closed",t("info.closedDays"),placeText(p.closed));
   row("coin",t("sheet.tickets"),placeText(p.cost));
   row("ticket",t("info.booking"),placeText(p.bookingNote));
   const box=el("div",{class:"practical sh-practical"},rows.length?el("dl",{class:"sp-list"},rows):null);
@@ -1241,6 +1274,7 @@ function placeSheet(p,ctx){
     stepper,
     el("div",{class:"sh-main"},
       actions,
+      sheetShut(p,di),
       sheetFacts(p),
       /* ordine della scheda: in breve → chicca e consiglio → storia → audioguida → informazioni pratiche → link */
       (p.chicca||p.consiglio)?el("div",{class:"sh-tips"},
@@ -1439,7 +1473,7 @@ function renderMapSheet(){
       el("button",{type:"button",class:"ms-btn ms-listen",onclick:()=>listen(p.id,"full"),"aria-label":t("voice.listenAria",{name:p.name})},icon("headphones"),el("span",{text:t("voice.listen")})),
       el("button",{type:"button",class:"ms-btn ms-open",onclick:()=>openStop(di,i)},icon("info"),el("span",{text:t("map.fullCard")}))),
     big,
-    essentials(p),
+    essentials(p,di),
     el("div",{class:"ms-nav"},nav(i-1,"",""+"ms-prev"),el("span",{class:"ms-pos",text:t("cur.label",{n:i+1,total:n})}),nav(i+1,"","ms-next")));
   $(".ms-prev",card).append(icon("chevL"),el("span",{text:t("map.prevShort")}));
   $(".ms-next",card).append(el("span",{text:t("map.nextShort")}),icon("chevR"));
@@ -1979,6 +2013,7 @@ function exCard(p,k){
         el("strong",{class:"exc-name",lang:"it",text:p.name}),
         el("span",{class:"exc-meta",text:areaText(p.area)+(p.time?" · "+p.time:"")}),
         el("span",{class:"exc-tags"},
+          closedToday(p)?el("span",{class:"exc-tag exc-shut"},icon("closed"),el("span",{text:t("ex.shutToday")})):null,
           p.fee==="free"?el("span",{class:"exc-tag exc-free"},icon("ticket"),el("span",{text:t("ex.freeTag")})):null,
           el("span",{class:"exc-tag"},icon("headphones"),el("span",{text:t("ex.audioTag")}))))));
 }
@@ -2124,6 +2159,7 @@ function tripCard(trip,last,feature){
         el("h3",null,el("button",{type:"button",class:"tc-open",onclick:()=>openTrip(trip.id)},name)),
         el("p",{class:"tc-theme",text:coverTheme(a)})),
       el("div",{class:"tc-body"},
+        plan.start?el("p",{class:"tc-when"},icon("calendar"),el("span",{text:(plan.days.length>1?shortDate(plan.start)+" – "+shortDate(dateOf(plan.start,plan.days.length-1)):longDate(plan.start))+" · "+countdown(plan)})):null,
         prog,
         /* le giornate a colpo d'occhio: la zona di partenza di ciascuna (dati dell'itinerario) */
         plan.days.length>1?el("ol",{class:"tc-days","aria-label":t("trips.daysAria")},plan.days.map((d,k)=>el("li",null,
@@ -2235,7 +2271,7 @@ function openTrip(id,opts){
   const plan=restorePlan(state.answers,trip.days,trip.extra);plan.start=trip.start||null;
   showPlan(plan,{savedId:trip.id,source:"saved",orig:trip.orig||null,status:[["status.reopened"]].concat(plan.missing.length?[["status.missing",{n:plan.missing.length}]]:[])});
   setLast(trip.id);
-  if(opts&&opts.live)navigate("live");
+  if(opts&&opts.live){const td=todayIndex(state.plan);if(td>=0&&td!==state.active)showDay(td);navigate("live");}
   else if(!opts||opts.open!==false)openItinerary();
 }
 function confirmDialog(text,{title="dlg.delete.title",ok="dlg.delete"}={}){

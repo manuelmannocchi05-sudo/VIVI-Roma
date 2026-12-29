@@ -208,7 +208,7 @@ function dayList(x,dp,tp){
   const {el}=C;
   return el("section",{class:"lv-day","aria-labelledby":"lvDayT"},
     el("div",{class:"lv-day-head"},
-      el("h3",{id:"lvDayT",text:t("live.today")}),
+      el("h3",{id:"lvDayT",text:t("live.list")}),
       el("p",{text:t("live.tripProg",{done:tp.done,total:tp.total})})),
     el("ol",{class:"lv-list"},x.m.days[x.di].map((id,i)=>{
       const p=placeOf(id),done=isDone(x.visited,x.di,i),cur=i===x.cur;

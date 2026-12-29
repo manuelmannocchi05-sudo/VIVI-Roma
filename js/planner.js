@@ -14,7 +14,7 @@
 import {PLACES} from "./data/places.js";
 
 const CENTER={lat:41.8986,lng:12.4769};          /* Pantheon: riferimento per i luoghi periferici */
-const EXCLUSIVE=[["testaccio","mercato"],["trastevere","smtrastevere"],["campidoglio","capitolini"]];   /* stesso punto: non proporre entrambi */
+const EXCLUSIVE=[["testaccio","mercato"],["trastevere","smtrastevere"]];   /* stesso punto: non proporre entrambi */
 const DURATIONS={half:{days:1,half:true},one:{days:1}};   /* "multi": numero di giorni scelto (da 2 a 7) in a.days */
 /* Peso di spesa: 0 libero · 0,5 parzialmente a pagamento o da verificare · 1 a pagamento. Nessun prezzo viene mostrato. */
 const COST_UNITS={free:0,mixed:.5,verify:.5,paid:1};
@@ -287,6 +287,26 @@ function repairBudget(groups,pool,a,cfg){
   }
 }
 
+/* Luoghi uno accanto all'altro (piazza del Campidoglio e Musei Capitolini): se sono finiti in giornate diverse,
+   la piazza passa nella giornata del museo. Distanza nulla: la camminata non cambia. Se nella giornata del museo non c'è posto
+   (tappe o tempo), si scambia con la tappa meno pertinente che sta comoda nell'altra giornata; altrimenti resta tutto com'è. */
+const PAIRS=[["campidoglio","capitolini"]];
+function joinPairs(groups,cfg){
+  for(const [small,big] of PAIRS){
+    const at=id=>groups.findIndex(g=>g.some(r=>r.p.id===id)),x=at(small),y=at(big);
+    if(x<0||y<0||x===y)continue;
+    const r=groups[x].find(q=>q.p.id===small),from=groups[x].filter(q=>q!==r),to=groups[y];
+    if(from.length>=MIN_STOPS&&to.length<cfg.max&&fitsTime(to,r.p,cfg)){groups[x]=from;groups[y]=to.concat(r);continue;}
+    const ok=(list,p)=>fitsTime(list,p,cfg)&&Math.min(...list.map(q=>km(q.p,p)))<=cfg.walk.leg;
+    const cand=to.filter(q=>q.p.id!==big).sort((m,n)=>m.score-n.score).find(q=>{
+      const rest=to.filter(z=>z!==q);
+      if(!ok(from,q.p)||!fitsTime(rest,r.p,cfg))return false;
+      return pathLength(bestOrder(from.concat(q)))<=cfg.walk.day&&pathLength(bestOrder(rest.concat(r)))<=cfg.walk.day;
+    });
+    if(cand){groups[x]=from.concat(cand);groups[y]=to.filter(z=>z!==cand).concat(r);}
+  }
+}
+
 function buildItinerary(a){
   const cfg=config(a);
   let pool=PLACES.map(p=>({p,score:scorePlace(p,a),matches:matchesOf(p,a)}))
@@ -305,6 +325,7 @@ function buildItinerary(a){
     groups.push(day);
   }
   repairBudget(groups,pool,a,cfg);
+  joinPairs(groups,cfg);
   const avg=g=>g.reduce((s,x)=>s+x.score,0)/g.length;
   const ordered=groups.map(g=>bestOrder(g,a)).sort((x,y)=>avg(y)-avg(x));
   return finalize(ordered,a,cfg);

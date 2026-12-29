@@ -2,9 +2,9 @@
    Niente account e niente server: gli itinerari restano nel browser di questo dispositivo (localStorage).
    Si salvano le risposte del quiz e l'elenco delle tappe per giornata; schede, prezzi e orari
    vengono ricostruiti dal catalogo attuale quando l'itinerario viene riaperto. */
-import {cleanStart} from "./calendar.js";
+import {cleanStart,dateOf} from "./calendar.js";
 import {QUIZ,WALK_OPTS} from "./quiz-data.js";
-import {t,durationLabel} from "./i18n.js";
+import {t,durationLabel,locale} from "./i18n.js";
 import {timeRange} from "./planner.js";
 
 export const STORE_KEY="vivi-roma:viaggi:v1";
@@ -219,7 +219,8 @@ export function shareText(a,plan,url){
   const lines=[t("share.title",{title:tripTitle(a)})];
   plan.days.forEach((d,i)=>{
     lines.push("");
-    lines.push(plan.days.length===1?t("share.single"):t("res.day",{n:i+1}));
+    const date=plan.start?new Date(dateOf(plan.start,i)+"T00:00:00Z").toLocaleDateString(locale(),{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}):"";
+    lines.push((plan.days.length===1?t("share.single"):t("res.day",{n:i+1}))+(date?" · "+date:""));
     d.stops.forEach((s,k)=>lines.push((k+1)+". "+s.name));
   });
   lines.push("",t("share.check"));

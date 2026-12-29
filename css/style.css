@@ -4113,3 +4113,10 @@ html.quiz-open .vmini{display:none}
 .wh-note{margin:12px 0 0;font-size:.78rem;line-height:1.45;color:var(--grey-d)}
 .dp-free.dp-shut{background:#FBEDEA;color:#8F2418}
 @media print{.when-card{display:none!important}}
+.wh-cal{width:100%;margin-top:12px;gap:8px}
+.wh-cal .ico svg{width:18px;height:18px}
+.sh-shut{display:flex;gap:10px;align-items:center;padding:13px 16px;border-radius:16px;background:#FBEDEA;color:#8F2418;font-weight:700;font-size:.95rem;line-height:1.35}
+.sh-shut .ico svg{display:block;width:19px;height:19px}
+.exc-tag.exc-shut{background:#8F2418;color:#fff}
+.tc-when{display:flex;gap:8px;align-items:center;margin:0 0 14px;font-size:.88rem;font-weight:700;color:var(--petrol-d)}
+.tc-when .ico svg{display:block;width:17px;height:17px;color:var(--petrol)}
