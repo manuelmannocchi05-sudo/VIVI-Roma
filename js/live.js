@@ -5,6 +5,7 @@
    Non è un chatbot generativo e non conosce dati in tempo reale: niente meteo, orari del tramonto,
    traffico o tempi a piedi. Le distanze sono in linea d'aria, i tempi sono stime della guida.
    Ogni proposta contiene il nuovo modello del viaggio: si applica solo se l'utente la accetta. */
+import {RULES,closedOn,localDate} from "./calendar.js";
 import {PLACES,EXCLUSIVE,km,timeRange,config,scorePlace,spendOf,budgetQuota,units} from "./planner.js";
 import {cloneModel,addStop,removeStop,replaceStop,moveToDay,addBreak,setMins,recalcRest,stopMins,dayStats,midMins,placeOf,
   MAX_STOPS} from "./editor.js";
@@ -87,6 +88,7 @@ export function tripSummary(model,visited){
    («verifica prima di andare»): il testo può avere eccezioni (es. «tranne l'ultima del mese»). */
 const WEEKDAYS=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
 export function closedHint(p,now=new Date()){
+  if(p&&RULES[p.id])return closedOn(p.id,localDate(now))==="full";   /* regole precise: domeniche speciali, festività, aperture straordinarie */
   if(!p||!p.closed||!p.checked)return false;
   const d=WEEKDAYS[now.getDay()],txt=String(p.closed).toLowerCase();
   return txt.includes(d)||txt.includes(d.replace("ì","i"));

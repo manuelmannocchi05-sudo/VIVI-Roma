@@ -2,6 +2,7 @@
    Niente account e niente server: gli itinerari restano nel browser di questo dispositivo (localStorage).
    Si salvano le risposte del quiz e l'elenco delle tappe per giornata; schede, prezzi e orari
    vengono ricostruiti dal catalogo attuale quando l'itinerario viene riaperto. */
+import {cleanStart} from "./calendar.js";
 import {QUIZ,WALK_OPTS} from "./quiz-data.js";
 import {t,durationLabel} from "./i18n.js";
 import {timeRange} from "./planner.js";
@@ -76,10 +77,10 @@ export function tripTitle(a){
 }
 export function tripFromPlan(a,plan,now=new Date(),{orig=null}={}){
   const days=plan.days.map(d=>d.stops.map(s=>s.id));
-  const extra=cleanExtra(plan.extra,days),o=orig?cleanDays(orig):null;
+  const extra=cleanExtra(plan.extra,days),o=orig?cleanDays(orig):null,start=cleanStart(plan.start);
   return {v:SCHEMA,id:"t"+now.getTime().toString(36)+Math.random().toString(36).slice(2,6),savedAt:now.toISOString(),
     title:tripTitle(a),answers:cleanAnswers(a)||{...a,interests:[...a.interests],mood:[].concat(a.mood||[])},days,
-    ...(extra?{extra}:{}),...(o&&JSON.stringify(o)!==JSON.stringify(days)?{orig:o}:{})};
+    ...(start?{start}:{}),...(extra?{extra}:{}),...(o&&JSON.stringify(o)!==JSON.stringify(days)?{orig:o}:{})};
 }
 /* Titolo scelto dall'utente: testo semplice, una riga, al massimo NAME_MAX caratteri. Vuoto = titolo automatico. */
 export const NAME_MAX=60;
@@ -99,9 +100,9 @@ export function createStore(storage){
       const trips=(Array.isArray(data.trips)?data.trips:[]).map(t=>{
         const answers=cleanAnswers(t&&t.answers),days=cleanDays(t&&t.days);
         if(!answers||!days||typeof t.id!=="string")return null;
-        const name=cleanName(t.name),extra=cleanExtra(t.extra,days),orig=cleanDays(t.orig);
+        const name=cleanName(t.name),start=cleanStart(t.start),extra=cleanExtra(t.extra,days),orig=cleanDays(t.orig);
         return {v:SCHEMA,id:t.id.slice(0,40),savedAt:String(t.savedAt||""),title:String(t.title||tripTitle(answers)).slice(0,80),...(name?{name}:{}),answers,days,
-          ...(extra?{extra}:{}),...(orig?{orig}:{}),...(t.editedAt?{editedAt:String(t.editedAt).slice(0,40)}:{})};
+          ...(start?{start}:{}),...(extra?{extra}:{}),...(orig?{orig}:{}),...(t.editedAt?{editedAt:String(t.editedAt).slice(0,40)}:{})};
       }).filter(Boolean);
       return {ok:true,trips};
     }catch(e){
@@ -140,6 +141,16 @@ export function createStore(storage){
       const w=write(r.trips);
       return w.ok?{ok:true,trip}:w;
     },
+    /* Data di partenza scelta dall'utente (facoltativa): non cambia le tappe né la firma del viaggio. */
+    setStart(id,start){
+      const r=read();
+      if(!r.ok)return {ok:false,error:r.error};
+      const trip=r.trips.find(t=>t.id===id);
+      if(!trip)return {ok:false,error:"missing"};
+      const s=cleanStart(start);if(s)trip.start=s;else delete trip.start;
+      const w=write(r.trips);
+      return w.ok?{ok:true,trip}:w;
+    },
     /* Viaggio modificato (itinerario dinamico): stesse risposte, nuove tappe, pause e durate. Il primo itinerario resta in orig. */
     update(id,{days,extra=null,orig=null},now=new Date()){
       const r=read();
@@ -173,17 +184,18 @@ const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\
 const unb64=s=>decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))));
 const SHORT=["company","familiarity","duration","days","interests","mood","pace","budget","walking","kids"];   /* "kids" in coda: i link precedenti restano validi */
 /* Pause e durate scelte viaggiano in un terzo elemento: i link precedenti restano validi e le versioni precedenti lo ignorano. */
-export function encodeShare(a,days,extra=null){
-  const x=cleanExtra(extra,days);
+export function encodeShare(a,days,extra=null,start=null){
+  const x=cleanExtra(extra,days),s=cleanStart(start);
   const base=[SHORT.map(k=>k==="interests"||k==="mood"?[].concat(a[k]||[]).join(","):a[k]||""),days.map(d=>d.join(","))];
   if(x)base.push([x.brk.map(g=>g.map(b=>b.at+":"+b.kind+":"+b.mins).join(",")),Object.entries(x.mins).map(([id,m])=>id+":"+m).join(",")]);
+  if(s){if(!x)base.push(0);base.push(s);}   /* quarto elemento: data di partenza */
   return "1."+b64(JSON.stringify(base));
 }
 export function decodeShare(str){
   try{
     const m=/^1\.([A-Za-z0-9_-]{4,4000})$/.exec(str||"");
     if(!m)return null;
-    const [vals,days,ex]=JSON.parse(unb64(m[1]));
+    const [vals,days,ex,st]=JSON.parse(unb64(m[1]));
     const raw={};SHORT.forEach((k,i)=>{raw[k]=k==="interests"||k==="mood"?String(vals[i]||"").split(",").filter(Boolean):vals[i];});
     const answers=cleanAnswers(raw);
     const d=cleanDays((days||[]).map(x=>String(x).split(",").filter(Boolean)));
@@ -194,11 +206,12 @@ export function decodeShare(str){
       const mins={};String(ex[1]||"").split(",").filter(Boolean).forEach(s=>{const [id,v]=s.split(":");mins[id]=+v;});
       extra=cleanExtra({brk,mins},d);
     }
-    return extra?{answers,days:d,extra}:{answers,days:d};
+    const start=cleanStart(st);
+    return {answers,days:d,...(extra?{extra}:{}),...(start?{start}:{})};
   }catch(e){return null;}
 }
 export function shareUrl(base,a,plan){
-  return base.split("#")[0]+"#itinerario="+encodeShare(a,plan.days.map(d=>d.stops.map(s=>s.id)),plan.extra||null);
+  return base.split("#")[0]+"#itinerario="+encodeShare(a,plan.days.map(d=>d.stops.map(s=>s.id)),plan.extra||null,plan.start||null);
 }
 /* Riepilogo in testo semplice: nomi delle tappe per giornata, nessuna distanza o durata inventata. */
 /* Riepilogo in testo semplice nella lingua attiva. I nomi dei luoghi restano in italiano. */

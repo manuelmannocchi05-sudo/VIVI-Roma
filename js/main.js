@@ -1,6 +1,7 @@
 /* VIVI Roma — interfaccia: quiz, risultati, foto, mappa, navigazione. */
 import {PLACES,buildItinerary,restoreItinerary} from "./planner.js";
 import {createStore,tripFromPlan,tripTitle,MAX_TRIPS,NAME_MAX,shareUrl,shareText,decodeShare,applyExtra} from "./trips.js";
+import {closedOn,conflicts,betterOrder,dateOf,cleanStart,localDate} from "./calendar.js";
 import {activeSteps,STEPS,QUIZ,moodsOf,engineAnswers} from "./quiz-data.js";
 import {loadLang,t,getLang,setLang,detectLang,onLangChange,locale,num1,numHalf,qText,optText,stepText,moodLabels,answerLabel,durationLabel,paceLabel,placeText,placeGloss,areaText,foodTip,applyStatic} from "./i18n.js";
 import {PHOTOS} from "./data/photos.js";
@@ -484,6 +485,7 @@ function applyEdit(days,extra,{status="status.edited"}={}){
   if(!state.orig)state.orig=old.days.map(d=>d.stops.map(x=>x.id));
   const plan=restorePlan(state.answers,days,extra);
   if(!plan.days.length)return false;
+  plan.start=old.start||null;
   state.plan=plan;
   state.visited=plan.days.map(d=>d.stops.map(x=>vis.has(x.id)));
   state.cur=plan.days.map((d,di)=>{const k=d.stops.findIndex(x=>x.id===curIds[di]);return k>=0?k:0;});
@@ -492,9 +494,11 @@ function applyEdit(days,extra,{status="status.edited"}={}){
   const st=getStore();let r;
   if(state.savedId&&st.get(state.savedId))r=st.update(state.savedId,{days,extra,orig:state.orig});
   else{r=st.save(tripFromPlan(state.answers,plan,undefined,{orig:state.orig}));if(r.ok){state.savedId=r.trip.id;setLast(r.trip.id);if(!r.existing)track("trip_save");}}
-  if(r.ok)setTripStatus([[state.savedId&&status==="status.edited"?"status.edited":status]]);
-  if(r.ok&&offMod)offMod.then(m=>m&&m.refresh());   /* tappe cambiate: il download va ricontrollato */
-  else setTripStatus([["err."+(["quota","full"].includes(r.error)?r.error:"unavailable"),{max:MAX_TRIPS}]]);
+  if(r.ok){
+    setTripStatus([[status]]);
+    if(offMod)offMod.then(m=>m&&m.refresh());   /* tappe cambiate: il download va ricontrollato */
+  }else setTripStatus([["err."+(["quota","full"].includes(r.error)?r.error:"unavailable"),{max:MAX_TRIPS}]]);
+  leaveLink();
   rerenderResults();
   saveSession();renderTrips();
   return r.ok;
@@ -597,6 +601,7 @@ function renderResults(){
   const feat=(ic,x)=>el("li",null,icon(ic),el("span",{text:x}));
   $("#resFeats").replaceChildren(feat("clock",paceLabel(a.pace)),feat("walk",answerLabel("walking",a.walking)),feat("coin",answerLabel("budget",a.budget)));
   renderCover(plan,a);
+  renderWhen();
   renderOfflineCard();
   const free=all.filter(s=>s.fee==="free").length;
   const walk=plan.days.reduce((s,d)=>s+d.walkKm,0);
@@ -621,7 +626,7 @@ function renderResults(){
         const n=plan.days.length;let k=null;
         if(e.key==="ArrowRight")k=(i+1)%n;else if(e.key==="ArrowLeft")k=(i-1+n)%n;else if(e.key==="Home")k=0;else if(e.key==="End")k=n-1;
         if(k!==null){e.preventDefault();showDay(k);$("#tab-"+k).focus();}
-      }},th,el("span",{class:"tab-txt"},el("span",{class:"tab-day",text:t("res.day",{n:i+1})}),el("span",{class:"tab-area",text:areaText(d.areas[0]||"")}))));
+      }},th,el("span",{class:"tab-txt"},el("span",{class:"tab-day",text:t("res.day",{n:i+1})+(plan.start?" · "+shortDate(dateOf(plan.start,i)):"")}),el("span",{class:"tab-area",text:areaText(d.areas[0]||"")}))));
     md.append(el("button",{type:"button",class:"md-btn","data-day":String(i),"aria-pressed":"false",onclick:()=>{const was=state.mapAll,same=state.active===i;state.mapAll=false;showDay(i);if(was||same)updateMap({animate:true});}},
       el("i",{class:"md-dot","aria-hidden":"true",style:"--dc:"+DAY_COLORS[i%DAY_COLORS.length]}),t("res.day",{n:i+1})));
   });
@@ -637,6 +642,60 @@ function renderResults(){
   host.classList.toggle("is-editing",!!state.editing);
   watchTripCards();
   if(state.editing&&editMod)editMod.decorate();
+}
+/* ---------- Date del viaggio (facoltative): chiusure nei giorni scelti e riordino delle giornate ----------
+   La data resta sul dispositivo, nel viaggio salvato e nel link condiviso. Regole in js/calendar.js. */
+const dfmt=(d,o)=>d?new Date(d+"T00:00:00Z").toLocaleDateString(locale(),{timeZone:"UTC",...o}):"";
+const longDate=d=>dfmt(d,{weekday:"long",day:"numeric",month:"long"});
+const shortDate=d=>dfmt(d,{weekday:"short",day:"numeric",month:"short"});
+const shutOn=(p,di)=>state.plan&&state.plan.start?closedOn(p.id,dateOf(state.plan.start,di)):null;
+const planIds=()=>state.plan.days.map(d=>d.stops.map(s=>s.id));
+/* Viaggio aperto da un link e poi modificato: l'indirizzo non riporta più al viaggio originale, così una ricarica conserva le modifiche. */
+function leaveLink(){if(/[#&]itinerario=/.test(location.hash))history.replaceState(history.state,"","#itinerario");}
+function setStart(v){
+  const s=cleanStart(v);if(!state.plan||(state.plan.start||null)===s)return;
+  state.plan.start=s;
+  leaveLink();
+  if(state.savedId)getStore().setStart(state.savedId,s);
+  rerenderResults();saveSession();renderTrips();
+}
+function reorderDays(order){
+  const x=state.plan.extra,ids=planIds();
+  const extra=x?{...x,brk:order.map(k=>(x.brk&&x.brk[k])||[])}:null;
+  if(applyEdit(order.map(k=>ids[k]),extra))toast(t("when.reordered"));
+}
+/* Sostituisce una tappa chiusa con la migliore alternativa aperta quel giorno (stesse regole della modifica: vicinanza, interessi, budget). */
+function swapClosed(c){
+  import("./editor.js").then(E=>{
+    const m=E.makeModel(planIds(),state.plan.extra),r=E.alternatives(m,c.di,state.answers,{replace:c.i,limit:30});
+    const alt=r.list.find(x=>closedOn(x.p.id,c.date)!=="full");
+    if(!alt){toast(t("when.noAlt"));return;}
+    const n=E.replaceStop(m,c.di,c.i,alt.p.id);
+    if(!n.ok){toast(t("when.noAlt"));return;}
+    if(applyEdit(n.model.days,E.extraOf(n.model)))toast(t("when.swapped",{old:PLACES.find(p=>p.id===c.id).name,name:alt.p.name}));
+  }).catch(()=>toast(t("edit.loadErr")));
+}
+function renderWhen(){
+  const box=$("#whenCard");if(!box||!state.plan)return;
+  const start=state.plan.start||null,n=state.plan.days.length,ids=planIds(),focus=document.activeElement&&document.activeElement.id==="whenDate";
+  const input=el("input",{type:"date",id:"whenDate",class:"wh-date",min:localDate(),"aria-describedby":"whenText",onchange:e=>{const v=e.target.value;if(!v||cleanStart(v))setStart(v);}});
+  if(start)input.value=start;
+  const all=start?conflicts(ids,start):[],full=all.filter(c=>c.kind==="full"),part=all.filter(c=>c.kind==="part"),better=start?betterOrder(ids,start):null;
+  const name=c=>PLACES.find(p=>p.id===c.id).name;
+  const row=c=>el("li",{class:"wh-row"},icon("closed"),
+    el("span",{class:"wh-row-t"},el("strong",{lang:"it",text:name(c)}),el("small",{text:t(c.kind==="full"?"when.shut":"when.part",{date:longDate(c.date)})})),
+    c.kind==="full"&&!better?el("button",{type:"button",class:"wh-swap",onclick:()=>swapClosed(c),"aria-label":t("when.swapAria",{name:name(c)})},t("when.swap")):null);
+  box.classList.toggle("has-date",!!start);
+  box.replaceChildren(...[
+    el("div",{class:"wh-head"},el("span",{class:"wh-ico","aria-hidden":"true"},icon("calendar")),
+      el("div",null,el("label",{class:"wh-t",for:"whenDate",text:t("when.title")}),
+        el("p",{class:"wh-s",id:"whenText",text:!start?t("when.text"):n>1?t("when.range",{from:longDate(start),to:longDate(dateOf(start,n-1))}):longDate(start)}))),
+    el("div",{class:"wh-field"},input,start?el("button",{type:"button",class:"wh-clear",onclick:()=>setStart(null)},t("when.clear")):null),
+    start&&!all.length?el("p",{class:"wh-ok"},icon("check"),el("span",{text:t("when.ok")})):null,
+    all.length?el("ul",{class:"wh-list"},full.concat(part).map(row)):null,
+    better?el("button",{type:"button",class:"btn btn-red wh-fix",onclick:()=>reorderDays(better.order)},t(better.after<100?"when.fix":"when.fixSome")):null,
+    start?el("p",{class:"wh-note",text:t("when.note")}):null].filter(Boolean));
+  if(focus)$("#whenDate").focus({preventScroll:true});
 }
 /* Il percorso del giorno: schizzo con le tappe nella loro posizione reciproca e l'ordine di visita.
    Linee tratteggiate in linea d'aria, dichiarate come tali: non è un percorso a piedi. */
@@ -675,7 +734,7 @@ function dayProgram(day,di){
         el("span",{class:"dp-n","aria-hidden":"true",text:String(i+1)}),
         el("span",{class:"dp-t"},el("strong",{lang:"it",text:p.name}),
           el("small",{text:[areaText(p.area),p.time?t("prog.visit",{time:p.time}):""].filter(Boolean).join(" · ")})),
-        p.fee==="free"?el("span",{class:"dp-free",text:t("ex.freeTag")}):null)));
+        shutOn(p,di)==="full"?el("span",{class:"dp-free dp-shut",text:t("when.shutTag")}):p.fee==="free"?el("span",{class:"dp-free",text:t("ex.freeTag")}):null)));
   });
   return el("nav",{class:"day-prog","aria-label":t("prog.aria",{n:di+1})},
     el("p",{class:"dp-k"},el("i",{class:"dp-dot","aria-hidden":"true"}),el("span",{text:t("prog.title")}),el("small",{text:t("res.stops",{n:day.stops.length})})),
@@ -692,7 +751,7 @@ function renderDay(day,di,total){
       return via.length?t("res.dayIntroVia",{first:f.name,last:l.name,areas:listText(via,3)}):t("res.dayIntro",{first:f.name,last:l.name});})():t("res.dayIntroOne",{first:day.stops[0].name});
   const head=el("header",{class:"day-head"},
     el("div",{class:"dh-text"},
-      el("p",{class:"day-kicker",text:total===1?t("res.single"):t("res.dayOf",{n:di+1,total})}),
+      el("p",{class:"day-kicker",text:(total===1?t("res.single"):t("res.dayOf",{n:di+1,total}))+(state.plan.start?" · "+longDate(dateOf(state.plan.start,di)):"")}),
       /* titolo dalle prime zone della giornata, introduzione da prima e ultima tappa: solo dati dell'itinerario */
       el("h3",{text:dayTitle(day)}),
       el("p",{class:"areas",text:intro}),
@@ -785,13 +844,16 @@ function whyOf(p){
   if(state.answers.familiarity==="often"&&p.cats.includes("hidden"))why.push(t("why.hidden"));
   return why;
 }
-function essentials(p){
+function essentials(p,di=-1){
+  const date=di>=0&&state.plan&&state.plan.start?dateOf(state.plan.start,di):null,shut=date?closedOn(p.id,date):null;
   const bk=bookingLabel(p.booking);
   return el("ul",{class:"essentials"},
     el("li",{class:"ess"+(p.customMins?" ess-custom":"")},icon("clock"),p.customMins?t("stop.visitCustom",{min:p.customMins}):t("stop.visit",{time:p.time})),
     el("li",{class:"ess fee-"+p.fee},icon("coin"),t("fee."+p.fee)),
     bk?el("li",{class:"ess ess-book"},icon("ticket"),bk):null,
-    p.closed?el("li",{class:"ess ess-closed"},icon("closed"),t("info.closed")+": "+placeText(p.closed)):null);
+    /* con la data del viaggio: solo se quel giorno è davvero chiuso; senza data: i giorni di chiusura */
+    date?(shut?el("li",{class:"ess ess-closed"},icon("closed"),t(shut==="full"?"when.shut":"when.part",{date:longDate(date)})):null)
+      :p.closed?el("li",{class:"ess ess-closed"},icon("closed"),t("info.closed")+": "+placeText(p.closed)):null);
 }
 /* Approfondimento della tappa: nella scheda (dal basso o di lato) e, in stampa, sotto ogni tappa. */
 function stopDetail(p){
@@ -823,7 +885,7 @@ function renderStop(p,di,i){
       /* tutta la scheda apre l'approfondimento: il nome è il pulsante, esteso a tutta la scheda */
       el("h4",null,el("button",{type:"button",class:"stop-open",lang:"it",onclick:()=>openStop(di,i)},p.name)),
       gloss?el("p",{class:"gloss",text:gloss}):null,
-      essentials(p),
+      essentials(p,di),
       el("p",{class:"stop-desc",text:placeText(p.desc)}),
       why.length?el("div",{class:"chips"},why.map(w=>el("span",{class:"chip",text:w}))):null,
       el("div",{class:"stop-actions"},
@@ -2016,7 +2078,7 @@ function saveCurrent(){
    Più recenti per primi; oltre TRIPS_PAGE viaggi compare «Mostra altri». */
 const TRIPS_PAGE=6;
 let tripsShown=TRIPS_PAGE;
-const tripPlan=trip=>restorePlan(trip.answers,trip.days,trip.extra);
+const tripPlan=trip=>Object.assign(restorePlan(trip.answers,trip.days,trip.extra),{start:trip.start||null});
 /* Raccolta dei viaggi (fase 6): copertina fotografica a mosaico, titolo personalizzabile, durata e tappe,
    avanzamento delle visite (salvato su questo dispositivo), riprendi, condividi, rinomina, elimina. */
 const tripName=trip=>trip.name||t("res.cover.title."+trip.answers.company);
@@ -2170,7 +2232,7 @@ function openTrip(id,opts){
   const trip=getStore().get(id);
   if(!trip){toast(t("toast.tripGone"));renderTrips();return;}
   loadAnswers(trip.answers);
-  const plan=restorePlan(state.answers,trip.days,trip.extra);
+  const plan=restorePlan(state.answers,trip.days,trip.extra);plan.start=trip.start||null;
   showPlan(plan,{savedId:trip.id,source:"saved",orig:trip.orig||null,status:[["status.reopened"]].concat(plan.missing.length?[["status.missing",{n:plan.missing.length}]]:[])});
   setLast(trip.id);
   if(opts&&opts.live)navigate("live");
@@ -2229,7 +2291,7 @@ function openFromLink(){
   const data=decodeShare(decodeURIComponent(m[1]));
   if(!data){toast(t("toast.linkInvalid"));return false;}
   loadAnswers(data.answers);
-  const plan=restorePlan(state.answers,data.days,data.extra||null);
+  const plan=restorePlan(state.answers,data.days,data.extra||null);plan.start=data.start||null;
   if(!plan.days.length){toast(t("toast.linkEmpty"));return false;}
   const saved=getStore().find(tripFromPlan(state.answers,plan));
   track("share_open");
@@ -2532,7 +2594,7 @@ function setLast(id){try{if(id)localStorage.setItem(LAST_KEY,id);else localStora
 /* L'itinerario aperto resta nella sessione della scheda: se il telefono ricarica la pagina, si riprende da lì. */
 function saveSession(){
   if(!state.plan)return;
-  try{const tr=tripFromPlan(state.answers,state.plan,undefined,{orig:state.orig});sessionStorage.setItem(SESSION_KEY,JSON.stringify({answers:tr.answers,days:tr.days,extra:tr.extra||null,orig:tr.orig||null,savedId:state.savedId||null,cur:state.cur||null,visited:state.visited||null}));}catch(e){}
+  try{const tr=tripFromPlan(state.answers,state.plan,undefined,{orig:state.orig});sessionStorage.setItem(SESSION_KEY,JSON.stringify({answers:tr.answers,days:tr.days,extra:tr.extra||null,start:tr.start||null,orig:tr.orig||null,savedId:state.savedId||null,cur:state.cur||null,visited:state.visited||null}));}catch(e){}
   saveProgress();
 }
 function readSession(){try{const x=JSON.parse(sessionStorage.getItem(SESSION_KEY)||"null");return x&&x.answers&&Array.isArray(x.days)?x:null;}catch(e){return null;}}
@@ -2540,7 +2602,7 @@ function restoreSession(){
   const x=readSession();if(!x)return false;
   try{
     loadAnswers({interests:[],mood:[],...x.answers});
-    const plan=restorePlan(state.answers,x.days,x.extra||null);
+    const plan=restorePlan(state.answers,x.days,x.extra||null);plan.start=cleanStart(x.start);
     if(!plan.days.length)return false;
     const saved=x.savedId&&getStore().get(x.savedId)?x.savedId:null;
     showPlan(plan,{savedId:saved,source:"session",orig:Array.isArray(x.orig)?x.orig:null,cur:Array.isArray(x.cur)?x.cur:null,visited:Array.isArray(x.visited)?x.visited:null});

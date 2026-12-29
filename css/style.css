@@ -4087,3 +4087,29 @@ html.quiz-open .vmini{display:none}
 .results .trip-map{z-index:0}
 /* orari stagionali: una riga per periodo */
 .sp-row dd{white-space:pre-line}
+
+/* date del viaggio */
+.when-card{margin:28px 0 0;padding:18px;border:1px solid var(--line);border-radius:24px;background:#fff}
+.wh-head{display:flex;gap:12px;align-items:flex-start}
+.wh-ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--mist);color:var(--petrol)}
+.wh-ico .ico svg{width:20px;height:20px}
+.wh-t{display:block;font-family:var(--serif);font-weight:600;font-size:1.2rem;line-height:1.25;color:var(--ink)}
+.wh-s{margin:3px 0 0;font-size:.9rem;line-height:1.45;color:var(--grey-d)}
+.has-date .wh-s{font-weight:600;color:var(--petrol-d)}
+.wh-field{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:14px}
+.wh-date{flex:1 1 190px;min-width:0;max-width:320px;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:600 1rem/1.2 var(--sans)}
+.wh-date:focus-visible{outline:3px solid var(--petrol);outline-offset:2px}
+.wh-clear,.wh-swap{min-height:44px;padding:0 12px;border:0;border-radius:12px;background:none;color:var(--petrol);font:700 .86rem/1.2 var(--sans);cursor:pointer}
+.wh-swap{flex:none;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.wh-ok{display:flex;gap:8px;align-items:center;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#E7F2EE;color:#1D5B40;font-size:.9rem;font-weight:600}
+.wh-ok .ico svg,.wh-row>.ico svg{display:block;width:18px;height:18px}
+.wh-list{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.wh-row{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:#FBEDEA;color:#8F2418}
+.wh-row>.ico{flex:none}
+.wh-row-t{flex:1;min-width:0;display:grid;gap:2px}
+.wh-row-t strong{font-size:.95rem;line-height:1.25}
+.wh-row-t small{font-size:.82rem;line-height:1.35}
+.wh-fix{width:100%;margin-top:12px;white-space:normal}
+.wh-note{margin:12px 0 0;font-size:.78rem;line-height:1.45;color:var(--grey-d)}
+.dp-free.dp-shut{background:#FBEDEA;color:#8F2418}
+@media print{.when-card{display:none!important}}
