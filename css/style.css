@@ -4082,3 +4082,6 @@ html.quiz-open .vmini{display:none}
 .sh-links a>.ico svg{display:block;width:18px;height:18px}
 .sh-voice-m:focus-visible,.sh-links a:focus-visible{outline:3px solid var(--petrol);outline-offset:-3px}
 .stop-sheet .sh-main>.report{justify-content:center;padding:0;border:0}
+/* i comandi della mappa del viaggio restano dentro il riquadro, mai sopra la barra della tappa */
+.trip-map,.tm-frame{isolation:isolate}
+.results .trip-map{z-index:0}
