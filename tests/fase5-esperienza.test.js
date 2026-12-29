@@ -23,7 +23,7 @@ test("scheda: barra di orientamento, ritorno alla giornata, posizione su Google 
   assert.match(js,/const stepper=ctx\?el\("div",\{class:"sh-step"\}/);
   assert.match(js,/function backToDay\(di,i\)\{/);
   assert.match(js,/const gmapsUrl=p=>"https:\/\/www\.google\.com\/maps\/search\/\?api=1&query="\+p\.lat\+","\+p\.lng/);
-  assert.match(js,/placeWhere\(p\),/);
+  assert.match(js,/class:"sh-links"\},\s*placeWhere\(p\),/);   /* Google Maps è il primo dei link utili */
   assert.match(css,/\.sh-step\{position:sticky;top:0;/);
   /* la linea della mappa resta dichiarata in linea d'aria */
   assert.match(it,/"map\.capShort":"Linea tratteggiata: in linea d'aria"/);

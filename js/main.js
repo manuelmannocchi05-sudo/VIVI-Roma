@@ -589,7 +589,7 @@ function renderResults(){
   const span=a.duration==="half"?t("res.span.half"):plan.days.length===1?t("res.span.one"):t("res.span.days",{n:plan.days.length});
   const who=t("res.who."+a.company)+(a.company==="family"&&a.kids==="yes"?t("res.who.kids"):"")+" "+t("res.fam."+a.familiarity);
   const moods=listText(moodLabels(a).map(lowerFirst));
-  $("#resultSubtitle").textContent=t("res.cover.intro",{stops:all.length,span,who,moods})+" "+[paceLabel(a.pace),answerLabel("walking",a.walking),answerLabel("budget",a.budget)].join(" · ")+".";
+  $("#resultSubtitle").textContent=t("res.cover.intro",{stops:all.length,span,who,moods});
   const pills=$("#pills");pills.replaceChildren();
   a.interests.forEach(i=>pills.append(el("span",{class:"pill"},icon(CAT_ICON[i]||"star"),interestLabel(i))));
   moodLabels(a).forEach(x=>pills.append(el("span",{class:"pill pill-mood",text:x})));
@@ -599,18 +599,11 @@ function renderResults(){
   renderCover(plan,a);
   renderOfflineCard();
   const free=all.filter(s=>s.fee==="free").length;
-  const toCheck=all.length-free;
   const walk=plan.days.reduce((s,d)=>s+d.walkKm,0);
   /* il viaggio in breve, sulla copertina: durata, tappe, distanze in linea d'aria, ingressi liberi (dati del motore) */
   const fact=(ic,x)=>el("li",null,icon(ic),el("span",{text:x}));
   $("#tripFacts").replaceChildren(fact("calendar",durationLabel(a)),fact("pin",t("res.stops",{n:all.length})),
     all.length>1?fact("walk",t("res.fact.km",{km:num1(walk)})):null,free?fact("ticket",t("res.fact.free",{n:free})):null);
-  const stat=(ic,b,x)=>el("div",null,icon(ic),el("b",{text:b}),el("span",{text:x}));
-  $("#tripStats").replaceChildren(
-    stat("calendar",String(plan.days.length),t("res.stat.days",{n:plan.days.length})),
-    stat("pin",String(all.length),t("res.stat.stops")),
-    stat("ticket",String(free),t("res.stat.free")),
-    stat("coin",String(toCheck),t("res.stat.check")));
   const notes=$("#notes");notes.replaceChildren();
   const nl=plan.notes.map(n=>t("note."+n.k,n)).concat([t("res.noteData",{km:num1(walk)})]);
   nl.forEach(x=>notes.append(el("li",{text:x})));
@@ -697,22 +690,16 @@ function userBreak(b,di,bi){
 function renderDay(day,di,total){
   const intro=day.stops.length>1?(()=>{const f=day.stops[0],l=day.stops[day.stops.length-1],via=day.areas.filter(x=>x!==f.area&&x!==l.area&&x!==f.name&&x!==l.name).map(areaText);
       return via.length?t("res.dayIntroVia",{first:f.name,last:l.name,areas:listText(via,3)}):t("res.dayIntro",{first:f.name,last:l.name});})():t("res.dayIntroOne",{first:day.stops[0].name});
-  /* composizione fotografica della giornata: le prime tre tappe, sovrapposte con profondità */
-  const shots=day.stops.filter(p=>PHOTOS[p.id]).slice(0,3);
-  const comp=el("div",{class:"dh-comp n"+shots.length,"aria-hidden":"true"},shots.map((p,k)=>{
-    const f=el("span",{class:"dh-shot s"+k});lazyLoad(f,()=>placePhoto(f,PHOTOS[p.id],"",k?240:560));return f;}));
   const head=el("header",{class:"day-head"},
-    comp,
     el("div",{class:"dh-text"},
       el("p",{class:"day-kicker",text:total===1?t("res.single"):t("res.dayOf",{n:di+1,total})}),
       /* titolo dalle prime zone della giornata, introduzione da prima e ultima tappa: solo dati dell'itinerario */
       el("h3",{text:dayTitle(day)}),
       el("p",{class:"areas",text:intro}),
       el("ul",{class:"day-facts"},
-        el("li",null,icon("pin"),t("res.stops",{n:day.stops.length})),
         el("li",null,icon("clock"),day.minMins===day.maxMins?t("res.visitsOne",{min:numHalf(day.minMins)}):t("res.visits",{min:numHalf(day.minMins),max:numHalf(day.maxMins)})),
         day.breakMins?el("li",null,icon("coffee"),t("res.pauses",{min:numHalf(day.breakMins)})):null,
-        day.stops.length>1?el("li",null,icon("route"),t("res.distance",{km:num1(day.walkKm)})):null),
+        day.stops.length>1&&total>1?el("li",null,icon("route"),t("res.distance",{km:num1(day.walkKm)})):null),
       /* itinerario dinamico: modifica della giornata (il modulo si scarica solo al primo uso) */
       el("button",{type:"button",class:"day-edit"+(state.editing?" on":""),"aria-pressed":String(!!state.editing),onclick:()=>toggleEdit(di)},
         icon(state.editing?"check":"pen"),el("span",{text:t(state.editing?"edit.done":"edit.start")}))),
@@ -1170,12 +1157,12 @@ function placeSheet(p,ctx){
         cat?el("span",{class:"sh-cat"},icon(CAT_ICON[main]),el("span",{text:cat})):null,
         el("span",{class:"sh-vtag",hidden:!vis},icon("check"),el("span",{text:t("visit.done")})))));
   const act=(cls,ic,txt,attrs)=>el(attrs.href?"a":"button",{class:"sh-act "+cls,...(attrs.href?{}:{type:"button"}),...attrs},el("span",{class:"sh-act-i"},icon(ic)),el("span",{class:"sh-act-t",text:txt}));
-  const actions=el("div",{class:"sh-actions"+(site?" has-site":"")+(ctx?"":" is-cat")},
+  const actions=el("div",{class:"sh-actions"+(ctx?"":" is-cat")},
     act("sh-dir","route",t("stop.directions"),{href:dirUrl(p),target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind:"directions",place:p.id}),"aria-label":t("stop.directionsAria",{name:p.name})}),
     act("sh-listen","headphones",t("voice.listen"),{onclick:()=>listen(p.id,"full"),"aria-label":t("voice.listenAria",{name:p.name})}),
     ctx?sheetVisitBtn(di,i):null,
     ctx?act("sh-onmap","pin",t("sheet.mapShort"),{onclick:()=>showOnMap(di,i),"aria-label":t("stop.onMapAria",{name:p.name})}):null,
-    site?act("sh-site","globe",t("sheet.siteShort"),{href:site,target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind:"official",place:p.id}),"aria-label":t("sheet.siteAria",{name:p.name})}):null);
+    null);
   const sec=(cls,title,...kids)=>el("section",{class:"sh-sec "+cls},title?el("h3",{class:"sh-sub",text:title}):null,...kids);
   /* orientamento (fase 5): dove sono, tappa precedente e successiva, ritorno alla giornata; sempre in vista scorrendo */
   const arrow=(k,dir)=>el("button",{type:"button",class:"sh-nav-btn sh-step-a","aria-label":t(dir<0?"map.prev":"map.next")+(k>=0&&k<total?": "+day.stops[k].name:""),disabled:k<0||k>=total,
@@ -1192,35 +1179,39 @@ function placeSheet(p,ctx){
     el("div",{class:"sh-main"},
       actions,
       sheetFacts(p),
-      placeWhere(p),
-      sec("sh-voice",t("voice.sheetTitle"),
-        el("p",{class:"sh-voice-t",text:t("voice.sheetText")}),
-        el("div",{class:"sh-voice-b"},["quick","full","cur"].map(m=>el("button",{type:"button",class:"btn btn-line btn-sm",onclick:()=>listen(p.id,m)},icon(m==="cur"?"sparkle":"headphones"),t("voice.mode."+m))))),
+      /* ordine della scheda: in breve → chicca e consiglio → storia → audioguida → informazioni pratiche → link */
+      (p.chicca||p.consiglio)?el("div",{class:"sh-tips"},
+        p.chicca?el("div",{class:"box box-gem sh-tip"},el("span",{class:"tip-i","aria-hidden":"true"},icon("sparkle")),el("b",{text:t("stop.chicca")}),el("p",{text:placeText(p.chicca)})):null,
+        p.consiglio?el("div",{class:"box sh-tip"},el("span",{class:"tip-i","aria-hidden":"true"},icon("bulb")),el("b",{text:t("stop.consiglio")}),el("p",{text:placeText(p.consiglio)})):null):null,
       sec("sh-story",t("sheet.story"),
         el("p",{class:"sh-desc",text:placeText(p.desc)}),
         storyBlock(p),
         why.length?el("div",{class:"sh-why"},el("p",{class:"sh-why-k",text:t("sheet.why")}),el("div",{class:"chips"},why.map(w=>el("span",{class:"chip",text:w})))):null),
-      (p.chicca||p.consiglio)?el("div",{class:"sh-tips"},
-        p.chicca?el("div",{class:"box box-gem sh-tip"},el("span",{class:"tip-i","aria-hidden":"true"},icon("sparkle")),el("b",{text:t("stop.chicca")}),el("p",{text:placeText(p.chicca)})):null,
-        p.consiglio?el("div",{class:"box sh-tip"},el("span",{class:"tip-i","aria-hidden":"true"},icon("bulb")),el("b",{text:t("stop.consiglio")}),el("p",{text:placeText(p.consiglio)})):null):null,
-      ctx?budgetBox(p):null,
-      sec("sh-info",t("sheet.practical"),sheetPractical(p)),
+      sec("sh-voice",t("voice.sheetTitle"),
+        el("p",{class:"sh-voice-t",text:t("voice.sheetText")}),
+        el("div",{class:"sh-voice-b"},["quick","full","cur"].map(m=>el("button",{type:"button",class:"sh-voice-m",onclick:()=>listen(p.id,m)},icon(m==="cur"?"sparkle":"headphones"),el("span",{text:t("voice.mode."+m)}))))),
+      sec("sh-info",t("sheet.practical"),sheetPractical(p),ctx?budgetBox(p):null),
       sec("sh-more",t("sheet.more"),
-        el("ul",{class:"links sh-links"},
-          site?el("li",null,el("a",{href:site,target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind:"official",place:p.id})},icon("globe"),el("span",{text:t("sheet.site")}),icon("ext"))):null,
-          p.wiki?el("li",null,el("a",{href:wikiUrl(p),target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind:"wiki",place:p.id}),hreflang:"it"},icon("book"),el("span",{text:t("stop.wiki")}),icon("ext"))):null,
-          el("li",null,el("a",{href:osmUrl(p),target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind:"osm",place:p.id})},icon("pin"),el("span",{text:t("stop.osm")}),icon("ext"))))),
+        el("ul",{class:"sh-links"},
+          placeWhere(p),
+          site?el("li",null,sheetLink("globe",t("sheet.site"),t("link.siteSub"),site,"official",p,{"aria-label":t("sheet.siteAria",{name:p.name})})):null,
+          p.wiki?el("li",null,sheetLink("book","Wikipedia",t("link.wikiSub"),wikiUrl(p),"wiki",p,{hreflang:"it"})):null,
+          el("li",null,sheetLink("route","OpenStreetMap",t("link.osmSub"),osmUrl(p),"osm",p)))),
       reportLine(p),
       null),
     ctx?sheetNextBtn(di,i):null];
 }
-/* Dove si trova: la zona del catalogo e la posizione esatta su Google Maps (coordinate del catalogo; nessun indirizzo inventato) */
+/* Link utili: righe tutte uguali (icona, nome, a cosa serve, simbolo di pagina esterna) */
+function sheetLink(ic,title,sub,href,kind,p,attrs={}){
+  return el("a",{href,target:"_blank",rel:"noopener noreferrer",onclick:()=>track("ext_click",{kind,place:p.id}),...attrs},
+    el("span",{class:"sl-i","aria-hidden":"true"},icon(ic)),
+    el("span",{class:"sl-t"},el("strong",{text:title}),el("small",{text:sub}),el("span",{class:"sr-only",text:" "+t("link.ext")})),
+    icon("ext"));
+}
+/* Posizione esatta su Google Maps (coordinate del catalogo; nessun indirizzo inventato) */
 const gmapsUrl=p=>"https://www.google.com/maps/search/?api=1&query="+p.lat+","+p.lng+"&hl="+getLang();
 function placeWhere(p){
-  return el("section",{class:"sh-where"},
-    el("span",{class:"shw-ico","aria-hidden":"true"},icon("pin")),
-    el("span",{class:"shw-t"},el("small",{text:t("where.k")}),el("strong",{text:areaText(p.area)})),
-    el("a",{class:"shw-go",href:gmapsUrl(p),target:"_blank",rel:"noopener noreferrer","aria-label":t("where.gmapsAria",{name:p.name})},el("span",{text:t("where.gmaps")}),icon("ext")));
+  return el("li",null,sheetLink("pin",t("where.gmaps"),t("link.gmapsSub",{area:areaText(p.area)}),gmapsUrl(p),"directions",p,{"aria-label":t("where.gmapsAria",{name:p.name})}));
 }
 /* «Torna alla giornata»: chiude la scheda e mostra la tappa nell'elenco della giornata */
 function backToDay(di,i){
