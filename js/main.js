@@ -1070,7 +1070,8 @@ function goNextStop(){
    la data di verifica, approfondimenti e, in fondo, la tappa successiva. Solo dati del catalogo: quello che
    manca non si mostra. */
 /* Sito ufficiale: solo quando la fonte verificata è il sito del luogo stesso (non un portale turistico o ministeriale). */
-const OFFICIAL_HOSTS=["colosseo.it","museivaticani.va","arapacis.it","museicapitolini.org","mercatiditraiano.it","museivillatorlonia.it","centralemontemartini.org","villafarnesina.it"];
+const OFFICIAL_HOSTS=["colosseo.it","museivaticani.va","arapacis.it","museicapitolini.org","mercatiditraiano.it","museivillatorlonia.it","centralemontemartini.org","villafarnesina.it",
+  "basilicasanpietro.va","basilicasanclemente.com","basilicasangiovanni.va","basilicasanpaolo.org","museoebraico.roma.it","cosmedin.org","museonazionaleromano.it","catacombesancallisto.it","museodellemuraroma.it","galleriaborghese.cultura.gov.it","doriapamphilj.it","barberinicorsini.org","saintlouis-rome.net","santamariadelpopoloroma.it","chiesasantignazio.it","vive.cultura.gov.it","ortobotanicodiroma.it","bioparco.it","mdbr.it","santaprassede.wordpress.com","scala-santa.com","museoecriptacappuccini.it","parcoarcheologicoappiaantica.it"];
 function officialSite(p){
   if(p.site)return p.site;   /* sito del luogo indicato nel catalogo quando la fonte verificata è un portale */
   if(!p.source)return null;

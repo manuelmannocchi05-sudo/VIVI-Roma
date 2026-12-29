@@ -4085,3 +4085,5 @@ html.quiz-open .vmini{display:none}
 /* i comandi della mappa del viaggio restano dentro il riquadro, mai sopra la barra della tappa */
 .trip-map,.tm-frame{isolation:isolate}
 .results .trip-map{z-index:0}
+/* orari stagionali: una riga per periodo */
+.sp-row dd{white-space:pre-line}

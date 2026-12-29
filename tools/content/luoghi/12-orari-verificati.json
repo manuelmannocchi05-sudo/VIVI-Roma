@@ -1,0 +1,799 @@
+{
+ "colosseo": {
+  "set": {
+   "hours": [
+    "Fino al 15 febbraio 2027: 8.30–16.30\n16 febbraio – 15 marzo: 8.30–17\n16 – 27 marzo: 8.30–17.30\n28 marzo – 31 agosto: 8.30–19.15\nSettembre: 8.30–19\n1° – 23 ottobre: 8.30–18.30\nDal 24 ottobre: 8.30–16.30\nUltimo ingresso un'ora prima.",
+    "Until 15 February 2027: 8:30 am to 4:30 pm\n16 February – 15 March: 8:30 am to 5 pm\n16 – 27 March: 8:30 am to 5:30 pm\n28 March – 31 August: 8:30 am to 7:15 pm\nSeptember: 8:30 am to 7 pm\n1 – 23 October: 8:30 am to 6:30 pm\nFrom 24 October: 8:30 am to 4:30 pm\nLast entry one hour before."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "25 dicembre (aperto il 1° gennaio 2027)",
+    "25 December (open on 1 January 2027)"
+   ],
+   "source": "https://colosseo.it/orari-e-biglietti/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "foropalatino": {
+  "set": {
+   "hours": [
+    "Fino al 15 febbraio 2027: 9–16.30\n16 febbraio – 15 marzo: 9–17\n16 – 27 marzo: 9–17.30\n28 marzo – 31 agosto: 9–19.15\nSettembre: 9–19\n1° – 23 ottobre: 9–18.30\nDal 24 ottobre: 9–16.30\nUltimo ingresso un'ora prima.",
+    "Until 15 February 2027: 9 am to 4:30 pm\n16 February – 15 March: 9 am to 5 pm\n16 – 27 March: 9 am to 5:30 pm\n28 March – 31 August: 9 am to 7:15 pm\nSeptember: 9 am to 7 pm\n1 – 23 October: 9 am to 6:30 pm\nFrom 24 October: 9 am to 4:30 pm\nLast entry one hour before."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "25 dicembre (aperto il 1° gennaio 2027)",
+    "25 December (open on 1 January 2027)"
+   ],
+   "source": "https://colosseo.it/orari-e-biglietti/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "fori": {
+  "set": {
+   "hours": [
+    "Strada pubblica, sempre accessibile. L'area archeologica segue gli orari del Foro Romano: dalle 9, chiusura alle 16.30 fino al 15 febbraio 2027, poi sempre più tardi fino alle 19.15 in estate.",
+    "Public street, always accessible. The archaeological area follows the Roman Forum's hours: from 9 am, closing at 4:30 pm until 15 February 2027, then gradually later, up to 7:15 pm in summer."
+   ],
+   "hoursNote": null,
+   "source": "https://colosseo.it/orari-e-biglietti/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "pantheon": {
+  "set": {
+   "closed": [
+    "1° gennaio e 25 dicembre, salvo aperture straordinarie",
+    "1 January and 25 December, except for special openings"
+   ],
+   "source": "https://direzionemuseiroma.cultura.gov.it/pantheon/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "trevi": {
+  "set": {
+   "source": "https://turismoroma.it/it/node/168455",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "campo": {
+  "set": {
+   "hours": [
+    "Piazza pubblica, sempre accessibile.\nMercato in genere dal lunedì al sabato, 7–14; niente mercato la domenica.",
+    "Public square, always accessible.\nMarket usually Monday to Saturday, 7 am to 2 pm; no market on Sundays."
+   ],
+   "hoursNote": null
+  },
+  "unverified": "Orari del mercato: concordanti su più guide, non confermati da una fonte ufficiale."
+ },
+ "borghese": {
+  "set": {
+   "hours": [
+    "Cancelli aperti al mattino tra le 6.30 e le 8.30.\nChiusura serale: tra le 17 e le 19 da novembre a febbraio, tra le 19 e le 21 in marzo, aprile, settembre e ottobre, tra le 20 e le 22 da maggio ad agosto.",
+    "Gates open in the morning between 6:30 and 8:30 am.\nEvening closing: between 5 and 7 pm from November to February, 7 and 9 pm in March, April, September and October, 8 and 10 pm from May to August."
+   ],
+   "hoursNote": null,
+   "source": "https://www.turismoroma.it/it/luoghi/villa-borghese",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "pamphilj": {
+  "set": {
+   "hours": [
+    "Cancelli aperti al mattino tra le 6.30 e le 8.30.\nChiusura serale: tra le 17 e le 19 da novembre a febbraio, tra le 19 e le 21 in marzo, aprile, settembre e ottobre, tra le 20 e le 22 da maggio ad agosto.",
+    "Gates open in the morning between 6:30 and 8:30 am.\nEvening closing: between 5 and 7 pm from November to February, 7 and 9 pm in March, April, September and October, 8 and 10 pm from May to August."
+   ],
+   "hoursNote": null,
+   "source": "https://www.turismoroma.it/it/luoghi/villa-doria-pamphilj",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "aranci": {
+  "set": {
+   "hours": [
+    "Tutti i giorni dalle 7: fino alle 18 da ottobre a febbraio, fino alle 20 a marzo e settembre, fino alle 21 da aprile ad agosto.",
+    "Daily from 7 am: until 6 pm from October to February, until 8 pm in March and September, until 9 pm from April to August."
+   ],
+   "hoursNote": null,
+   "cost": [
+    "Ingresso libero.",
+    "Free entry."
+   ],
+   "source": "https://www.turismoroma.it/it/luoghi/parco-savello-o-giardino-degli-aranci",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "celimontana": {
+  "set": {
+   "hours": [
+    "Dall'alba al tramonto: indicativamente 7–18 da maggio a ottobre, 7–17 da novembre ad aprile.",
+    "From dawn to dusk: roughly 7 am to 6 pm from May to October, 7 am to 5 pm from November to April."
+   ],
+   "hoursNote": null,
+   "cost": [
+    "Ingresso libero.",
+    "Free entry."
+   ],
+   "source": "https://www.turismoroma.it/it/luoghi/villa-celimontana",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "acquedotti": {
+  "set": {
+   "hours": [
+    "Dall'alba al tramonto.",
+    "From dawn to dusk."
+   ],
+   "hoursNote": null,
+   "cost": [
+    "Ingresso libero.",
+    "Free entry."
+   ],
+   "source": "https://www.turismoroma.it/it/luoghi/parco-degli-acquedotti",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "caffarella": {
+  "set": {
+   "hours": [
+    "Accesso libero tutti i giorni; meglio dall'alba al tramonto, perché la sera non è illuminato.",
+    "Free access every day; best from dawn to dusk, as it is not lit in the evening."
+   ],
+   "hoursNote": null,
+   "cost": [
+    "Ingresso libero.",
+    "Free entry."
+   ]
+  },
+  "unverified": "Orari: indicazione concordante su più guide, non confermata da una fonte ufficiale."
+ },
+ "appia": {
+  "set": {
+   "hours": [
+    "Strada sempre percorribile.\nMausoleo di Cecilia Metella e Villa dei Quintili, martedì–domenica dalle 9: fino alle 16.30 da novembre a febbraio, alle 18.30 a marzo e ottobre, alle 19.15 da aprile a settembre.\nI siti archeologici sono chiusi il lunedì e il 25 dicembre.",
+    "The road is always open.\nMausoleum of Cecilia Metella and Villa dei Quintili, Tuesday to Sunday from 9 am: until 4:30 pm from November to February, 6:30 pm in March and October, 7:15 pm from April to September.\nThe archaeological sites are closed on Mondays and 25 December."
+   ],
+   "hoursNote": null,
+   "closed": null,
+   "cost": [
+    "La strada è libera. Cecilia Metella con Capo di Bove 8 €, Villa dei Quintili 8 €; biglietto di un giorno per tutti e tre 10 €. Ridotto 2 € per i cittadini UE dai 18 ai 24 anni.",
+    "The road is free. Cecilia Metella with Capo di Bove €8, Villa dei Quintili €8; one-day ticket for all three €10. Reduced €2 for EU citizens aged 18 to 24."
+   ],
+   "source": "https://www.parcoarcheologicoappiaantica.it/il-parco/informazioni-del-parco/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "sanpietro": {
+  "set": {
+   "hours": [
+    "Basilica tutti i giorni: 7–19 fino al 28 marzo 2027, poi in genere fino alle 20.\nCupola: 7.30–17 in inverno, 7–18 in estate.\nDurante le celebrazioni del Papa l'accesso può essere sospeso.",
+    "Basilica daily: 7 am to 7 pm until 28 March 2027, then usually until 8 pm.\nDome: 7:30 am to 5 pm in winter, 7 am to 6 pm in summer.\nAccess may be suspended during papal celebrations."
+   ],
+   "hoursNote": null,
+   "cost": [
+    "Piazza e basilica gratuite. Cupola a pagamento: online circa 17 € a piedi e 22 € con l'ascensore (prezzi indicativi).",
+    "The square and basilica are free. The dome is ticketed: online about €17 by the stairs and €22 with the lift (indicative prices)."
+   ],
+   "source": "https://www.basilicasanpietro.va/en/opening-hours",
+   "checked": "2026-12-29",
+   "site": "https://www.basilicasanpietro.va/"
+  },
+  "unverified": "Prezzo della cupola: concordante su più guide, non leggibile sulla pagina ufficiale consultata."
+ },
+ "sanclemente": {
+  "set": {
+   "hours": [
+    "Basilica e scavi: lunedì–sabato 9–12.30 e 14–18; domenica e festivi 12–18. Ultimo ingresso 30 minuti prima.",
+    "Basilica and excavations: Monday to Saturday 9 am to 12:30 pm and 2 to 6 pm; Sundays and holidays 12 noon to 6 pm. Last entry 30 minutes before."
+   ],
+   "hoursNote": null,
+   "cost": [
+    "La basilica è gratuita. Scavi: 10 € intero, 7 € ridotto studenti; gratis fino a 16 anni con i genitori.",
+    "The basilica is free. Excavations: €10 full price, €7 for students; free up to age 16 with parents."
+   ],
+   "source": "https://www.basilicasanclemente.com/orari-e-info/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "caracalla": {
+  "set": {
+   "hours": [
+    "Martedì–domenica, dalle 9:\n25 ottobre – 28 febbraio: fino alle 16.30\n1° – 28 marzo: fino alle 17.30\n29 marzo – 31 agosto: fino alle 19.15\nSettembre: fino alle 19\n1° – 24 ottobre: fino alle 18.30\nUltimo ingresso circa un'ora prima.",
+    "Tuesday to Sunday, from 9 am:\n25 October – 28 February: until 4:30 pm\n1 – 28 March: until 5:30 pm\n29 March – 31 August: until 7:15 pm\nSeptember: until 7 pm\n1 – 24 October: until 6:30 pm\nLast entry about one hour before."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "Lunedì",
+    "Mondays"
+   ],
+   "source": "https://soprintendenzaspecialeroma.it/luoghi/terme-di-caracalla/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "mercato": {
+  "set": {
+   "hours": [
+    "In genere dal lunedì al sabato, 7–15.30.",
+    "Usually Monday to Saturday, 7 am to 3:30 pm."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "Domenica",
+    "Sundays"
+   ]
+  },
+  "unverified": "Orari: riportati da più guide, non confermati direttamente da una fonte ufficiale."
+ },
+ "esquilino": {
+  "set": {
+   "hours": [
+    "In genere dal lunedì al sabato, 5–15; martedì, venerdì e sabato anche fino alle 17. Meglio al mattino.",
+    "Usually Monday to Saturday, 5 am to 3 pm; Tuesday, Friday and Saturday up to 5 pm. Best in the morning."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "Domenica",
+    "Sundays"
+   ]
+  },
+  "unverified": "Orari: riportati da più guide, non confermati da una fonte ufficiale."
+ },
+ "ghetto": {
+  "set": {
+   "hours": [
+    "Quartiere sempre accessibile.\nMuseo Ebraico e sinagoga: domenica–giovedì dalle 10, fino alle 16–17 in inverno e alle 18 da aprile a settembre; venerdì 9–14 in inverno, 10–16 da aprile a settembre.\nIl museo è chiuso il sabato e nelle festività ebraiche.",
+    "The neighbourhood is always accessible.\nJewish Museum and synagogue: Sunday to Thursday from 10 am, until 4–5 pm in winter and 6 pm from April to September; Friday 9 am to 2 pm in winter, 10 am to 4 pm from April to September.\nThe museum is closed on Saturdays and Jewish holidays."
+   ],
+   "hoursNote": null,
+   "closed": null,
+   "cost": [
+    "Passeggiata libera. Museo Ebraico con visita alla sinagoga: 12 € intero, 6 € studenti fino a 25 anni, gratis sotto i 10 anni.",
+    "Free walk. Jewish Museum with synagogue visit: €12 full price, €6 for students up to 25, free under 10."
+   ],
+   "source": "https://museoebraico.roma.it/informazioni/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "bocca": {
+  "set": {
+   "hours": [
+    "Tutti i giorni 9.30–17.50 (orari di Santa Maria in Cosmedin). Turismo Roma segnala una pausa tra le 13 e le 14.",
+    "Daily 9:30 am to 5:50 pm (Santa Maria in Cosmedin's hours). Turismo Roma mentions a break between 1 and 2 pm."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "1° gennaio",
+    "1 January"
+   ],
+   "cost": [
+    "Il sito della basilica non indica un biglietto; può essere chiesta un'offerta.",
+    "The basilica's website lists no ticket; a donation may be requested."
+   ],
+   "source": "https://cosmedin.org/",
+   "checked": "2026-12-29"
+  },
+  "unverified": "Eventuale offerta per la foto: non indicata dalla fonte ufficiale."
+ },
+ "laterano": {
+  "set": {
+   "hours": [
+    "Basilica tutti i giorni 7–18.30.\nChiostro lunedì–sabato 9–17.\nBattistero tutti i giorni 9–19.\nMuseo tutti i giorni 9–17.30.\nChiostro chiuso domenica e festivi.",
+    "Basilica daily 7 am to 6:30 pm.\nCloister Monday to Saturday 9 am to 5 pm.\nBaptistery daily 9 am to 7 pm.\nMuseum daily 9 am to 5:30 pm.\nCloister closed on Sundays and holidays."
+   ],
+   "hoursNote": null,
+   "closed": null,
+   "source": "https://www.basilicasangiovanni.va/it/info-e-orari.html",
+   "checked": "2026-12-29"
+  },
+  "unverified": "Prezzi di chiostro e museo: non riportati nella pagina ufficiale consultata."
+ },
+ "sanpaolo": {
+  "set": {
+   "hours": [
+    "Basilica tutti i giorni 7–18.30.\nChiostro tutti i giorni 8–18, ultimo ingresso alle 17.30.",
+    "Basilica daily 7 am to 6:30 pm.\nCloister daily 8 am to 6 pm, last entry 5:30 pm."
+   ],
+   "hoursNote": null,
+   "cost": [
+    "La basilica è gratuita; chiostro 4 € (ridotto 3 €).",
+    "The basilica is free; cloister €4 (reduced €3)."
+   ],
+   "source": "https://basilicasanpaolo.org/orari/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "torlonia": {
+  "set": {
+   "hours": [
+    "Musei martedì–domenica 9–19, ultimo ingresso alle 18.\nSerra Moresca 10–16, 10–19 da aprile a giugno e a settembre.\nIl parco è pubblico.\nI musei sono chiusi il lunedì, il 1° maggio e il 25 dicembre; la Serra Moresca anche a luglio e agosto.",
+    "Museums Tuesday to Sunday 9 am to 7 pm, last entry 6 pm.\nMoorish Greenhouse 10 am to 4 pm, 10 am to 7 pm from April to June and in September.\nThe park is public.\nThe museums are closed on Mondays, 1 May and 25 December; the Moorish Greenhouse also in July and August."
+   ],
+   "hoursNote": null,
+   "closed": null,
+   "source": "https://www.museivillatorlonia.it/it/informazioni_pratiche/orari_e_indirizzi",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "capitolini": {
+  "set": {
+   "hours": [
+    "Tutti i giorni 9.30–19.30, ultimo ingresso alle 18.30; 24 e 31 dicembre 9.30–14; 1° gennaio 2027 11–20.",
+    "Daily 9:30 am to 7:30 pm, last entry 6:30 pm; 24 and 31 December 9:30 am to 2 pm; 1 January 2027 11 am to 8 pm."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "1° maggio e 25 dicembre",
+    "1 May and 25 December"
+   ],
+   "cost": [
+    "15 € intero, 9,50 € ridotto senza mostre; 20,50 € e 15 € con le mostre in corso. Gratuito per i residenti a Roma e nella Città metropolitana.",
+    "€15 full price, €9.50 reduced without exhibitions; €20.50 and €15 with the current exhibitions. Free for residents of Rome and its metropolitan area."
+   ],
+   "source": "https://www.museicapitolini.org/it/informazioni_pratiche/orari_e_indirizzi",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "traiano": {
+  "set": {
+   "hours": [
+    "Tutti i giorni 9.30–19.30, ultimo ingresso alle 18.30; 24 e 31 dicembre 9.30–14; 1° gennaio 2027 11–20.",
+    "Daily 9:30 am to 7:30 pm, last entry 6:30 pm; 24 and 31 December 9:30 am to 2 pm; 1 January 2027 11 am to 8 pm."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "1° maggio e 25 dicembre",
+    "1 May and 25 December"
+   ],
+   "source": "https://www.mercatiditraiano.it/it/informazioni_pratiche/orari_e_indirizzi",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "arapacis": {
+  "set": {
+   "hours": [
+    "Tutti i giorni 9.30–19.30, ultimo ingresso alle 18.30; 24 e 31 dicembre 9.30–14; 1° gennaio 2027 11–20.",
+    "Daily 9:30 am to 7:30 pm, last entry 6:30 pm; 24 and 31 December 9:30 am to 2 pm; 1 January 2027 11 am to 8 pm."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "1° maggio e 25 dicembre",
+    "1 May and 25 December"
+   ],
+   "source": "https://www.arapacis.it/it/informazioni_pratiche/orari_e_indirizzi",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "montemartini": {
+  "set": {
+   "hours": [
+    "Martedì–domenica 9–19, ultimo ingresso alle 18; 24 e 31 dicembre 9–14; 1° gennaio 2027 11–20.",
+    "Tuesday to Sunday 9 am to 7 pm, last entry 6 pm; 24 and 31 December 9 am to 2 pm; 1 January 2027 11 am to 8 pm."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "Lunedì, 1° maggio e 25 dicembre",
+    "Mondays, 1 May and 25 December"
+   ],
+   "cost": [
+    "11 € intero, 6,50 € ridotto senza mostre; 14,50 € e 10 € con la mostra in corso. Gratuito per i residenti a Roma e nella Città metropolitana.",
+    "€11 full price, €6.50 reduced without exhibitions; €14.50 and €10 with the current exhibition. Free for residents of Rome and its metropolitan area."
+   ],
+   "source": "https://www.centralemontemartini.org/it/informazioni_pratiche/orari_e_indirizzi",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "argentina": {
+  "set": {
+   "hours": [
+    "Martedì–domenica 9.30–16 con l'ora solare (ultimo ingresso 15.45), 9.30–19 con l'ora legale (ultimo ingresso 18.45).",
+    "Tuesday to Sunday 9:30 am to 4 pm in winter time (last entry 3:45 pm), 9:30 am to 7 pm in summer time (last entry 6:45 pm)."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "Lunedì, 1° maggio e 25 dicembre",
+    "Mondays, 1 May and 25 December"
+   ],
+   "cost": [
+    "Dalla strada si vede liberamente. Percorso sulla passerella: 9 € intero, 6 € ridotto; gratuito per i residenti a Roma e nella Città metropolitana e la prima domenica del mese.",
+    "Visible for free from the street. Walkway: €9 full price, €6 reduced; free for residents of Rome and its metropolitan area and on the first Sunday of the month."
+   ],
+   "source": "https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/aree_archeologiche/area_sacra_di_largo_argentina",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "massimo": {
+  "set": {
+   "hours": [
+    "Martedì–domenica 9–19, ultimo ingresso alle 18.",
+    "Tuesday to Sunday 9 am to 7 pm, last entry 6 pm."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "Lunedì",
+    "Mondays"
+   ],
+   "cost": [
+    "Dal 1° gennaio 2027: 18 € intero (15 € fino al 31 dicembre 2026), 2 € ridotto. Biglietto unico valido una settimana per tutte le sedi del Museo Nazionale Romano; gratis la prima domenica del mese.",
+    "From 1 January 2027: €18 full price (€15 until 31 December 2026), €2 reduced. Single ticket valid one week for all National Roman Museum sites; free on the first Sunday of the month."
+   ],
+   "source": "https://museonazionaleromano.it/orari-e-biglietti/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "callisto": {
+  "set": {
+   "hours": [
+    "Giovedì–martedì 9–12 e 14–17: a quelle ore parte l'ultima visita guidata.",
+    "Thursday to Tuesday 9 am to 12 noon and 2 to 5 pm: the last guided tours start at those times."
+   ],
+   "hoursNote": null,
+   "cost": [
+    "10 € intero, 7 € ridotto (7–16 anni e studenti con i requisiti), gratis fino a 6 anni. Visita solo guidata.",
+    "€10 full price, €7 reduced (ages 7–16 and eligible students), free up to 6. Guided visits only."
+   ],
+   "source": "https://www.catacombesancallisto.it/it/orari.php",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "acattolico": {
+  "set": {
+   "source": "https://www.turismoroma.it/it/luoghi/cimitero-acattolico",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "portasebastiano": {
+  "set": {
+   "hours": [
+    "Martedì–domenica 10–16, ultimo ingresso alle 15; 24 e 31 dicembre 10–14.",
+    "Tuesday to Sunday 10 am to 4 pm, last entry 3 pm; 24 and 31 December 10 am to 2 pm."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "Lunedì, 1° gennaio, 1° maggio e 25 dicembre",
+    "Mondays, 1 January, 1 May and 25 December"
+   ],
+   "cost": [
+    "Ingresso gratuito. Il camminamento sulle mura può essere chiuso per lavori: chiedi allo 060608.",
+    "Free entry. The walkway along the walls may be closed for works: call 060608."
+   ],
+   "source": "https://www.museodellemuraroma.it/it/informazioni_pratiche/orari_e_indirizzi",
+   "checked": "2026-12-29",
+   "fee": "free"
+  },
+  "unverified": "Riapertura del camminamento sulle mura: non confermata nelle pagine ufficiali consultate."
+ },
+ "vaticani": {
+  "set": {
+   "hours": [
+    "Lunedì–sabato 8–20, ultimo ingresso alle 18; ultima domenica del mese 9–14, ultimo ingresso alle 12.30.\nChiusi nel 2027 anche il 1° e 6 gennaio, 11 febbraio, 19 e 29 marzo, 1° maggio, 29 giugno, 14 e 16 agosto, 1° novembre, 8 e 25 dicembre.",
+    "Monday to Saturday 8 am to 8 pm, last entry 6 pm; last Sunday of the month 9 am to 2 pm, last entry 12:30 pm.\nAlso closed in 2027 on 1 and 6 January, 11 February, 19 and 29 March, 1 May, 29 June, 14 and 16 August, 1 November, 8 and 25 December."
+   ],
+   "hoursNote": null,
+   "source": "https://www.museivaticani.va/content/museivaticani/it/info/orari-musei-vaticani.html",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "galleriaborghese": {
+  "set": {
+   "hours": [
+    "Martedì–domenica 9–19, ultimo ingresso alle 17.45. Visita di massimo 2 ore, a turni.",
+    "Tuesday to Sunday 9 am to 7 pm, last entry 5:45 pm. Visits last up to 2 hours, in time slots."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "Lunedì e 25 dicembre",
+    "Mondays and 25 December"
+   ],
+   "cost": [
+    "18 € intero (13 € l'ultimo turno), 2 € per i cittadini UE dai 18 ai 25 anni, gratis sotto i 18 anni. Biglietti solo sulla piattaforma Musei Italiani.",
+    "€18 full price (€13 for the last slot), €2 for EU citizens aged 18 to 25, free under 18. Tickets only through the Musei Italiani platform."
+   ],
+   "source": "https://galleriaborghese.cultura.gov.it/pianifica-la-visita/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "doria": {
+  "set": {
+   "hours": [
+    "Lunedì, martedì e giovedì 9–19; venerdì–domenica 10–20. Ultimo ingresso un'ora prima.",
+    "Monday, Tuesday and Thursday 9 am to 7 pm; Friday to Sunday 10 am to 8 pm. Last entry one hour before."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "Mercoledì, 1° gennaio, Pasqua e 25 dicembre",
+    "Wednesdays, 1 January, Easter and 25 December"
+   ],
+   "cost": [
+    "Circa 16 € in biglietteria, 17 € online (prezzi indicativi); gratis sotto i 12 anni.",
+    "About €16 at the ticket office, €17 online (indicative prices); free under 12."
+   ],
+   "bookingNote": [
+    "Senza prenotazione l'ingresso non è garantito.",
+    "Entry is not guaranteed without booking."
+   ],
+   "source": "https://www.doriapamphilj.it/roma/la-visita/",
+   "checked": "2026-12-29"
+  },
+  "unverified": "Prezzo del biglietto: concordante su più guide, non leggibile sulla pagina ufficiale consultata."
+ },
+ "barberini": {
+  "set": {
+   "hours": [
+    "Martedì–domenica 10–19, ultimo ingresso alle 18.",
+    "Tuesday to Sunday 10 am to 7 pm, last entry 6 pm."
+   ],
+   "hoursNote": null,
+   "cost": [
+    "15 € con il biglietto unico Palazzo Barberini + Galleria Corsini, valido 20 giorni; 2 € per i cittadini UE dai 18 ai 25 anni; gratis la prima domenica del mese.",
+    "€15 with the combined Palazzo Barberini + Galleria Corsini ticket, valid 20 days; €2 for EU citizens aged 18 to 25; free on the first Sunday of the month."
+   ],
+   "source": "https://cultura.gov.it/luogo/gallerie-nazionali-di-arte-antica-palazzo-barberini",
+   "checked": "2026-12-29",
+   "site": "https://barberinicorsini.org/"
+  },
+  "unverified": ""
+ },
+ "sanluigi": {
+  "set": {
+   "hours": [
+    "Lunedì–sabato 9.30–12.45 e 14.30–18.30; domenica 12–12.45 e 14.30–18.30. Il primo mercoledì del mese di solito è chiusa al mattino.",
+    "Monday to Saturday 9:30 am to 12:45 pm and 2:30 to 6:30 pm; Sunday 12 noon to 12:45 pm and 2:30 to 6:30 pm. Usually closed on the morning of the first Wednesday of the month."
+   ],
+   "hoursNote": null,
+   "source": "https://saintlouis-rome.net/visiter/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "smpopolo": {
+  "set": {
+   "hours": [
+    "Visite: lunedì–sabato 8.30–9.45, 10.30–12 e 16–18; domenica e festivi 16.30–18. Niente visite durante le messe.",
+    "Visits: Monday to Saturday 8:30 to 9:45 am, 10:30 am to 12 noon and 4 to 6 pm; Sundays and holidays 4:30 to 6 pm. No visits during Mass."
+   ],
+   "hoursNote": null,
+   "source": "https://santamariadelpopoloroma.it/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "signazio": {
+  "set": {
+   "hours": [
+    "Tutti i giorni 9–23.30, orario continuato.",
+    "Daily 9 am to 11:30 pm, no midday break."
+   ],
+   "hoursNote": null,
+   "source": "https://chiesasantignazio.it/orari-contatti/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "farnesina": {
+  "set": {
+   "hours": [
+    "Lunedì–sabato 9–14, ultimo ingresso 13.15; seconda domenica del mese 9–17, ultimo ingresso 16.15.",
+    "Monday to Saturday 9 am to 2 pm, last entry 1:15 pm; second Sunday of the month 9 am to 5 pm, last entry 4:15 pm."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "Domenica (tranne la seconda del mese), 1° gennaio, 25 e 26 dicembre",
+    "Sundays (except the second of the month), 1 January, 25 and 26 December"
+   ],
+   "cost": [
+    "12 € intero, 10 € ridotto, 7 € studenti dai 10 ai 18 anni, gratis fino a 10 anni.",
+    "€12 full price, €10 reduced, €7 for students aged 10 to 18, free up to 10."
+   ],
+   "source": "https://www.villafarnesina.it/orari-e-informazioni/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "trionfale": {
+  "set": {
+   "source": "https://www.turismoroma.it/it/luoghi/mercato-rionale-trionfale",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "vittoriano": {
+  "set": {
+   "hours": [
+    "Tutti i giorni 9.30–19.30; terrazza panoramica con ultimo ingresso alle 19, musei alle 18.45. 1° gennaio 2027: 9.30–17.30.",
+    "Daily 9:30 am to 7:30 pm; last entry 7 pm for the panoramic terrace, 6:45 pm for the museums. 1 January 2027: 9:30 am to 5:30 pm."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "25 dicembre",
+    "25 December"
+   ],
+   "cost": [
+    "Il monumento è gratuito. Terrazza panoramica, musei e Palazzo Venezia: 18 € intero, 5 € cittadini UE dai 18 ai 25 anni, gratis sotto i 18; biglietto valido 7 giorni. Gratis la prima domenica del mese.",
+    "The monument is free. Panoramic terrace, museums and Palazzo Venezia: €18 full price, €5 for EU citizens aged 18 to 25, free under 18; ticket valid 7 days. Free on the first Sunday of the month."
+   ],
+   "source": "https://vive.cultura.gov.it/it/info-e-orari-1",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "orto": {
+  "set": {
+   "hours": [
+    "In inverno tutti i giorni 9.30–16, ultimo ingresso alle 15. In primavera ed estate fino alle 18.30 circa; 24 e 31 dicembre 9.30–13.30.",
+    "In winter daily 9:30 am to 4 pm, last entry 3 pm. In spring and summer until about 6:30 pm; 24 and 31 December 9:30 am to 1:30 pm."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "25 e 26 dicembre (di giorno)",
+    "25 and 26 December (daytime)"
+   ],
+   "cost": [
+    "5 € intero, 4 € ridotto (6–18 anni e over 65), gratis fino a 5 anni.",
+    "€5 full price, €4 reduced (ages 6–18 and over 65), free up to 5."
+   ],
+   "source": "https://ortobotanicodiroma.it/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "bioparco": {
+  "set": {
+   "hours": [
+    "Tutti i giorni dalle 9.30: fino alle 17 in inverno, alle 18 da fine marzo a fine ottobre; alle 19 nei fine settimana e festivi di primavera ed estate. Ultimo ingresso un'ora prima.",
+    "Daily from 9:30 am: until 5 pm in winter, 6 pm from late March to late October; 7 pm on weekends and holidays in spring and summer. Last entry one hour before."
+   ],
+   "hoursNote": null,
+   "cost": [
+    "19 € intero, 14 € ridotto (bambini oltre 1 metro fino a 10 anni e over 65), gratis sotto 1 metro di altezza.",
+    "€19 full price, €14 reduced (children over 1 metre up to age 10, and over 65), free under 1 metre tall."
+   ],
+   "source": "https://www.bioparco.it/biglietti-bioparco/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "explora": {
+  "set": {
+   "hours": [
+    "Martedì–domenica, turni di 1 ora e 45 alle 10, 12, 15 e 17. Durante le feste: aperto anche lunedì 4 gennaio 2027.",
+    "Tuesday to Sunday, slots of 1 hour 45 minutes at 10 am, 12 noon, 3 and 5 pm. Over the holidays: also open on Monday 4 January 2027."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "Lunedì, 1° gennaio e 25 dicembre",
+    "Mondays, 1 January and 25 December"
+   ],
+   "cost": [
+    "12 € adulti e bambini dai 3 anni, 8 € da 1 a 3 anni, gratis sotto i 12 mesi; giovedì non festivi 8 €.",
+    "€12 for adults and children from 3, €8 from 1 to 3, free under 12 months; €8 on non-holiday Thursdays."
+   ],
+   "source": "https://mdbr.it/visita/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "smmaggiore": {
+  "set": {
+   "hours": [
+    "Basilica in genere tutti i giorni 7–18.45.\nMuseo e terrazze: lunedì–sabato 8–18.30, domenica 12.30–17.",
+    "Basilica usually daily 7 am to 6:45 pm.\nMuseum and terraces: Monday to Saturday 8 am to 6:30 pm, Sunday 12:30 to 5 pm."
+   ],
+   "hoursNote": null,
+   "cost": [
+    "La basilica è gratuita; museo, terrazze e area archeologica sono a pagamento.",
+    "The basilica is free; the museum, terraces and archaeological area are ticketed."
+   ]
+  },
+  "unverified": "Orario della basilica: riportato da più guide; il sito ufficiale indica solo quello del museo."
+ },
+ "smtrastevere": {
+  "set": {
+   "hours": [
+    "In genere tutti i giorni 7.30–20.30; il venerdì apre più tardi. In agosto possibile pausa dalle 12 alle 16.",
+    "Usually daily 7:30 am to 8:30 pm; opens later on Fridays. In August there may be a break from 12 noon to 4 pm."
+   ],
+   "hoursNote": null
+  },
+  "unverified": "Orari: riportati da più guide; il sito ufficiale non era raggiungibile il 29 dicembre 2026."
+ },
+ "vincoli": {
+  "set": {
+   "hours": [
+    "In genere tutti i giorni 8–12.30 e 15–18; da aprile a settembre fino alle 19.",
+    "Usually daily 8 am to 12:30 pm and 3 to 6 pm; until 7 pm from April to September."
+   ],
+   "hoursNote": null
+  },
+  "unverified": "Orari: concordanti su più guide, non confermati da una fonte ufficiale."
+ },
+ "prassede": {
+  "set": {
+   "hours": [
+    "Tutti i giorni 9–12.30 e 15–18. Niente visite durante le messe.",
+    "Daily 9 am to 12:30 pm and 3 to 6 pm. No visits during Mass."
+   ],
+   "hoursNote": null,
+   "source": "https://santaprassede.wordpress.com/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "coronati": {
+  "set": {
+   "hours": [
+    "Oratorio di San Silvestro: lunedì–sabato 9.30–12; il pomeriggio non è garantito.\nChiostro: di solito martedì–venerdì 9.30–12.\nBasilica indicativamente 6.30–12.45 e 15.30–19.30.",
+    "Oratory of San Silvestro: Monday to Saturday 9:30 am to 12 noon; afternoon opening is not guaranteed.\nCloister: usually Tuesday to Friday 9:30 am to 12 noon.\nBasilica roughly 6:30 am to 12:45 pm and 3:30 to 7:30 pm."
+   ],
+   "hoursNote": null,
+   "cost": [
+    "Basilica gratuita; per oratorio e chiostro è gradita un'offerta.",
+    "The basilica is free; a donation is welcome for the oratory and cloister."
+   ],
+   "source": "https://www.turismoroma.it/it/luoghi/basilica-e-complesso-dei-santi-quattro-coronati",
+   "checked": "2026-12-29"
+  },
+  "unverified": "Orario della basilica: indicativo, riportato da più fonti con piccole differenze."
+ },
+ "scalasanta": {
+  "set": {
+   "hours": [
+    "Scala Santa: lunedì–sabato 6–13.30 e 15–18.30, domenica e festivi 7–13.30 e 15–18.30 (da novembre a marzo fino alle 18).\nSancta Sanctorum: lunedì–sabato 9–13.30 e 15–17.15; domenica e festivi 15–17.15.",
+    "Holy Stairs: Monday to Saturday 6 am to 1:30 pm and 3 to 6:30 pm, Sundays and holidays 7 am to 1:30 pm and 3 to 6:30 pm (until 6 pm from November to March).\nSancta Sanctorum: Monday to Saturday 9 am to 1:30 pm and 3 to 5:15 pm; Sundays and holidays 3 to 5:15 pm."
+   ],
+   "hoursNote": null,
+   "cost": [
+    "La Scala Santa è gratuita; Cappella del Sancta Sanctorum 3,50 € intero, 3 € ridotto.",
+    "The Holy Stairs are free; Sancta Sanctorum chapel €3.50 full price, €3 reduced."
+   ],
+   "source": "https://www.scala-santa.com/informazioni/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ },
+ "cappuccini": {
+  "set": {
+   "hours": [
+    "Tutti i giorni 9.30–13.30 e 14.30–18.30, ultimo ingresso un'ora prima; 24 e 31 dicembre solo al mattino.",
+    "Daily 9:30 am to 1:30 pm and 2:30 to 6:30 pm, last entry one hour before; mornings only on 24 and 31 December."
+   ],
+   "hoursNote": null,
+   "closed": [
+    "1° gennaio, Pasqua e 25 dicembre",
+    "1 January, Easter and 25 December"
+   ],
+   "cost": [
+    "10 € intero, 6,50 € ridotto (7–17 anni, over 65, studenti), gratis fino a 6 anni. Audioguida inclusa.",
+    "€10 full price, €6.50 reduced (ages 7–17, over 65, students), free up to 6. Audio guide included."
+   ],
+   "source": "https://www.museoecriptacappuccini.it/",
+   "checked": "2026-12-29"
+  },
+  "unverified": ""
+ }
+}

@@ -161,12 +161,17 @@ export const SOURCES={
 };
 /* informazioni che non è stato possibile verificare, luogo per luogo */
 export const UNVERIFIED={
-"argentina":"Prezzo della passerella per i non residenti: non riportato nella fonte ufficiale consultata.",
-"bioparco":"Prezzo del biglietto: non riportato nella fonte ufficiale consultata.",
-"bocca":"Condizioni di accesso al portico (orari, eventuale offerta): non verificate.",
-"callisto":"Prezzo del biglietto: il sito ufficiale lo mostra solo in fase di prenotazione; le fonti secondarie non concordano.",
-"cappuccini":"Prezzo del biglietto: non riportato nelle pagine ufficiali consultate.",
-"doria":"Prezzo e orari: le fonti disponibili non concordano e il sito ufficiale non è stato consultabile; da controllare su doriapamphilj.it.",
-"sanclemente":"Prezzo e orari degli scavi: non riportati nelle pagine ufficiali consultate.",
-"sanpietro":"Orari della basilica e prezzo della salita alla cupola: non verificati su una fonte ufficiale accessibile."
+"bocca":"Eventuale offerta per la foto: non indicata dalla fonte ufficiale.",
+"caffarella":"Orari: indicazione concordante su più guide, non confermata da una fonte ufficiale.",
+"campo":"Orari del mercato: concordanti su più guide, non confermati da una fonte ufficiale.",
+"coronati":"Orario della basilica: indicativo, riportato da più fonti con piccole differenze.",
+"doria":"Prezzo del biglietto: concordante su più guide, non leggibile sulla pagina ufficiale consultata.",
+"esquilino":"Orari: riportati da più guide, non confermati da una fonte ufficiale.",
+"laterano":"Prezzi di chiostro e museo: non riportati nella pagina ufficiale consultata.",
+"mercato":"Orari: riportati da più guide, non confermati direttamente da una fonte ufficiale.",
+"portasebastiano":"Riapertura del camminamento sulle mura: non confermata nelle pagine ufficiali consultate.",
+"sanpietro":"Prezzo della cupola: concordante su più guide, non leggibile sulla pagina ufficiale consultata.",
+"smmaggiore":"Orario della basilica: riportato da più guide; il sito ufficiale indica solo quello del museo.",
+"smtrastevere":"Orari: riportati da più guide; il sito ufficiale non era raggiungibile il 29 dicembre 2026.",
+"vincoli":"Orari: concordanti su più guide, non confermati da una fonte ufficiale."
 };
