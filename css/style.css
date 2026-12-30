@@ -4186,3 +4186,10 @@ html.quiz-open .vmini{display:none}
 .bk-part:focus-visible,.bk-link:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 @media (min-width:700px){.bk-list{grid-template-columns:1fr 1fr;gap:0 28px}.bk-row:nth-last-child(2):nth-child(odd){padding-bottom:0}}
 .xp-card::before{background:linear-gradient(180deg,rgba(0,34,43,0) 0%,rgba(0,34,43,.12) 24%,rgba(0,34,43,.78) 52%,rgba(0,34,43,.95) 78%,rgba(0,34,43,.97) 100%)}
+/* VIVI Live: orari da adesso */
+.lv-at{font-size:.9rem;font-weight:700;color:var(--petrol)}
+.lv-li-at{flex:none;margin-left:8px;font-size:.98rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--petrol-d)}
+.lv-li-t .lv-li-late{color:#8F2418;font-weight:600}
+.lv-rescue{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:22px;background:#FFF4E2;color:#6B4300}
+.lv-rescue>.ico{flex:none;margin-top:2px}.lv-rescue>.ico svg{display:block;width:20px;height:20px}
+.lv-rescue-t{margin:0;font-weight:600;line-height:1.45}.lv-rescue .btn{margin-top:12px}

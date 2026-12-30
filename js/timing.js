@@ -118,6 +118,12 @@ function walkThrough(stops,start,breaks,date,after){
   return {begin:start,stops:out,pause,end:r5(now),issues:out.filter(x=>x.issue).length};
 }
 
+/* In viaggio: arrivi alle tappe rimaste partendo da adesso (now in minuti). La prima tappa è quella in cui ci si trova. */
+export function timesFrom(stops,now,{breaks=[],date=null}={}){
+  const free=walkThrough(stops,now,breaks,date,0),after=breaks.length?0:mealAfter(free.stops.map(x=>x.end));
+  return after?walkThrough(stops,now,breaks,date,after):free;
+}
+
 /* Rimedio agli orari che non tornano: prima un'altra ora di partenza, poi un altro ordine delle tappe (la strada più breve tra quelle
    con meno problemi). leg(a,b) → {legKm,transit}. null = non si può migliorare. */
 export function fixDay(stops,opts,leg){

@@ -12,7 +12,7 @@ import {IT as TXT_IT,EN as TXT_EN} from "./i18n/companion.js";
 addTexts(TXT_IT,TXT_EN);   /* testi della modifica e di VIVI Live, scaricati con questo modulo */
 import {makeModel,extraOf,placeOf} from "./editor.js";
 import {ACTIONS,propose,dayPart,dayProgress,tripProgress,remainingMins,nextIndex,distanceTo,dayIntro,daySummary,tripSummary,
-  variant,closedHint,verified,isDone} from "./live.js";
+  liveTimes,variant,closedHint,verified,isDone} from "./live.js";
 
 let C=null,root=null,open_=false,returnFocus=null,pos=null,introSeen=new Set(),summary=null,prop=null,lastKey="";
 /* VIVI Voice: all'arrivo a una nuova tappa VIVI propone l'audioguida (mai in automatico) */
@@ -84,7 +84,8 @@ function snapshot(){
   const st=S(),di=st.active,m=model(),visited=st.visited||m.days.map(g=>g.map(()=>false));
   const cur=Math.min(st.cur?st.cur[di]||0:0,m.days[di].length-1);
   const visitedIds=[];m.days.forEach((g,dj)=>g.forEach((id,i)=>{if(isDone(visited,dj,i))visitedIds.push(id);}));
-  return {st,di,m,visited,cur,visitedIds,days:m.days.length,p:placeOf(m.days[di][cur])};
+  const T=liveTimes(m,di,visited,cur,st.answers,{start:st.plan&&st.plan.start});
+  return {T,st,di,m,visited,cur,visitedIds,days:m.days.length,p:placeOf(m.days[di][cur])};
 }
 
 /* ---------- Disegno della schermata ---------- */
@@ -102,6 +103,7 @@ function render({focus=false}={}){
         intro(x,dp),
         arrivalCard(x),
         primary(x),
+        rescueCard(x),
         nextCard(x),
         needs(x),
         dayList(x,dp,tp))),
@@ -173,6 +175,16 @@ function markVisited(x){
   const msg=dayProgress(after.m,after.di,after.visited).complete?t("live.dayComplete"):t("live.marked",{name:x.p.name});
   C.toast(msg);
 }
+const hm=m=>Math.floor(m/60)%24+":"+String(m%60).padStart(2,"0");
+/* Una tappa di oggi che si perderebbe: finché si è in tempo si propone di andarci subito */
+function rescueCard(x){
+  const r=x.T.rescue;if(!r)return null;
+  const {el}=C,q=placeOf(x.m.days[x.di][r.i]);
+  return el("section",{class:"lv-rescue"},C.icon("clock"),
+    el("div",null,
+      el("p",{class:"lv-rescue-t",text:t(r.ok?"live.rescue":"live.rescueNo",{name:q.name,time:hm(r.at)})}),
+      r.ok?el("button",{type:"button",class:"btn btn-red btn-sm",onclick:()=>C.setCurrent(x.di,r.i)},t("live.rescueGo")):null));
+}
 function nextCard(x){
   const {el}=C,ni=nextIndex(x.m,x.di,x.visited,x.cur);
   const r=remainingMins(x.m,x.di,x.visited,x.cur);
@@ -193,7 +205,8 @@ function nextCard(x){
       photoBox(q,240),
       el("span",{class:"lv-next-txt"},
         el("strong",{lang:"it",text:q.name}),
-        el("span",{text:[areaText(q.area),d?t(d.from==="here"?"live.distYou":"live.distStop",{d:kmT(d.km)}):null].filter(Boolean).join(" · ")})),
+        el("span",{text:[areaText(q.area),d?t(d.from==="here"?"live.distYou":"live.distStop",{d:kmT(d.km)}):null].filter(Boolean).join(" · ")}),
+        x.T.at[ni]!=null?el("b",{class:"lv-at",text:t(x.T.live?"live.atFrom":"live.atPlan",{time:hm(x.T.at[ni])})}):null),
       C.icon("chevR")),
     rem,
     el("p",{class:"lv-fine",text:t("live.estimates")}));
@@ -219,7 +232,9 @@ function dayList(x,dp,tp){
           el("span",{class:"lv-dot","aria-hidden":"true"},done?C.icon("check"):String(i+1)),
           photoBox(p,112,"sm"),
           el("span",{class:"lv-li-t"},el("strong",{lang:"it",text:p.name}),el("span",{text:p.customMins?t("live.minsCustom",{min:p.customMins}):p.time}),
-            done?el("span",{class:"sr-only",text:t("live.visited")}):null)));
+            x.T.issue[i]&&!done?el("span",{class:"lv-li-late",text:t(x.T.issue[i].k==="early"?"time.early":"time.late",{time:hm(x.T.issue[i].at)})}):null,
+            done?el("span",{class:"sr-only",text:t("live.visited")}):null),
+          !done&&x.T.at[i]!=null&&!(x.T.live&&cur)?el("b",{class:"lv-li-at"},el("span",{class:"sr-only",text:t("time.arrive")+" "}),hm(x.T.at[i])):null));
     })),
     el("div",{class:"lv-day-foot"},
       el("button",{type:"button",class:"btn-link",onclick:()=>C.navigate("itinerario")},ic("list"),t("live.fullItinerary")),
@@ -270,7 +285,7 @@ function placeFacts(c,refKind){
   if(prop&&prop.a==="rain"&&p.cover)why.push(t("live.cover."+p.cover));
   if(prop&&prop.a==="different")why.push(t("live.why.different"));
   if(prop&&prop.a==="sunset")why.push(t("live.why.sunset",{when:placeText(p.when)}));
-  const nw=new Date(),en=c.shut?null:entry(p.id,nw.getHours()*60+nw.getMinutes(),localDate(nw)),hm=m=>Math.floor(m/60)+":"+String(m%60).padStart(2,"0");
+  const nw=new Date(),en=c.shut?null:entry(p.id,nw.getHours()*60+nw.getMinutes(),localDate(nw));
   return [
     el("div",{class:"lv-facts"},bits),
     why.length?el("p",{class:"lv-why",text:why.join(" · ")}):null,

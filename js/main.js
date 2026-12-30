@@ -170,7 +170,7 @@ function optionButton(q,o,idx){
   }else{
     btn=el("button",attrs(q.compact?"opt-compact":"opt-tile"),q.compact?null:glyph(),copy,check);
   }
-  btn.addEventListener("click",()=>onOption(q,o[0],btn));
+  btn.addEventListener("click",e=>onOption(q,o[0],btn,e));
   return btn;
 }
 function questionBlock(q,single){
@@ -244,7 +244,17 @@ function syncSelPill(){
   p.textContent=n?t("quiz.selCount."+k,{n}):"";p.classList.toggle("on",n>0);
 }
 const ORDER=k=>Q[k].opts.map(o=>o[0]);
-function onOption(q,value,btn){
+/* Domande a scelta singola: con un tocco si passa alla successiva (un tocco in meno per domanda). Solo con dito o mouse: da tastiera
+   si resta sulla domanda e si usa «Avanti». Mai sull'ultima, e mai se manca ancora qualcosa (es. quanti giorni). */
+let autoT=0;
+function autoNext(q,ev){
+  clearTimeout(autoT);
+  if(q.multi||!ev||!(ev.detail>0))return;   /* detail 0 = tastiera */
+  const step=state.step,v=visible();
+  if(v.indexOf(step)===v.length-1||stepError(step))return;
+  autoT=setTimeout(()=>{if(state.step===step&&!stepError(step)&&histState()&&histState().r==="crea")goNext();},reduceMotion()?250:420);
+}
+function onOption(q,value,btn,ev){
   /* il quiz è iniziato: la mappa si prepara in sottofondo, quando il browser è libero (non rallenta il quiz) */
   if(!window.L)(window.requestIdleCallback||(f=>setTimeout(f,1200)))(()=>loadLeaflet(),{timeout:4000});
   track("quiz_start",{lang:getLang()});   /* una sola volta per pagina */
@@ -262,6 +272,7 @@ function onOption(q,value,btn){
   syncOptions();$("#quizError").textContent="";
   quizPhoto();
   if(q.multi&&!reduceMotion()){const pill=$("#qzSel");if(pill){pill.classList.remove("bump");void pill.offsetWidth;pill.classList.add("bump");}}
+  autoNext(q,ev);
   if(q.key==="company")renderBar();   /* «In famiglia» aggiunge il passaggio sui bambini: 7 invece di 6 */
 }
 function syncOptions(){
@@ -412,6 +423,14 @@ function photoImg(ph,alt,width,{eager,now}={}){
   if(img.complete&&img.naturalWidth)show();
   return img;
 }
+/* Riquadro alto (copertine e schede sul telefono): se c'è, si usa il ritaglio verticale. Una foto orizzontale verrebbe ingrandita
+   quasi tre volte e apparirebbe sfocata. Se il ritaglio non arriva (es. senza rete), si torna alla foto normale. */
+function fitPhoto(ph,alt,w,h,opts){
+  if(!ph.p||!(h>w*1.2)||h<300)return null;
+  const img=photoImg({...ph,...ph.p},alt,Math.ceil(Math.max(w,h*ph.p.ratio)),opts);
+  img.addEventListener("error",e=>{e.stopImmediatePropagation();img.replaceWith(photoImg(ph,alt,Math.max(w,h*ph.ratio),opts));},{capture:true,once:true});
+  return img;
+}
 function placePhoto(container,ph,alt,width){
   container.style.backgroundColor=ph.color;            /* segnaposto: colore medio della foto mentre si carica */
   /* Larghezza da coprire misurata sul riquadro reale (object-fit:cover: conta anche l'altezza × proporzioni della foto):
@@ -421,7 +440,7 @@ function placePhoto(container,ph,alt,width){
   /* già vicino allo schermo (di solito arriva da lazyLoad): caricamento subito, senza un secondo rinvio del browser
      (con loading="lazy" dentro le file scorrevoli orizzontali Safari può non avviare mai il caricamento) */
   const near=r.width>0&&r.bottom>-innerHeight&&r.top<innerHeight*2&&r.right>-innerWidth&&r.left<innerWidth*2;
-  container.append(photoImg(ph,alt,width,{now:near}));
+  container.append((r.width>0&&fitPhoto(ph,alt,r.width,r.height,{now:near}))||photoImg(ph,alt,width,{now:near}));
   container.classList.add("has-photo");
 }
 function afterLoad(fn){if(document.readyState==="complete")fn();else window.addEventListener("load",()=>fn(),{once:true});}
@@ -552,8 +571,8 @@ function renderCover(plan,a){
   const p=coverPlace(plan);
   if(media.dataset.place!==(p?p.id:"")){
     media.replaceChildren();media.dataset.place=p?p.id:"";
-    if(p){const ph=PHOTOS[p.id];media.style.backgroundColor=ph.color;const box=media.getBoundingClientRect(),w=Math.max(box.width||window.innerWidth,(box.height||400)*ph.ratio);
-    media.append(photoImg(ph,"",Math.min(w,1280),{eager:true}));}
+    if(p){const ph=PHOTOS[p.id];media.style.backgroundColor=ph.color;const box=media.getBoundingClientRect(),bw=box.width||window.innerWidth,bh=box.height||(isNarrow()?window.innerHeight*.9:520),w=Math.max(bw,bh*ph.ratio);   /* schermata ancora nascosta dietro il quiz: altezza stimata, non 400 px */
+    media.append(fitPhoto(ph,"",bw,bh,{eager:true})||photoImg(ph,"",Math.min(w,1280),{eager:true}));}
   }
   if(p){
     const ph=PHOTOS[p.id];

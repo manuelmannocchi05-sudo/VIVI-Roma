@@ -154,6 +154,14 @@ export const PHOTOS={
 "kind": "place",
 "license": "Unsplash License",
 "licenseUrl": "https://unsplash.com/license",
+"p": {
+"base": "img/places/borghese-u6539bp",
+"ratio": 0.6667,
+"w": [
+720,
+1080
+]
+},
 "ratio": 1.5035,
 "source": "https://unsplash.com/photos/KK9aGVIGKXo",
 "w": [
@@ -282,6 +290,14 @@ export const PHOTOS={
 "kind": "place",
 "license": "Unsplash License",
 "licenseUrl": "https://unsplash.com/license",
+"p": {
+"base": "img/places/castel-u75aa7p",
+"ratio": 0.6667,
+"w": [
+720,
+1080
+]
+},
 "ratio": 1.5118,
 "source": "https://unsplash.com/photos/zUvZsrB94mk",
 "w": [
@@ -443,15 +459,23 @@ export const PHOTOS={
 ]
 },
 "colosseo": {
-"author": "FeaturedPics",
-"base": "img/places/colosseo",
-"color": "#a69a91",
-"file": "Colosseo 2020.jpg",
+"author": "Vinicius \"amnx\" Amano",
+"base": "img/places/colosseo-ubc008",
+"color": "#877a6c",
+"file": "photo-1575460519308-b221d02bc008",
 "kind": "place",
-"license": "CC BY-SA 4.0",
-"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-"ratio": 1.4275,
-"source": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg",
+"license": "Unsplash License",
+"licenseUrl": "https://unsplash.com/license",
+"p": {
+"base": "img/places/colosseo-ubc008p",
+"ratio": 0.6667,
+"w": [
+720,
+1080
+]
+},
+"ratio": 1.3333,
+"source": "https://unsplash.com/photos/x1X3O0HIYtQ",
 "w": [
 480,
 800,
@@ -609,6 +633,14 @@ export const PHOTOS={
 "kind": "place",
 "license": "Unsplash License",
 "licenseUrl": "https://unsplash.com/license",
+"p": {
+"base": "img/places/fori-uae9f9p",
+"ratio": 0.6667,
+"w": [
+720,
+1080
+]
+},
 "ratio": 1.5082,
 "source": "https://unsplash.com/photos/Cey1p6UlHy4",
 "w": [
@@ -618,15 +650,23 @@ export const PHOTOS={
 ]
 },
 "foropalatino": {
-"author": "Wolfgang Moroder",
-"base": "img/places/foropalatino",
-"color": "#64767b",
-"file": "Foro Romano Musei Capitolini Roma.jpg",
+"author": "Massimo Virgilio",
+"base": "img/places/foropalatino-u54aeb",
+"color": "#8a8e8d",
+"file": "photo-1612021148925-466704654aeb",
 "kind": "place",
-"license": "CC BY-SA 3.0",
-"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-"ratio": 1.7766,
-"source": "https://commons.wikimedia.org/wiki/File:Foro_Romano_Musei_Capitolini_Roma.jpg",
+"license": "Unsplash License",
+"licenseUrl": "https://unsplash.com/license",
+"p": {
+"base": "img/places/foropalatino-u54aebp",
+"ratio": 0.6667,
+"w": [
+720,
+1080
+]
+},
+"ratio": 1.3333,
+"source": "https://unsplash.com/photos/bzItNUjmjpU",
 "w": [
 480,
 800,
@@ -959,6 +999,14 @@ export const PHOTOS={
 "kind": "place",
 "license": "Unsplash License",
 "licenseUrl": "https://unsplash.com/license",
+"p": {
+"base": "img/places/pantheon-u6faebp",
+"ratio": 0.6667,
+"w": [
+720,
+1080
+]
+},
 "ratio": 1.5,
 "source": "https://unsplash.com/photos/gmzBR1iREcs",
 "w": [
@@ -991,6 +1039,13 @@ export const PHOTOS={
 "kind": "place",
 "license": "Unsplash License",
 "licenseUrl": "https://unsplash.com/license",
+"p": {
+"base": "img/places/popolo-uad8ccp",
+"ratio": 0.6667,
+"w": [
+720
+]
+},
 "ratio": 1.6,
 "source": "https://unsplash.com/photos/syD7t4liA90",
 "w": [
@@ -1103,6 +1158,14 @@ export const PHOTOS={
 "kind": "place",
 "license": "Unsplash License",
 "licenseUrl": "https://unsplash.com/license",
+"p": {
+"base": "img/places/sanpietro-uc2b7cp",
+"ratio": 0.6667,
+"w": [
+720,
+1080
+]
+},
 "ratio": 1.5,
 "source": "https://unsplash.com/photos/l2_0nd-GdnU",
 "w": [
@@ -1199,6 +1262,14 @@ export const PHOTOS={
 "kind": "place",
 "license": "Unsplash License",
 "licenseUrl": "https://unsplash.com/license",
+"p": {
+"base": "img/places/spagna-u8d25bp",
+"ratio": 0.6667,
+"w": [
+720,
+1080
+]
+},
 "ratio": 1.5,
 "source": "https://unsplash.com/photos/o279425SRFY",
 "w": [
@@ -1279,6 +1350,14 @@ export const PHOTOS={
 "kind": "place",
 "license": "Unsplash License",
 "licenseUrl": "https://unsplash.com/license",
+"p": {
+"base": "img/places/trevi-u6f419p",
+"ratio": 0.6667,
+"w": [
+720,
+1080
+]
+},
 "ratio": 1.5,
 "source": "https://unsplash.com/photos/Eh8fAucoGRc",
 "w": [
@@ -1295,6 +1374,13 @@ export const PHOTOS={
 "kind": "place",
 "license": "Unsplash License",
 "licenseUrl": "https://unsplash.com/license",
+"p": {
+"base": "img/places/trilussa-ubf541p",
+"ratio": 0.6667,
+"w": [
+720
+]
+},
 "ratio": 1.5993,
 "source": "https://unsplash.com/photos/VESb7LdZTw8",
 "w": [

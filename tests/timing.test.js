@@ -62,3 +62,16 @@ test("ora di partenza: valida, conservata dalle modifiche e nel link; i link pre
   assert.deepEqual(decodeShare(encodeShare(a,days,x,"2027-01-12")).extra.beg,[600,null]);
   assert.equal("beg" in cleanExtra({mins:{navona:60}},days),false);
 });
+test("VIVI Live: arrivi da adesso, tappa da salvare, programma previsto negli altri giorni",async()=>{
+  const {liveTimes}=await import("../js/live.js");
+  const a={company:"couple",familiarity:"first",duration:"one",days:null,interests:["history"],mood:["iconic"],pace:"balanced",budget:"mid",walking:"medium"};
+  const m=makeModel([["navona","pantheon","argentina"]],null),v=[[false,false,false]];
+  const at=(h,mi)=>new Date(2027,0,12,h,mi);
+  const r=liveTimes(m,0,v,0,a,{now:at(14,30),start:"2027-01-12"});
+  assert.equal(r.live,true);assert.equal(r.at[0],870);assert.ok(r.at[1]>900&&r.at[2]>r.at[1]);
+  assert.equal(r.issue[2].k,"late");assert.deepEqual(r.rescue,{i:2,at:945,ok:true});
+  assert.equal(liveTimes(m,0,v,0,a,{now:at(15,40),start:"2027-01-12"}).rescue.ok,false);
+  const p=liveTimes(m,0,v,0,a,{now:at(14,30),start:"2027-01-20"});
+  assert.equal(p.live,false);assert.equal(p.at[0],570);assert.equal(p.rescue,null);
+  assert.equal(liveTimes(m,0,[[true,true,true]],2,a,{now:at(14,30)}).at[0],undefined);
+});

@@ -1,11 +1,6 @@
 {
  "photos": [
   {
-   "key": "colosseo",
-   "kind": "place",
-   "file": "Colosseo 2020.jpg"
-  },
-  {
    "key": "navona",
    "kind": "place",
    "file": "Piazza Navona Sant'Agnese in Agone fontana dei Fiumi Roma.jpg"
@@ -119,11 +114,6 @@
    "key": "sanpaolo",
    "kind": "place",
    "file": "StPaul.jpg"
-  },
-  {
-   "key": "foropalatino",
-   "kind": "place",
-   "file": "Foro Romano Musei Capitolini Roma.jpg"
   },
   {
    "key": "campidoglio",

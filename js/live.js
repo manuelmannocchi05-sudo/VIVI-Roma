@@ -2,10 +2,11 @@
    Logica pura, senza DOM e senza servizi esterni: saluti, riepiloghi e proposte per le azioni rapide
    («Ho fame», «Sono stanco», «Sta piovendo»…). È un sistema a regole che usa solo il catalogo, le risposte
    al quiz, le tappe visitate, il tempo stimato e, se l'utente l'ha concessa, la posizione.
-   Non è un chatbot generativo e non conosce dati in tempo reale: niente meteo, orari del tramonto,
-   traffico o tempi a piedi. Le distanze sono in linea d'aria, i tempi sono stime della guida.
+   Non è un chatbot generativo e non conosce dati in tempo reale: niente meteo né
+   traffico. Le distanze sono in linea d'aria; tempi di visita e arrivi sono stime della guida (js/timing.js).
    Ogni proposta contiene il nuovo modello del viaggio: si applica solo se l'utente la accetta. */
-import {RULES,closedOn,localDate} from "./calendar.js";
+import {RULES,closedOn,localDate,dateOf} from "./calendar.js";
+import {timesFrom,dayTimes,entry,legMins} from "./timing.js";
 import {PLACES,EXCLUSIVE,km,timeRange,config,scorePlace,spendOf,budgetQuota,units} from "./planner.js";
 import {cloneModel,addStop,removeStop,replaceStop,moveToDay,addBreak,setMins,recalcRest,stopMins,dayStats,midMins,placeOf,
   MAX_STOPS} from "./editor.js";
@@ -42,6 +43,26 @@ export function remainingMins(model,di,visited,cur=0){
   const visits=ids.reduce((s,id,i)=>s+(isDone(visited,di,i)?0:stopMins(model,id)),0);
   const pauses=(model.brk[di]||[]).filter(b=>b.at>cur).reduce((s,b)=>s+b.mins,0);
   return {visits,pauses,total:visits+pauses};
+}
+/* Orari delle tappe rimaste. Oggi, tra le 7 e le 21: da adesso, a partire dalla tappa corrente (live:true). Altrimenti il programma
+   previsto. → {live,at:{indice:minuti},issue:{indice:{k,at}},rescue:{i,at,ok}|null}
+   rescue: la prima tappa che si perderebbe; ok = andandoci subito si entra ancora. */
+export function liveTimes(model,di,visited,cur,a,{now=new Date(),start=null}={}){
+  const ids=model.days[di]||[],leg=config(a).walk.leg,today=localDate(now),date=start?dateOf(start,di):null,min=now.getHours()*60+now.getMinutes();
+  const live=(!date||date===today)&&min>=420&&min<=1260;
+  const idx=ids.map((_,i)=>i).filter(i=>!isDone(visited,di,i)&&(!live||i>=cur));
+  const mk=list=>list.map((i,k)=>{const p=byId.get(ids[i]),d=k?km(byId.get(ids[list[k-1]]),p):null;return {id:ids[i],mins:stopMins(model,ids[i]),legKm:d,transit:d!=null&&d>leg,slot:p.slot};});
+  const out={live,at:{},issue:{},rescue:null};if(!idx.length)return out;
+  const brk=(model.brk[di]||[]),when=live?today:date;
+  let list=idx,T;
+  if(live)T=timesFrom(mk(idx),Math.round(min/5)*5,{date:when,breaks:brk.filter(b=>b.at>idx[0]).map(b=>({at:idx.filter(i=>i<b.at).length,mins:b.mins}))});
+  else{list=ids.map((_,i)=>i);T=dayTimes(mk(list),{begin:model.beg&&model.beg[di],breaks:brk,date:when});}
+  T.stops.forEach((s,k)=>{out.at[list[k]]=s.at;if(s.issue)out.issue[list[k]]=s.issue;});
+  if(live){
+    const i=list.slice(1).find(j=>out.issue[j]&&out.issue[j].k==="late"&&closedOn(ids[j],today)!=="full");
+    if(i!=null){const from=byId.get(ids[list[0]]),to=byId.get(ids[i]),d=km(from,to),arr=min+legMins(d,d>leg),e=entry(ids[i],arr,today);out.rescue={i,at:out.issue[i].at,ok:!(e&&e.k)};}
+  }
+  return out;
 }
 /* Prossima tappa non ancora visitata dopo quella corrente */
 export function nextIndex(model,di,visited,cur){

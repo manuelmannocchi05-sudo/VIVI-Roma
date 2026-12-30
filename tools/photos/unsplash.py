@@ -31,6 +31,18 @@ def run():
         data[k] = {"author": e["author"], "base": f"img/places/{name}", "color": "#%02x%02x%02x" % im.resize((1, 1), Image.BOX).getpixel((0, 0)),
                    "file": "photo-" + e["id"], "kind": "place", "license": "Unsplash License", "licenseUrl": "https://unsplash.com/license",
                    "ratio": round(im.width / im.height, 4), "source": "https://unsplash.com/photos/" + e["page"], "w": WIDTHS}
+        if "portrait" in e:      # ritaglio verticale 2:3 per copertine a tutto schermo sul telefono
+            big = Image.open(io.BytesIO(urllib.request.urlopen(f"https://images.unsplash.com/photo-{e['id']}?w=2700&q=88&fm=jpg", timeout=90).read())).convert("RGB")
+            nw = int(big.height * 2 / 3); x = min(max(int(e["portrait"] * big.width - nw / 2), 0), big.width - nw); big = big.crop((x, 0, x + nw, big.height))
+            pw = [w for w in (720, 1080) if w <= big.width * 1.05]
+            for w in pw:
+                q = 74 if w == 720 else 66; im2 = big.resize((w, round(w * 1.5)), Image.LANCZOS)
+                while True:
+                    b = io.BytesIO(); im2.save(b, "WEBP", quality=q, method=6)
+                    if b.tell() <= (190 if w == 720 else 300) * 1024 or q < 36: break
+                    q -= 5
+                open(os.path.join(ROOT, "img", "places", f"{name}p-{w}.webp"), "wb").write(b.getvalue())
+            data[k]["p"] = {"base": f"img/places/{name}p", "w": pw, "ratio": 0.6667}
         print("ok", k, round(r, 2))
     open(P, "w", encoding="utf-8").write(head.replace("Fotografie da Wikimedia Commons, con licenza verificata", "Fotografie da Wikimedia Commons (e, dove indicato, Unsplash: tools/photos/unsplash.py), con licenza verificata")
                                          + json.dumps(data, ensure_ascii=False, indent=0, sort_keys=True) + ";\n")
