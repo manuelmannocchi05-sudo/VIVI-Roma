@@ -6,6 +6,7 @@ import {cleanStart,dateOf} from "./calendar.js";
 import {QUIZ,WALK_OPTS} from "./quiz-data.js";
 import {t,durationLabel,locale} from "./i18n.js";
 import {timeRange} from "./planner.js";
+import {cleanBegin} from "./timing.js";
 
 export const STORE_KEY="vivi-roma:viaggi:v1";
 export const MAX_TRIPS=30;
@@ -37,7 +38,7 @@ function cleanDays(d){
 }
 
 /* ---------- Modifiche dell'utente (VIVI Roma 2.0): pause e durate di visita scelte ----------
-   extra = {brk:[[{at,kind,mins}],…] per giornata, mins:{id:minuti}}. Facoltativo: i viaggi senza modifiche restano come prima,
+   extra = {brk:[[{at,kind,mins}],…] per giornata, mins:{id:minuti}, beg:[ora di partenza per giornata, in minuti, o null]}. Facoltativo: i viaggi senza modifiche restano come prima,
    e le versioni precedenti dell'app, che non lo conoscono, aprono comunque le stesse tappe. */
 const BRK_KINDS=["lunch","dinner","rest"];
 const int=(x,lo,hi)=>{const n=Math.round(Number(x));return Number.isFinite(n)&&n>=lo&&n<=hi?n:null;};
@@ -50,13 +51,15 @@ export function cleanExtra(x,days){
   }).filter(Boolean).slice(0,4).sort((p,q)=>p.at-q.at));
   const ids=new Set(days.flat()),mins={};
   if(x.mins&&typeof x.mins==="object")Object.keys(x.mins).sort().forEach(id=>{if(ID.test(id)&&ids.has(id)){const m=int(x.mins[id],15,360);if(m!==null)mins[id]=m;}});
-  return brk.some(g=>g.length)||Object.keys(mins).length?{brk,mins}:null;
+  const beg=days.map((_,i)=>Array.isArray(x.beg)&&x.beg[i]!=null?cleanBegin(x.beg[i]):null),hasBeg=beg.some(b=>b!==null);
+  return brk.some(g=>g.length)||Object.keys(mins).length||hasBeg?{brk,mins,...(hasBeg?{beg}:{})}:null;
 }
 /* Applica pause e durate all'itinerario ricostruito dal motore: tempi della giornata e pause da mostrare. */
 export function applyExtra(plan,extra){
   plan.days.forEach((d,i)=>{
     const ids=d.stops.map(s=>s.id);
     d.breaks=extra&&extra.brk&&extra.brk[i]?extra.brk[i].filter(b=>b.at<=ids.length).map(b=>({...b})):[];
+    d.begin=extra&&extra.beg?extra.beg[i]??null:null;
     d.breakMins=d.breaks.reduce((s,b)=>s+b.mins,0);
     let lo=0,hi=0;
     d.stops.forEach(s=>{
@@ -187,7 +190,7 @@ const SHORT=["company","familiarity","duration","days","interests","mood","pace"
 export function encodeShare(a,days,extra=null,start=null){
   const x=cleanExtra(extra,days),s=cleanStart(start);
   const base=[SHORT.map(k=>k==="interests"||k==="mood"?[].concat(a[k]||[]).join(","):a[k]||""),days.map(d=>d.join(","))];
-  if(x)base.push([x.brk.map(g=>g.map(b=>b.at+":"+b.kind+":"+b.mins).join(",")),Object.entries(x.mins).map(([id,m])=>id+":"+m).join(",")]);
+  if(x)base.push([x.brk.map(g=>g.map(b=>b.at+":"+b.kind+":"+b.mins).join(",")),Object.entries(x.mins).map(([id,m])=>id+":"+m).join(","),...(x.beg?[x.beg.map(b=>b??"").join(",")]:[])]);
   if(s){if(!x)base.push(0);base.push(s);}   /* quarto elemento: data di partenza */
   return "1."+b64(JSON.stringify(base));
 }
@@ -201,10 +204,10 @@ export function decodeShare(str){
     const d=cleanDays((days||[]).map(x=>String(x).split(",").filter(Boolean)));
     if(!answers||!d)return null;
     let extra=null;
-    if(Array.isArray(ex)&&ex.length===2){
+    if(Array.isArray(ex)&&(ex.length===2||ex.length===3)){
       const brk=(Array.isArray(ex[0])?ex[0]:[]).map(g=>String(g||"").split(",").filter(Boolean).map(s=>{const [at,kind,mins]=s.split(":");return {at:+at,kind,mins:+mins};}));
       const mins={};String(ex[1]||"").split(",").filter(Boolean).forEach(s=>{const [id,v]=s.split(":");mins[id]=+v;});
-      extra=cleanExtra({brk,mins},d);
+      extra=cleanExtra({brk,mins,beg:String(ex[2]||"").split(",").map(v=>v===""?null:+v)},d);
     }
     const start=cleanStart(st);
     return {answers,days:d,...(extra?{extra}:{}),...(start?{start}:{})};

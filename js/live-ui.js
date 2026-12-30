@@ -5,6 +5,8 @@
    il programma di oggi e i riepiloghi di fine giornata e di fine viaggio.
    Una tappa diventa visitata solo quando l'utente lo dice: la posizione non segna nulla da sola.
    La posizione si chiede solo quando l'utente la vuole (una lettura, nessun tracciamento) e resta in memoria. */
+import {entry} from "./timing.js";
+import {localDate} from "./calendar.js";
 import {t,num1,numHalf,placeText,areaText,placeGloss,getLang,paceLabel,addTexts} from "./i18n.js";
 import {IT as TXT_IT,EN as TXT_EN} from "./i18n/companion.js";
 addTexts(TXT_IT,TXT_EN);   /* testi della modifica e di VIVI Live, scaricati con questo modulo */
@@ -268,12 +270,13 @@ function placeFacts(c,refKind){
   if(prop&&prop.a==="rain"&&p.cover)why.push(t("live.cover."+p.cover));
   if(prop&&prop.a==="different")why.push(t("live.why.different"));
   if(prop&&prop.a==="sunset")why.push(t("live.why.sunset",{when:placeText(p.when)}));
+  const nw=new Date(),en=c.shut?null:entry(p.id,nw.getHours()*60+nw.getMinutes(),localDate(nw)),hm=m=>Math.floor(m/60)+":"+String(m%60).padStart(2,"0");
   return [
     el("div",{class:"lv-facts"},bits),
     why.length?el("p",{class:"lv-why",text:why.join(" · ")}):null,
     el("p",{class:"lv-check"+(verified(p)?" ok":"")},verified(p)?t("live.verified",{date:p.checked.split("-").reverse().join("/")}):t(p.public?"live.public":"live.unverified"),
       p.hours&&verified(p)?" · "+placeText(p.hours):""),
-    c.shut?el("p",{class:"lv-shut",text:t("live.closedToday",{days:placeText(p.closed)})}):null];
+    c.shut?el("p",{class:"lv-shut",text:t("live.closedToday",{days:placeText(p.closed)})}):en&&en.k?el("p",{class:"lv-shut",text:t(en.k==="early"?"time.shutNow":"time.lateNow",{time:hm(en.at)})}):null];
 }
 function propSheet(x){
   const {el}=C,{a,r}=prop,opts=r.options,k=Math.min(prop.k,Math.max(0,opts.length-1)),o=opts[k];

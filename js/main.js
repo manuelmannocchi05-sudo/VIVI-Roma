@@ -1,7 +1,8 @@
 /* VIVI Roma — interfaccia: quiz, risultati, foto, mappa, navigazione. */
-import {PLACES,buildItinerary,restoreItinerary} from "./planner.js";
+import {PLACES,buildItinerary,restoreItinerary,timeRange,km} from "./planner.js";
 import {createStore,tripFromPlan,tripTitle,MAX_TRIPS,NAME_MAX,shareUrl,shareText,decodeShare,applyExtra} from "./trips.js";
 import {RULES,closedOn,conflicts,betterOrder,dateOf,cleanStart,localDate} from "./calendar.js";
+import {dayTimes,fixDay,legMins,sunset,entry,BEGIN_MIN,BEGIN_MAX} from "./timing.js";
 import {activeSteps,STEPS,QUIZ,moodsOf,engineAnswers} from "./quiz-data.js";
 import {loadLang,t,getLang,setLang,detectLang,onLangChange,locale,num1,numHalf,qText,optText,stepText,moodLabels,answerLabel,durationLabel,paceLabel,placeText,placeGloss,areaText,foodTip,applyStatic} from "./i18n.js";
 import {PHOTOS} from "./data/photos.js";
@@ -665,7 +666,7 @@ function toCalendar(){
     const url=shareUrl(location.href,state.answers,plan),total=plan.days.length;
     const ev=plan.days.map((d,i)=>({date:dateOf(plan.start,i),next:dateOf(plan.start,i+1),url,
       title:"VIVI Roma · "+(total>1?t("res.day",{n:i+1})+": ":"")+dayTitle(d),
-      text:d.stops.map((s,k)=>(k+1)+". "+s.name+(shutOn(s,i)==="full"?" ("+t("when.shutTag")+")":"")).join("\n")+"\n\n"+t("share.check")}));
+      text:(tm=>d.stops.map((s,k)=>t("time.about",{time:hhmm(tm.stops[k].at)})+" · "+s.name+(shutOn(s,i)==="full"?" ("+t("when.shutTag")+")":"")).join("\n")+"\n\n"+t("time.note")+"\n"+t("share.check"))(timesOf(d,i))}));
     const a=el("a",{href:URL.createObjectURL(new Blob([tripIcs(ev,{id:state.savedId||"v"+plan.start})],{type:"text/calendar;charset=utf-8"})),download:"VIVI-Roma-"+plan.start+".ics"});
     document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
     toast(t("when.calDone"));
@@ -744,24 +745,61 @@ function routeSketch(day,di){
     svg,
     el("span",{class:"rc-note",text:t("res.routeNote")}));
 }
+/* ---------- Orari indicativi della giornata (js/timing.js) ---------- */
+const hhmm=m=>Math.floor(m/60)%24+":"+String(m%60).padStart(2,"0");
+const midOf=p=>{if(p.customMins)return p.customMins;const r=timeRange(p);return Math.round((r[0]+r[1])/2);};
+const timeStops=day=>day.stops.map(p=>({id:p.id,mins:midOf(p),legKm:p.legKm,transit:p.transit,slot:p.slot}));
+const timeOpts=(day,di,plan=state.plan)=>({begin:day.begin,breaks:day.breaks||[],date:plan.start?dateOf(plan.start,di):null});
+const timesOf=(day,di,plan)=>dayTimes(timeStops(day),timeOpts(day,di,plan));
+function withBegin(di,min,x=state.plan.extra){
+  const n=state.plan.days.length,beg=Array.from({length:n},(_,i)=>x&&x.beg?x.beg[i]??null:null);beg[di]=min;
+  return {brk:x?x.brk:state.plan.days.map(()=>[]),mins:x?x.mins:{},beg};
+}
+function setBegin(di,min){
+  if(applyEdit(planIds(),withBegin(di,min),{status:"time.saved"})){const s=$("#begin-"+di);if(s)s.focus({preventScroll:true});}
+}
+const dayFix=(day,di)=>{const leg=state.plan.cfg.walk.leg;
+  return fixDay(timeStops(day),timeOpts(day,di),(x,y)=>{const f=id=>day.stops.find(s=>s.id===id.id),d=km(f(x),f(y));return {legKm:d,transit:d>leg};});};
+function fixTimes(di){
+  const f=dayFix(state.plan.days[di],di);if(!f)return;
+  const ids=planIds();ids[di]=f.ids;
+  if(applyEdit(ids,withBegin(di,f.begin),{status:"time.saved"}))toast(t(f.moved?"time.fixedOrder":"time.fixed",{time:hhmm(f.begin)}));
+}
 /* Programma della giornata (fase 5): le tappe in ordine di visita, a colpo d'occhio, con la durata di visita del catalogo
-   e la distanza in linea d'aria calcolata dal motore (nessun tempo di percorrenza inventato). Tocco → tappa nell'elenco. */
+   la distanza in linea d'aria e l'ora di arrivo stimata, dichiarata come indicativa. Tocco → tappa nell'elenco. */
 function dayProgram(day,di){
-  const items=[];
+  const items=[],T=timesOf(day,di),date=state.plan.start?dateOf(state.plan.start,di):null,fix=T.issues?dayFix(day,di):null;
+  const pauseRow=(at,label)=>items.push(el("li",{class:"dp-leg dp-pause"},icon("coffee"),el("span",{text:label+(at!=null?" · "+hhmm(at):"")})));
+  const userRow=k=>day.breaks.filter(b=>b.at===k).forEach(b=>pauseRow(null,t("brk."+b.kind)+" · "+t("brk.mins",{min:b.mins})));
   day.stops.forEach((p,i)=>{
+    userRow(i);
     if(i>0&&p.legKm!=null)items.push(el("li",{class:"dp-leg"+(p.transit?" dp-far":""),"aria-hidden":"true"},icon(p.transit?"route":"walk"),
-      el("span",{text:fmtKm(p.legKm)+(p.transit?" · "+t("prog.transit"):"")})));
-    const main=p.must||p.cats.includes("iconic");
+      el("span",{text:fmtKm(p.legKm)+" · "+t("time.leg",{min:Math.max(5,Math.round(legMins(p.legKm,p.transit)/5)*5)})+(p.transit?" · "+t("prog.transit"):"")})));
+    const main=p.must||p.cats.includes("iconic"),tm=T.stops[i],shut=shutOn(p,di)==="full";
+    const eve=(p.slot==="evening"||p.slot==="late")&&tm.at<960&&!tm.issue;
     items.push(el("li",{class:"dp-item"+(main?" dp-main":"")},
       el("button",{type:"button",class:"dp-btn",onclick:()=>jumpToStop(di,i)},
         el("span",{class:"dp-n","aria-hidden":"true",text:String(i+1)}),
         el("span",{class:"dp-t"},el("strong",{lang:"it",text:p.name}),
-          el("small",{text:[areaText(p.area),p.time?t("prog.visit",{time:p.time}):""].filter(Boolean).join(" · ")})),
-        shutOn(p,di)==="full"?el("span",{class:"dp-free dp-shut",text:t("when.shutTag")}):p.fee==="free"?el("span",{class:"dp-free",text:t("ex.freeTag")}):null)));
+          el("small",{text:[areaText(p.area),p.time?t("prog.visit",{time:p.customMins?p.customMins+" min":p.time}):""].filter(Boolean).join(" · ")}),
+          eve?el("small",{class:"dp-best",text:t("time.best",{time:placeText(p.when).toLowerCase()})}):null),
+        el("span",{class:"dp-side"},el("span",{class:"dp-time"},el("span",{class:"sr-only",text:t("time.arrive")+" "}),hhmm(tm.at)),
+          shut?el("span",{class:"dp-free dp-shut",text:t("when.shutTag")}):p.fee==="free"?el("span",{class:"dp-free",text:t("ex.freeTag")}):null)),
+      tm.issue&&!shut?el("p",{class:"dp-warn"},icon("clock"),el("span",{text:t(tm.issue.k==="early"?"time.early":"time.late",{time:hhmm(tm.issue.at)})})):null));
+    if(T.pause&&T.pause.i===i&&i<day.stops.length-1)pauseRow(null,t("time.pause"));
   });
+  userRow(day.stops.length);
+  const opts=[];for(let m=BEGIN_MIN;m<=BEGIN_MAX;m+=30)opts.push(el("option",{value:String(m),text:hhmm(m)}));
+  const begin=el("select",{id:"begin-"+di,class:"dp-sel",onchange:e=>setBegin(di,+e.target.value)},opts);begin.value=String(T.begin);
+  const sun=date?sunset(date):null;
   return el("nav",{class:"day-prog","aria-label":t("prog.aria",{n:di+1})},
     el("p",{class:"dp-k"},el("i",{class:"dp-dot","aria-hidden":"true"}),el("span",{text:t("prog.title")}),el("small",{text:t("res.stops",{n:day.stops.length})})),
-    el("ol",{class:"dp-list"},items));
+    el("div",{class:"dp-when"},
+      el("label",{class:"dp-begin",for:"begin-"+di},el("span",{text:t("time.begin")}),begin),
+      el("p",{class:"dp-end"},el("span",{text:t("time.end",{time:hhmm(T.end)})}),sun?el("span",{text:t("time.sunset",{time:hhmm(sun)})}):null)),
+    el("ol",{class:"dp-list"},items),
+    fix?el("button",{type:"button",class:"btn btn-red dp-fix",onclick:()=>fixTimes(di)},t(fix.issues?"time.fixSome":"time.fix")):null,
+    el("p",{class:"dp-note",text:t("time.note")}));
 }
 /* Pausa scelta dall'utente (pranzo, cena, riposo): durata indicativa decisa da lui, nessun locale suggerito. */
 const BRK_ICON={lunch:"utensils",dinner:"moon",rest:"coffee"};
@@ -788,7 +826,7 @@ function renderDay(day,di,total){
     day.stops.length>1?routeSketch(day,di):null);
   const list=el("ol",{class:"stops timeline","aria-label":t("res.indexAria")});
   /* pausa suggerita a metà giornata, solo se l'utente non ha scelto le sue pause */
-  const breakAfter=!day.breaks.length&&day.stops.length>=3?Math.floor(day.stops.length/2):-1;
+  const pz=timesOf(day,di).pause,breakAfter=pz?pz.i+1:-1;
   const userBreaks=k=>day.breaks.map((b,bi)=>[b,bi]).filter(([b])=>b.at===k).map(([b,bi])=>userBreak(b,di,bi));
   const bt=state.answers.budget==="low"?t("res.break.low"):state.answers.budget==="high"?t("res.break.high"):"";
   if(day.breaks.some(b=>b.at===0))list.append(el("li",{class:"stop-item brk-item"},userBreaks(0)));
@@ -907,7 +945,7 @@ function renderStop(p,di,i){
   const card=el("article",{class:"stop "+shape+(minor?" st-minor":""),id:"stop-"+di+"-"+n,tabindex:"-1","data-di":String(di),"data-i":String(i),"data-pid":p.id,"aria-label":t("stop.aria",{n,name:p.name+(gloss?" ("+gloss+")":"")})},
     photo,
     el("div",{class:"stop-body"},
-      el("p",{class:"stop-top"},el("span",{class:"badge-n","aria-hidden":"true",text:String(n)}),el("span",{text:t("stop.top",{n,area:areaText(p.area)})})),
+      el("p",{class:"stop-top"},el("span",{class:"badge-n","aria-hidden":"true",text:String(n)}),el("span",{text:t("stop.top",{n,area:areaText(p.area)})}),el("span",{class:"st-time",text:t("time.about",{time:hhmm(timesOf(state.plan.days[di],di).stops[i].at)})})),
       /* tutta la scheda apre l'approfondimento: il nome è il pulsante, esteso a tutta la scheda */
       el("h4",null,el("button",{type:"button",class:"stop-open",lang:"it",onclick:()=>openStop(di,i)},p.name)),
       gloss?el("p",{class:"gloss",text:gloss}):null,
@@ -1177,6 +1215,11 @@ function sheetFacts(p){
 /* Avviso in cima alla scheda: chiuso nel giorno del viaggio oppure, senza data, chiuso oggi */
 function sheetShut(p,di){
   const date=di>=0&&state.plan.start?dateOf(state.plan.start,di):localDate(),k=closedOn(p.id,date);
+  /* viaggio in corso, giornata di oggi: avvisa anche se a quest'ora non si entra */
+  if(!k&&di>=0&&state.plan.start&&date===localDate()){
+    const d=new Date(),e=entry(p.id,d.getHours()*60+d.getMinutes(),date);
+    if(e&&e.k)return el("p",{class:"sh-shut"},icon("clock"),el("span",{text:t(e.k==="early"?"time.shutNow":"time.lateNow",{time:hhmm(e.at)})}));
+  }
   if(!k||(k==="part"&&!(di>=0&&state.plan.start)))return null;
   return el("p",{class:"sh-shut"},icon("closed"),el("span",{text:date===localDate()?t(k==="full"?"when.shutToday":"when.partToday"):t(k==="full"?"when.shut":"when.part",{date:longDate(date)})}));
 }
@@ -2156,7 +2199,7 @@ function tripCard(trip,last,feature){
       cover,flags,
       el("div",{class:"tc-over"},
         el("p",{class:"tc-kick"},el("span",{text:durationLabel(a)}),el("span",{text:t("res.stops",{n:pr.total})})),
-        el("h3",null,el("button",{type:"button",class:"tc-open",onclick:()=>openTrip(trip.id)},name)),
+        el("h2",{class:"tc-h"},el("button",{type:"button",class:"tc-open",onclick:()=>openTrip(trip.id)},name)),
         el("p",{class:"tc-theme",text:coverTheme(a)})),
       el("div",{class:"tc-body"},
         plan.start?el("p",{class:"tc-when"},icon("calendar"),el("span",{text:(plan.days.length>1?shortDate(plan.start)+" – "+shortDate(dateOf(plan.start,plan.days.length-1)):longDate(plan.start))+" · "+countdown(plan)})):null,

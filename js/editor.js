@@ -28,15 +28,17 @@ const clampMins=(m,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(m/MINS_STEP)*MINS_
 export function makeModel(days,extra){
   const d=days.map(g=>g.slice());
   const brk=d.map((g,i)=>((extra&&extra.brk&&extra.brk[i])||[]).map(b=>({...b})));
-  return {days:d,brk,mins:{...((extra&&extra.mins)||{})}};
+  /* ora di partenza scelta per giornata: attraversa le modifiche senza cambiare (js/timing.js) */
+  const beg=extra&&extra.beg&&extra.beg.some(b=>b!=null)?extra.beg.slice():null;
+  return {days:d,brk,mins:{...((extra&&extra.mins)||{})},...(beg?{beg}:{})};
 }
 export const cloneModel=m=>makeModel(m.days,m);
 /* Dati da salvare accanto alle tappe: solo se ci sono pause o durate scelte. */
 export function extraOf(m){
   const brk=m.brk.map(g=>g.map(b=>({at:b.at,kind:b.kind,mins:b.mins})));
   const mins={};Object.keys(m.mins).sort().forEach(id=>{if(m.days.some(g=>g.includes(id)))mins[id]=m.mins[id];});
-  const has=brk.some(g=>g.length)||Object.keys(mins).length;
-  return has?{brk,mins}:null;
+  const has=brk.some(g=>g.length)||Object.keys(mins).length||m.beg;
+  return has?{brk,mins,...(m.beg?{beg:m.beg.slice()}:{})}:null;
 }
 export const sameModel=(x,y)=>JSON.stringify([x.days,x.brk,x.mins])===JSON.stringify([y.days,y.brk,y.mins]);
 const allIds=m=>m.days.flat();
