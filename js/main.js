@@ -3,6 +3,7 @@ import {PLACES,buildItinerary,restoreItinerary,timeRange,km} from "./planner.js"
 import {createStore,tripFromPlan,tripTitle,MAX_TRIPS,NAME_MAX,shareUrl,shareText,decodeShare,applyExtra} from "./trips.js";
 import {RULES,closedOn,conflicts,betterOrder,dateOf,cleanStart,localDate} from "./calendar.js";
 import {dayTimes,fixDay,legMins,sunset,entry,BEGIN_MIN,BEGIN_MAX} from "./timing.js";
+import {PARTNER,partnerUrl} from "./partners.js";
 import {activeSteps,STEPS,QUIZ,moodsOf,engineAnswers} from "./quiz-data.js";
 import {loadLang,t,getLang,setLang,detectLang,onLangChange,locale,num1,numHalf,qText,optText,stepText,moodLabels,answerLabel,durationLabel,paceLabel,placeText,placeGloss,areaText,foodTip,applyStatic} from "./i18n.js";
 import {PHOTOS} from "./data/photos.js";
@@ -556,7 +557,7 @@ function renderCover(plan,a){
   }
   if(p){
     const ph=PHOTOS[p.id];
-    credit.replaceChildren(el("a",{href:ph.source,target:"_blank",rel:"noopener noreferrer",lang:null,text:p.name+" · "+creditText(ph)+t("photo.commons")}));
+    credit.replaceChildren(el("a",{href:ph.source,target:"_blank",rel:"noopener noreferrer",lang:null,text:p.name+" · "+creditText(ph)+(/commons\.wikimedia/.test(ph.source)?t("photo.commons"):"")}));
     credit.hidden=false;
   }else credit.hidden=true;
   /* computer: accanto alla copertina altre due tappe del viaggio (preferibilmente di altre giornate) */
@@ -602,7 +603,7 @@ function renderResults(){
   const feat=(ic,x)=>el("li",null,icon(ic),el("span",{text:x}));
   $("#resFeats").replaceChildren(feat("clock",paceLabel(a.pace)),feat("walk",answerLabel("walking",a.walking)),feat("coin",answerLabel("budget",a.budget)));
   renderCover(plan,a);
-  renderWhen();
+  renderWhen();renderBookings();
   renderOfflineCard();
   const free=all.filter(s=>s.fee==="free").length;
   const walk=plan.days.reduce((s,d)=>s+d.walkKm,0);
@@ -744,6 +745,38 @@ function routeSketch(day,di){
     el("span",{class:"rc-head"},el("span",{class:"rc-title",text:t("res.routeTitle")}),el("span",{class:"rc-open"},icon("route"),t("res.routeOpen"))),
     svg,
     el("span",{class:"rc-note",text:t("res.routeNote")}));
+}
+/* ---------- Da prenotare prima di partire ----------
+   Tappe con prenotazione obbligatoria o consigliata (catalogo verificato). Un solo biglietto per i luoghi che lo condividono.
+   Sito ufficiale sempre per primo; il link del partner compare solo se l'affiliazione è accesa, ed è dichiarato. */
+function partnerLink(p){
+  const u=partnerUrl(p.id,getLang());if(!u)return null;
+  return el("a",{class:"bk-part",href:u,target:"_blank",rel:"sponsored noopener",onclick:()=>track("ext_click",{kind:"official",place:p.id})},
+    el("span",{text:t("book.tours",{name:PARTNER.name})}),el("small",{text:t("book.aff")}));
+}
+function renderBookings(){
+  const box=$("#bookCard");if(!box||!state.plan)return;
+  const groups=[];
+  state.plan.days.forEach((d,di)=>{const T=timesOf(d,di);d.stops.forEach((p,i)=>{
+    if(p.booking!=="required"&&p.booking!=="recommended")return;
+    const g=p.ticket&&groups.find(x=>x.p.ticket===p.ticket);
+    if(g){g.also.push(p.name);return;}
+    groups.push({p,di,at:T.stops[i].at,also:[]});
+  });});
+  groups.sort((a,b)=>(a.p.booking==="required"?0:1)-(b.p.booking==="required"?0:1));
+  box.hidden=!groups.length;
+  box.replaceChildren(...(groups.length?[
+    el("div",{class:"wh-head"},el("span",{class:"wh-ico","aria-hidden":"true"},icon("ticket")),
+      el("div",null,el("h2",{class:"wh-t",id:"bookTitle",text:t("book.title")}),el("p",{class:"wh-s",text:t("book.text")}))),
+    el("ul",{class:"bk-list"},groups.map(({p,di,at,also})=>{
+      const site=officialSite(p)||p.source,note=placeText(p.bookingNote);
+      return el("li",{class:"bk-row"},
+        el("div",{class:"bk-top"},el("strong",{lang:"it",text:p.name}),el("span",{class:"bk-tag bk-"+p.booking,text:t("fact.book."+p.booking)})),
+        el("p",{class:"bk-when",text:(state.plan.start?longDate(dateOf(state.plan.start,di)):t("res.day",{n:di+1}))+" · "+t("time.about",{time:hhmm(at)})}),
+        also.length?el("p",{class:"bk-note",text:t("book.also",{name:listText(also,3)})}):note?el("p",{class:"bk-note",text:note}):null,
+        site?el("a",{class:"bk-link",href:site,target:"_blank",rel:"noopener noreferrer","aria-label":t("book.siteAria",{name:p.name}),onclick:()=>track("ext_click",{kind:"official",place:p.id})},t("book.site"),icon("ext")):null,
+        partnerLink(p));
+    }))]:[]));
 }
 /* ---------- Orari indicativi della giornata (js/timing.js) ---------- */
 const hhmm=m=>Math.floor(m/60)%24+":"+String(m%60).padStart(2,"0");
@@ -1242,6 +1275,7 @@ function sheetPractical(p){
   }else{
     box.append(el("p",{class:"cost-note verify-note sp-unverified"},icon("info"),el("span",{text:t("info.notVerified")})));
   }
+  const pl=partnerLink(p);if(pl)box.append(pl);
   return box;
 }
 function sheetVisitBtn(di,i){
@@ -2054,11 +2088,11 @@ function exCard(p,k){
       el("span",{class:"exc-body"},
         cat?el("span",{class:"exc-cat"},el("span",{text:cat})):null,
         el("strong",{class:"exc-name",lang:"it",text:p.name}),
-        el("span",{class:"exc-meta",text:areaText(p.area)+(p.time?" · "+p.time:"")}),
+        el("span",{class:"exc-meta",text:areaText(p.area)+(p.time?" · "+p.time.replace(/ /g,"\u00a0").replace(/–/g,"\u2060–\u2060"):"")}),
         el("span",{class:"exc-tags"},
           closedToday(p)?el("span",{class:"exc-tag exc-shut"},icon("closed"),el("span",{text:t("ex.shutToday")})):null,
-          p.fee==="free"?el("span",{class:"exc-tag exc-free"},icon("ticket"),el("span",{text:t("ex.freeTag")})):null,
-          el("span",{class:"exc-tag"},icon("headphones"),el("span",{text:t("ex.audioTag")}))))));
+          p.fee==="free"?el("span",{class:"exc-tag exc-free"},el("span",{text:t("ex.freeTag")})):null,
+          p.booking==="required"?el("span",{class:"exc-tag"},icon("ticket"),el("span",{text:t("ex.bookTag")})):null))));
 }
 function renderExGrid(anim){
   const list=exList().sort(exSort),grid=$("#exGrid");
@@ -2071,8 +2105,25 @@ function renderExGrid(anim){
   $("#exReset").hidden=!filt;
   $("#exFree").setAttribute("aria-pressed",String(ex.free));
 }
+/* Home: la prima giornata del viaggio di esempio, con gli stessi orari che si vedono aprendolo */
+function buildHomeDay(){
+  const box=$("#homeDay");if(!box)return;
+  if(!samplePlan)samplePlan=applyExtra(buildItinerary(engineAnswers(SAMPLE)),null);
+  const day=samplePlan.days[0],T=dayTimes(timeStops(day),{}),rows=[];
+  day.stops.forEach((p,i)=>{
+    if(i)rows.push(el("li",{class:"hd-leg"},icon(p.transit?"route":"walk"),el("span",{text:t("time.leg",{min:Math.max(5,Math.round(legMins(p.legKm,p.transit)/5)*5)})})));
+    const ph=el("span",{class:"hd-ph","aria-hidden":"true"});if(PHOTOS[p.id])lazyLoad(ph,()=>placePhoto(ph,PHOTOS[p.id],"",160));
+    rows.push(el("li",{class:"hd-stop"},el("span",{class:"hd-time",text:hhmm(T.stops[i].at)}),ph,
+      el("span",{class:"hd-txt"},el("strong",{lang:"it",text:p.name}),el("small",{text:t("prog.visit",{time:p.time})}))));
+    if(T.pause&&T.pause.i===i&&i<day.stops.length-1)rows.push(el("li",{class:"hd-leg hd-pause"},icon("utensils"),el("span",{text:t("hd.lunch",{time:hhmm(T.pause.at)})})));
+  });
+  box.replaceChildren(el("ol",{class:"hd-list"},rows),
+    el("div",{class:"hd-act"},
+      el("a",{class:"btn btn-red",href:"#crea",onclick:e=>{e.preventDefault();navigate("crea");}},t("hd.cta")),
+      el("button",{type:"button",class:"btn btn-line",onclick:openSample},t("hd.open"))));
+}
 /* Home: foto delle tre esperienze e «Luoghi da scoprire» (classici e angoli nascosti, solo dal catalogo) */
-const HP_IDS=["pantheon","coppede","malta","trastevere","sanclemente","aranci","acquedotti","navona","montemartini","giulia"];
+const HP_IDS=["trastevere","coppede","spagna","malta","borghese","sanclemente","aranci","acquedotti","navona","montemartini"];
 function buildHomePlaces(){
   const rail=$("#hpRail");if(!rail)return;
   rail.replaceChildren(...HP_IDS.map(id=>PLACES.find(p=>p.id===id)).filter(Boolean).map((p,k)=>{
@@ -2086,7 +2137,7 @@ function buildHomePlaces(){
 function initHomeXp(){
   $$(".xp-ph").forEach(n=>{const ph=PHOTOS[n.dataset.ph];if(ph)afterLoad(()=>lazyLoad(n,()=>placePhoto(n,ph,"",600)));});
   const b=$("#xpSample");if(b)b.addEventListener("click",openSample);
-  buildHomePlaces();
+  buildHomePlaces();afterLoad(()=>whenIdle(buildHomeDay));
 }
 function initExplore(){
   const q=$("#exSearch");if(!q)return;
@@ -2398,7 +2449,7 @@ function applyLang(){
   if(state.plan)rerenderResults();
   else if(state.place){const p=PLACES.find(x=>x.id===state.place);if(p)$("#sheetBody").replaceChildren(...placeSheet(p,null).filter(Boolean));}
   if(ex.built){ex.built=false;if(screen==="luoghi")renderExplore();}
-  buildHomePlaces();
+  buildHomePlaces();buildHomeDay();
   if(voiceMod)voiceMod.onLang();
 }
 /* Ridisegna i risultati nella nuova lingua mantenendo giornata attiva, vista della mappa e tappa selezionata. */
@@ -2464,7 +2515,7 @@ function initHero(){
   media.style.backgroundColor=land.color;
 }
 /* Esempio: un itinerario vero, calcolato adesso dal motore con risposte di esempio (nessun dato inventato). */
-const SAMPLE={company:"couple",familiarity:"first",duration:"one",days:null,interests:["history","food","romantic"],mood:["iconic"],pace:"balanced",budget:"mid",walking:"medium"};
+const SAMPLE={company:"couple",familiarity:"first",duration:"multi",days:"2",interests:["history","art","food"],mood:["iconic"],pace:"balanced",budget:"high",walking:"medium"};
 let samplePlan=null;
 function initReveal(){
   const items=$$(".reveal");

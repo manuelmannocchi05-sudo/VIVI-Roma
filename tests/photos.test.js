@@ -7,7 +7,7 @@ import {PLACES} from "../js/data/places.js";
 
 const root=new URL("../",import.meta.url);
 const read=p=>fs.readFileSync(new URL(p,root),"utf8");
-const LICENSE=/^(CC0|Public domain|CC BY(-SA)? \d(\.\d)?( \w+)?)$/i;
+const LICENSE=/^(CC0|Public domain|CC BY(-SA)? \d(\.\d)?( \w+)?|Unsplash License)$/i;
 /* Luoghi ancora senza una foto con licenza verificata: mostrano il segnaposto. Da svuotare quando si trova una foto adatta. */
 const MISSING=JSON.parse(read("tools/photos/missing.json")).map(m=>m.key);
 
@@ -41,7 +41,7 @@ test("foto: file esistenti, dimensioni contenute, attribuzione completa", ()=>{
     assert.match(ph.color,/^#[0-9a-f]{6}$/,k+": colore del segnaposto");
     assert.ok(ph.author&&ph.author.trim(),k+": autore mancante");
     assert.match(ph.license,LICENSE,k+": licenza non ammessa ("+ph.license+")");
-    assert.match(ph.source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,k+": fonte non valida");
+    assert.match(ph.source,ph.license==="Unsplash License"?/^https:\/\/unsplash\.com\/photos\/[\w-]+$/:/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,k+": fonte non valida");
     if(/^CC BY/.test(ph.license))assert.match(ph.licenseUrl||"",/^https?:\/\/creativecommons\.org\//,k+": link alla licenza mancante");
   }
   assert.ok(total<30*1024*1024,"immagini troppo pesanti in totale: "+(total/1048576).toFixed(1)+" MB");

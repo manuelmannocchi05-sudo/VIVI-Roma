@@ -33,6 +33,7 @@ Ogni voce indica se è **verificata nel codice** o se **richiede una verifica pr
 ## 2. Fotografie
 
 - 84 immagini da Wikimedia Commons: CC BY-SA 4.0 (39), CC BY-SA 3.0 (13), CC BY 4.0 (11), CC BY 2.0 (8), Pubblico dominio (6), CC BY 3.0 (4), CC0 (2), CC BY-SA 2.0 (1).
+- **30/12/2026:** 11 foto di luoghi sostituite con immagini Unsplash (licenza Unsplash, uso commerciale ammesso; elenco in `tools/photos/unsplash.json`). Il conteggio sopra è precedente.
 - Lo script `tools/photos/build.py` accetta solo CC0, pubblico dominio, CC BY e CC BY-SA, e salva autore, licenza e pagina d'origine. **Verificato.**
 - Attribuzione: autore e licenza sotto ogni foto e nella pagina «Crediti e licenze», che dichiara che le immagini sono state ridimensionate e in parte ritagliate. **Verificato.**
 - **Da verificare con un professionista:**

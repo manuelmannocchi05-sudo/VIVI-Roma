@@ -4136,3 +4136,53 @@ html.quiz-open .vmini{display:none}
 .dp-fix{display:flex;justify-content:center;width:calc(100% - 24px);margin:8px 12px 4px}
 .dp-note{margin:10px 12px 8px;font-size:.78rem;line-height:1.45;color:var(--grey-d)}
 .st-time{white-space:nowrap}.st-time::before{content:"· "}
+
+/* Home: una giornata vera con gli orari */
+.home-sec.hd{padding-left:max(16px,var(--sal));padding-right:max(16px,var(--sar))}
+.hd .sec-head{padding-left:0;padding-right:0}
+.hd-card{min-height:560px;padding:20px 18px 18px;border-radius:30px;background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 30px 50px -36px rgba(0,34,43,.55)}
+.hd-list{margin:0;padding:0;list-style:none}
+.hd-stop{display:grid;grid-template-columns:52px 64px 1fr;gap:12px;align-items:center}
+.hd-time{font-weight:700;font-size:1.08rem;font-variant-numeric:tabular-nums;color:var(--petrol-d)}
+.hd-ph{position:relative;display:block;width:64px;height:64px;border-radius:18px;overflow:hidden;background:var(--mist)}
+.hd-ph img{width:100%;height:100%;object-fit:cover}
+.hd-txt{display:grid;gap:2px;min-width:0}
+.hd-txt strong{font-family:var(--serif);font-size:1.16rem;line-height:1.18;font-weight:600;color:var(--ink)}
+.hd-txt small{font-size:.84rem;color:var(--grey-d)}
+.hd-leg{display:flex;align-items:center;gap:8px;min-height:34px;margin-left:95px;padding-left:20px;border-left:2px dotted color-mix(in srgb,var(--petrol) 45%,transparent);font-size:.82rem;color:var(--grey-d)}
+.hd-leg .ico svg{display:block;width:16px;height:16px}
+.hd-pause{font-weight:700;color:#6B4300}
+.hd-act{display:grid;gap:10px;margin-top:20px}
+.hd-act .btn{justify-content:center;width:100%}
+@media (min-width:700px){.hd-act{display:flex}.hd-act .btn{width:auto}.hd-card{padding:28px 30px;min-height:500px}}
+@media (min-width:1024px){
+  .home-sec.hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:center;padding-left:0;padding-right:0}
+  .hd .sec-head h2{font-size:clamp(2.4rem,3.4vw,3.2rem);line-height:1.08}.hd .sec-hint{font-size:1.05rem;margin-top:12px}
+  .xp-card{min-height:460px}
+}
+/* Home: le tre esperienze scorrono in orizzontale sul telefono, la pagina resta corta */
+@media (max-width:699px){
+  .xp{padding-left:0;padding-right:0}
+  .xp-head{padding:0 max(16px,var(--sar)) 0 max(16px,var(--sal))}
+  .xp-list{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(16px,var(--sal));padding:4px max(16px,var(--sar)) 24px max(16px,var(--sal));scrollbar-width:none}
+  .xp-list::-webkit-scrollbar{display:none}
+  .xp-card{flex:0 0 min(84%,340px);min-height:430px;scroll-snap-align:start}
+}
+/* da prenotare prima di partire */
+.book-card{margin:16px 0 0;padding:18px;border:1px solid var(--line);border-radius:24px;background:#fff}
+.book-card h2.wh-t{margin:0}
+.bk-list{display:grid;margin:14px 0 0;padding:0;list-style:none}
+.bk-row{padding:14px 0;border-top:1px solid var(--line)}.bk-row:last-child{padding-bottom:0}
+.bk-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}
+.bk-top strong{font-family:var(--serif);font-size:1.1rem;line-height:1.2;font-weight:600}
+.bk-tag{padding:4px 10px;border-radius:999px;background:var(--mist);color:var(--petrol-d);font-size:.74rem;font-weight:700}
+.bk-tag.bk-required{background:#FBEFD9;color:#6B4300}
+.bk-when{margin:4px 0 0;font-size:.88rem;font-weight:600;color:var(--petrol-d)}
+.bk-note{margin:4px 0 0;font-size:.86rem;line-height:1.45;color:var(--grey-d)}
+.bk-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;color:var(--petrol);font-size:.92rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.bk-link .ico svg{display:block;width:16px;height:16px}
+.bk-part{display:grid;gap:3px;margin-top:6px;padding:13px 16px;border-radius:16px;background:var(--petrol);color:#fff;text-decoration:none}
+.bk-part span{font-weight:700}.bk-part small{font-size:.76rem;line-height:1.4;color:rgba(255,255,255,.86)}
+.bk-part:focus-visible,.bk-link:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media (min-width:700px){.bk-list{grid-template-columns:1fr 1fr;gap:0 28px}.bk-row:nth-last-child(2):nth-child(odd){padding-bottom:0}}
+.xp-card::before{background:linear-gradient(180deg,rgba(0,34,43,0) 0%,rgba(0,34,43,.12) 24%,rgba(0,34,43,.78) 52%,rgba(0,34,43,.95) 78%,rgba(0,34,43,.97) 100%)}

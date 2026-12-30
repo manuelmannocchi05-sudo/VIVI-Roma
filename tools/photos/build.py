@@ -70,6 +70,8 @@ def crop_ratio(im, rmax, rmin, focus):
         im = im.crop((0, y, w, y + nh))
     return im
 
+UNSPLASH = {e["key"] for e in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "unsplash.json"), encoding="utf-8"))}
+
 def main():
     sel = json.load(open(SEL, encoding="utf-8"))
     entries = sel["photos"]
@@ -120,6 +122,7 @@ def main():
         d = os.path.join(ROOT, "img", folder)
         if os.path.isdir(d):
             for n in os.listdir(d):
+                if n.split("-u")[0] in UNSPLASH: continue       # foto gestite da unsplash.py
                 if f"img/{folder}/{n}" not in keep: os.remove(os.path.join(d, n))
     js = ("/* Generato da tools/photos/build.py: non modificare a mano.\n"
           "   Fotografie da Wikimedia Commons, con licenza verificata per l'uso commerciale (CC0, pubblico dominio, CC BY, CC BY-SA).\n"
@@ -173,6 +176,7 @@ def review():
 
 if __name__ == "__main__":
     import traceback
-    for step in (main, review):
+    import unsplash
+    for step in (main, unsplash.run, review):
         try: step()
         except Exception: traceback.print_exc()

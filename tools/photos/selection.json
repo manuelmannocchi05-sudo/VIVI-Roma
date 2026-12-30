@@ -6,39 +6,9 @@
    "file": "Colosseo 2020.jpg"
   },
   {
-   "key": "fori",
-   "kind": "place",
-   "file": "Via dei Fori Imperiali Roma 20160616.jpg"
-  },
-  {
-   "key": "pantheon",
-   "kind": "place",
-   "file": "Pantheon (Rome) - Right side and front.jpg"
-  },
-  {
-   "key": "trevi",
-   "kind": "place",
-   "file": "Trevi Fountain - Roma.jpg"
-  },
-  {
    "key": "navona",
    "kind": "place",
    "file": "Piazza Navona Sant'Agnese in Agone fontana dei Fiumi Roma.jpg"
-  },
-  {
-   "key": "spagna",
-   "kind": "place",
-   "file": "Piazza di Spagna 2018.jpg"
-  },
-  {
-   "key": "trastevere",
-   "kind": "place",
-   "file": "Vicolo del Cedro, Trastevere, Rome, Lazio, Italy - panoramio.jpg"
-  },
-  {
-   "key": "monti",
-   "kind": "place",
-   "file": "Piazza Madonna dei Monti - La fontana.JPG"
   },
   {
    "key": "testaccio",
@@ -61,11 +31,6 @@
    "file": "Terrazza del Pincio (46397854832).jpg"
   },
   {
-   "key": "borghese",
-   "kind": "place",
-   "file": "Villa Borghese - Viale del Museo Borghese - panoramio.jpg"
-  },
-  {
    "key": "aranci",
    "kind": "place",
    "file": "Giardino degli Aranci.JPG"
@@ -81,16 +46,6 @@
    "file": "Appian Way.jpg"
   },
   {
-   "key": "castel",
-   "kind": "place",
-   "file": "Castel Sant'Angelo at Night.jpg"
-  },
-  {
-   "key": "sanpietro",
-   "kind": "place",
-   "file": "Rome, Vatican, Italy, Saint Peter's Square as seen from Michelangelo dome.jpg"
-  },
-  {
    "key": "sanclemente",
    "kind": "place",
    "file": "Basilica di San Clemente al Laterano - esterno.jpg"
@@ -99,11 +54,6 @@
    "key": "caracalla",
    "kind": "place",
    "file": "Baths of Caracalla, facing Caldarium.jpg"
-  },
-  {
-   "key": "popolo",
-   "kind": "place",
-   "file": "Piazza del Popolo, Roma (Rome).jpg"
   },
   {
    "key": "margutta",
@@ -274,11 +224,6 @@
    "key": "esquilino",
    "kind": "place",
    "file": "Nuovo Mercato Esquilino 01.JPG"
-  },
-  {
-   "key": "trilussa",
-   "kind": "place",
-   "file": "Ponte Sisto Roma.jpg"
   },
   {
    "key": "giulia",
